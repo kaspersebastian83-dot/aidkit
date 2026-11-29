@@ -100,6 +100,7 @@ tr:last-child td{border-bottom:none}
 .dauer{font-size:12px;color:var(--muted)}
 .schritt-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
 .check{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.liste-punkte{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .check li{display:flex;gap:10px;align-items:flex-start;max-width:none}
 .check input{width:18px;height:18px;margin-top:3px;flex-shrink:0;accent-color:var(--ok)}
 .check label{cursor:pointer}
@@ -1150,6 +1151,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       </ul>
     </div><div>
       <div class="tipp">Asbest: Die <b>Matrix</b> setzt den Untersuchungsparameter mit Nachweisgrenze. Sonstige: <b>„Chlorid-Bohrmehl“</b> steht als Schalter über der Tabelle.</div>
+      <div class="tipp"><b>Aus LagerKit übernehmen</b> (ab LabelKit 5.6.0): Gibt jemand in <a href="#app-lagerkit">LagerKit</a> eine Rückstellprobe ans Labor, steht hier gelb „Rückstellprobe aus dem Lager soll ans Labor … – übernehmen …“ (aus LagerKit öffnet sich der Dialog gleich). Probenart wählen – Raum/Ort, Beschreibung und das <b>ursprüngliche Probenahmedatum</b> sind vorbelegt; das Datum nicht auf einen Ortstermin ändern. In der Nummernspalte steht danach klein „aus Lager R2“, sonst ist es eine ganz normale neue Probe (Etiketten, Nachauftrag, Laborauftrag).</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="4" data-titel="Vervollständigen">
@@ -2228,6 +2230,21 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <div class="uebung quiz" data-quiz="lg-blanko"><h3>Kurz üben: Blanko-Etikett</h3></div>
     </div></div>
   </div>
+  <div class="karte schritt" data-schritt="9" data-titel="Ans Labor geben">
+    <div class="schritt-kopf"><h2>9 · Ans Labor geben</h2><span class="ort sv">Sachverständige</span><span class="dauer">wenn eine Rückstellprobe doch untersucht wird (ab LagerKit 0.3.0)</span></div>
+    <div class="schritt-grid"><div>
+      <ul class="liste-punkte">
+        <li>In der Zeile oder in der Karte der Probe <b>„Ans Labor geben …“</b>: <b>„Ganz ans Labor“</b> oder <b>„Teil ans Labor, Rest bleibt“</b> wählen (keine Vorwahl), dazu <b>„in diesem Projekt“</b> oder <b>„in einem anderen Projekt …“</b> (Folgeauftrag, nur Spektron-Projekte ab 26.0560), freiwillig „Untersuchen auf …“, und „Du bist“. Gesperrte Proben dürfen – die Sperre bleibt.</li>
+        <li>Danach <b>„LabelKit öffnen →“</b>: LabelKit zeigt gleich „Aus dem Lager übernehmen“ – Probenart wählen, fertig ist eine neue Probe mit dem <b>ursprünglichen Probenahmedatum</b> (siehe <a href="#app-labelkit">LabelKit</a>, Schritt 3). <b>Ganz:</b> das LabelKit-Etikett über das LagerKit-Etikett kleben. <b>Teil:</b> neues Gefäß mit LabelKit-Etikett, der Rest bleibt auf seinem Platz.</li>
+        <li>Den Stand liest LagerKit jedes Mal aus LabelKit und ResultKit: <b>soll ans Labor</b> → <b>in LabelKit · Probe 14</b> → <b>beim Labor · Probe 14 · Auftrag 2</b> → <b>Ergebnis da</b>. Ganz übernommene Proben stehen in der Übersicht unter <b>„Beim Labor“</b>, nicht mehr im Regal.</li>
+        <li>Was ans Labor <b>soll</b>, lässt sich nicht entsorgen und nicht einsammeln. Ein <b>Rest</b> im Regal wartet, bis nach der Übergabe ans Labor eine Mitteilung beim Büro ist („Teil beim Labor – wartet auf den Bericht“) – beim anderen Projekt zählt dessen Bericht, das spätere Datum gilt.</li>
+        <li><b>Zurücknehmen …</b> (mit Name und Grund) geht nur, solange LabelKit noch nicht übernommen hat – danach nur über Stornieren der Probe in LabelKit. Wurde sie dort storniert, fragt LagerKit: „liegt die Probe wieder im Regal?“.</li>
+      </ul>
+    </div><div>
+      <div class="tipp">Gelbe Zeilen sagen, wo ein Mensch schauen muss: „seit … nicht in LabelKit übernommen“ (nach 7 Tagen), „Stand unbekannt“, „zweimal übernommen“, „noch nicht im Projekt … angekommen – noch einmal“ und „Rest wartet seit über 6 Monaten“ (verlängern, sperren – oder, wenn der Auftrag nicht mehr kommt, in LabelKit stornieren).</div>
+      <div class="tipp">Bei der Inventur steht eine ganz ans Labor gegebene Probe, die doch im Regal liegt, unter <b>„beim Labor – liegt aber hier“</b> mit „Übergabe prüfen …“ – nichts ändert sich von selbst. Nach dem Update <b>LagerKit und LabelKit überall neu laden</b> (Strg+F5): Ein altes LagerKit-Fenster kann ein Projekt mit Übergabe nur noch ansehen.</div>
+    </div></div>
+  </div>
   <div class="nav-schritte"><button type="button" class="schritt-zurueck">← Zurück</button><button type="button" class="schritt-weiter primaer">Weiter →</button></div>
   <h2>Tastenkürzel</h2>
   <div class="tasten"><span><kbd>Enter</kbd> im Suchfeld</span><span>„26.0612 R2“ oder „U2“ öffnet die Probe – wie ein Scan</span></div>
@@ -2639,7 +2656,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="konventionen.js"></script>
 <script>
 'use strict';
-const VERSION = '0.40.0';
+const VERSION = '0.41.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -60,7 +60,7 @@ const root = path.join(__dirname, '..');
     await page.goto(base + '#brandschaden');
     assert.equal(await page.locator('#brandschaden .schritte button').count(), 9);
     // Apps Schritt für Schritt: jedes Kapitel per Adresse, Schrittleiste, eigene Haken, Übung und App-Knopf
-    for (const [id, n, href] of [['app-projektzentrale', 8, '../Projektzentrale/'], ['app-labelkit', 8, '../labelkit/'], ['app-fotokit', 8, '../Bildumbenenner/'], ['app-resultkit', 6, '../resultkit/'], ['app-plankit', 9, '../Probenplan/'], ['app-berichtkit', 9, '../berichtkit/'], ['app-belegkit', 7, '../aufwandkit/'], ['app-spesenkit', 6, '../reisekosten-pro/'], ['app-datenarchiv', 6, '../Projektzentrale/archiv/'], ['app-lagerkit', 8, '../Lagerkit/'], ['app-lektorkit', 4, '../lektorkit/'], ['app-lexikit', 7, '../lexikit/'], ['app-glaskit', 5, '../glaskit/']]) {
+    for (const [id, n, href] of [['app-projektzentrale', 8, '../Projektzentrale/'], ['app-labelkit', 8, '../labelkit/'], ['app-fotokit', 8, '../Bildumbenenner/'], ['app-resultkit', 6, '../resultkit/'], ['app-plankit', 9, '../Probenplan/'], ['app-berichtkit', 9, '../berichtkit/'], ['app-belegkit', 7, '../aufwandkit/'], ['app-spesenkit', 6, '../reisekosten-pro/'], ['app-datenarchiv', 6, '../Projektzentrale/archiv/'], ['app-lagerkit', 9, '../Lagerkit/'], ['app-lektorkit', 4, '../lektorkit/'], ['app-lexikit', 7, '../lexikit/'], ['app-glaskit', 5, '../glaskit/']]) {
       await page.goto(base + '#' + id);
       assert.equal(await page.locator(`#${id}`).isVisible(), true, id + ' sichtbar');
       assert.equal(await page.locator(`#${id} .schritte button`).count(), n, id + ': Schritte');
@@ -78,7 +78,12 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#app-projektzentrale [data-schritt="6"] input[type=checkbox]').count(), 5, 'keine neuen Haken in Schritt 6');
     // LagerKit: Schritte, Menü, Startseite, eine Übung
     await page.goto(base + '#app-lagerkit');
-    assert.deepEqual(await page.locator('#app-lagerkit .schritte button').allInnerTexts().then(t => t.map(x => x.replace(/^\D*\d+\s*·?\s*/, '').replace(/\s*✓$/, '').trim())), ['Einrichten', 'Erfassen', 'Etikett', 'Frist', 'Scannen', 'Einsammeln', 'Inventur', 'Altbestand & Blanko']);
+    assert.deepEqual(await page.locator('#app-lagerkit .schritte button').allInnerTexts().then(t => t.map(x => x.replace(/^\D*\d+\s*·?\s*/, '').replace(/\s*✓$/, '').trim())), ['Einrichten', 'Erfassen', 'Etikett', 'Frist', 'Scannen', 'Einsammeln', 'Inventur', 'Altbestand & Blanko', 'Ans Labor geben']);
+    // 0.41.0 (LagerKit 0.3.0, LabelKit 5.6.0): Schritt „Ans Labor geben“ und Tipp im Kapitel LabelKit – ohne neue Haken
+    assert.equal(await page.locator('#app-lagerkit [data-schritt="9"] input[type=checkbox]').count(), 0, 'Ans Labor geben: keine Haken');
+    assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Ganz ans Labor.*Teil ans Labor, Rest bleibt.*anderen Projekt.*beim Labor · Probe 14 · Auftrag 2.*wartet.*Zurücknehmen/s);
+    assert.match(await page.locator('#app-labelkit [data-schritt="3"]').textContent(), /Aus LagerKit übernehmen.*ursprüngliche Probenahmedatum/s);
+    assert.equal(await page.locator('#app-labelkit [data-schritt="3"] input[type=checkbox]').count(), 4, 'LabelKit Schritt 3: keine neuen Haken');
     assert.equal(await page.locator('nav a[href="#app-lagerkit"]').getAttribute('aria-current'), 'page');
     await page.locator('#app-lagerkit .schritte [data-geh="5"]').click();
     const lgq = page.locator('[data-quiz="lg-scan"]'); await lgq.locator('[data-a="1"]').click(); assert.match(await lgq.locator('.antwort').innerText(), /Richtig\. Ohne „Proben hier einräumen“/);
