@@ -1679,6 +1679,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <div class="uebung quiz" data-quiz="br-kmf"><h3>Kurz üben: KI-Wert und Einbaujahr</h3></div>
       <div class="tipp achtung">Laborwerte und Probenbezeichnungen werden nie geändert. Stimmt etwas nicht, klärt das das Labor – nicht der Bericht. Chlorid- und PAK-Werte ordnet BerichtKit nach VdS 2357 ein, genau wie ResultKit. <b>Einzige Ausnahme:</b> Chlorid-Wischproben stehen im Bericht immer in <b>µg/cm²</b> – gibt der Prüfbericht mg/m² an, verschiebt BerichtKit das Komma um eine Stelle (47 mg/m² → 4,7 µg/cm², ohne Rundung). Im Bericht steht dazu kein eigener Satz; die Seitenleiste zeigt „Chlorid: Der Prüfbericht gibt mg/m² an – im Bericht in µg/cm² umgerechnet.“</div>
       <div class="tipp">Nimmt BerichtKit eine Probe als Freimessung oder Referenzprobe an, steht sie als Annahme mit <b>„✓ stimmt“</b> da; ist sie in Wahrheit eine gewöhnliche Probe: <b>„Normale Probe“</b> (die Bezeichnung bleibt). Passt die Entnahmestelle in LabelKit nicht zum Prüfbericht, steht ein Hinweis („Entnahmestelle passt nicht …“) – er sperrt nichts: in LabelKit oder beim Labor klären.</div>
+      <div class="tipp"><b>Probe aus dem Lager</b> (ab BerichtKit 1.29.0; in LabelKit klein „aus Lager R2“): BerichtKit schreibt „Probe 14 wurde am 12.08.2026 entnommen und als Rückstellprobe aufbewahrt und am 29.11.2026 zur Untersuchung an das Labor gegeben.“ – im Brandbericht in 3. Ortsbesichtigung, im Asbestbericht in 2. – und nennt bei der Besichtigung <b>keine Probenahme</b> für diese Probe. Das ist so gewollt, nicht von Hand ändern. Fehlt ein Datum, steht dort eine gelbe Lücke.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="5" data-titel="Brandbericht">
@@ -2237,6 +2238,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li>In der Zeile oder in der Karte der Probe <b>„Ans Labor geben …“</b>: <b>„Ganz ans Labor“</b> oder <b>„Teil ans Labor, Rest bleibt“</b> wählen (keine Vorwahl), dazu <b>„in diesem Projekt“</b> oder <b>„in einem anderen Projekt …“</b> (Folgeauftrag, nur Spektron-Projekte ab 26.0560), freiwillig „Untersuchen auf …“, und „Du bist“. Gesperrte Proben dürfen – die Sperre bleibt.</li>
         <li>Danach <b>„LabelKit öffnen →“</b>: LabelKit zeigt gleich „Aus dem Lager übernehmen“ – Probenart wählen, fertig ist eine neue Probe mit dem <b>ursprünglichen Probenahmedatum</b> (siehe <a href="#app-labelkit">LabelKit</a>, Schritt 3). <b>Ganz:</b> das LabelKit-Etikett über das LagerKit-Etikett kleben. <b>Teil:</b> neues Gefäß mit LabelKit-Etikett, der Rest bleibt auf seinem Platz.</li>
         <li>Den Stand liest LagerKit jedes Mal aus LabelKit und ResultKit: <b>soll ans Labor</b> → <b>in LabelKit · Probe 14</b> → <b>beim Labor · Probe 14 · Auftrag 2</b> → <b>Ergebnis da</b>. Ganz übernommene Proben stehen in der Übersicht unter <b>„Beim Labor“</b>, nicht mehr im Regal.</li>
+        <li><b>Im Bericht</b> steht die Probe mit ihrem ursprünglichen Datum: „Probe 14 wurde am … entnommen und als Rückstellprobe aufbewahrt und am … zur Untersuchung an das Labor gegeben.“ (<a href="#app-berichtkit">BerichtKit</a> ab 1.29.0, Schritt 4).</li>
         <li>Was ans Labor <b>soll</b>, lässt sich nicht entsorgen und nicht einsammeln. Ein <b>Rest</b> im Regal wartet, bis nach der Übergabe ans Labor eine Mitteilung beim Büro ist („Teil beim Labor – wartet auf den Bericht“) – beim anderen Projekt zählt dessen Bericht, das spätere Datum gilt.</li>
         <li><b>Zurücknehmen …</b> (mit Name und Grund) geht nur, solange LabelKit noch nicht übernommen hat – danach nur über Stornieren der Probe in LabelKit. Wurde sie dort storniert, fragt LagerKit: „liegt die Probe wieder im Regal?“.</li>
       </ul>
@@ -2656,7 +2658,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="konventionen.js"></script>
 <script>
 'use strict';
-const VERSION = '0.41.0';
+const VERSION = '0.42.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
