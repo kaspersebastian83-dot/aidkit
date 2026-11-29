@@ -84,6 +84,10 @@ const root = path.join(__dirname, '..');
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Ganz ans Labor.*Teil ans Labor, Rest bleibt.*anderen Projekt.*beim Labor · Probe 14 · Auftrag 2.*wartet.*Zurücknehmen/s);
     assert.match(await page.locator('#app-labelkit [data-schritt="3"]').textContent(), /Aus LagerKit übernehmen.*ursprüngliche Probenahmedatum/s);
     assert.equal(await page.locator('#app-labelkit [data-schritt="3"] input[type=checkbox]').count(), 4, 'LabelKit Schritt 3: keine neuen Haken');
+    // 0.42.0 (BerichtKit 1.29.0): Tipp „Probe aus dem Lager“ im Kapitel BerichtKit, Satz „Im Bericht …“ in LagerKit Schritt 9 – ohne neue Haken
+    assert.match(await page.locator('#app-berichtkit [data-schritt="4"]').textContent(), /Probe aus dem Lager.*als Rückstellprobe aufbewahrt und am 29\.11\.2026 zur Untersuchung an das Labor gegeben.*keine Probenahme/s);
+    assert.equal(await page.locator('#app-berichtkit [data-schritt="4"] input[type=checkbox]').count(), 4, 'BerichtKit Schritt 4: keine neuen Haken');
+    assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Im Bericht.*ursprünglichen Datum.*als Rückstellprobe aufbewahrt/s);
     assert.equal(await page.locator('nav a[href="#app-lagerkit"]').getAttribute('aria-current'), 'page');
     await page.locator('#app-lagerkit .schritte [data-geh="5"]').click();
     const lgq = page.locator('[data-quiz="lg-scan"]'); await lgq.locator('[data-a="1"]').click(); assert.match(await lgq.locator('.antwort').innerText(), /Richtig\. Ohne „Proben hier einräumen“/);
