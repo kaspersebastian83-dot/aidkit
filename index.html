@@ -2016,6 +2016,10 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       </ul>
     </div><div>
       <div class="tipp achtung"><b>Keine doppelte Rechnung:</b> „① Positionen kopieren“ setzt „Ich kümmere mich“. Kümmert sich schon jemand anderes, fragt BüroKit vorher. Hat eine Kollegin die Rechnung schon geschrieben, steht das oben und es wird nichts kopiert bzw. gespeichert; klicken zwei fast gleichzeitig, warnt BüroKit beide („fast gleichzeitig … bitte absprechen“).<!-- BÜRO-PC PRÜFEN (Lauf 4): mit zwei PCs und einem Testprojekt ansehen --></div>
+      <div class="tipp"><b>Später – mit der nächsten Mitteilung</b> (BüroKit 1.12): Kommt die Rechnung mit einer späteren Mitteilung desselben Projekts (meist eine gemeinsame Rechnung), im Rechnungs-Schritt unter „③ Rechnung geschrieben ✓“ auf <b>„Später – mit der nächsten Mitteilung“</b>. Die Karte steht dann zugeklappt in der Gruppe <b>„Rechnung später“</b> – sie ist nie weg; <b>„Doch jetzt abrechnen“</b> holt sie zurück. Kommt die nächste Mitteilung, steht dort „Diese Rechnung gilt auch für: 1. Mitteilung …“. Beim Abhaken fragt BüroKit: <b>„Ja, auch für die 1. Mitteilung“</b> hakt sie mit ab, <b>„Nein, nur diese Mitteilung“</b> lässt sie unter „Rechnung später“ (z. B. wenn bewusst eine eigene Rechnung kommt).</div>
+      <div class="tipp"><b>Erinnerung nach 8 Wochen:</b> Kommt so lange keine weitere Mitteilung, steht die Karte wieder unter „Rechnung schreiben“ mit gelber Zeile „… seit 8 Wochen keine weitere Mitteilung – jetzt abrechnen oder wieder später?“. <b>„Wieder später“</b> wartet noch einmal 8 Wochen.</div>
+      <div class="tipp"><b>Frühere Rechnung:</b> Gibt es zum Projekt schon eine Rechnung, steht gelb „Zu diesem Projekt gibt es schon eine Rechnung: 1. Mitteilung, vermerkt am … von …“. Die Positionen unten sind immer das ganze Projekt – bitte nur abrechnen, was noch nicht berechnet ist.</div>
+      <div class="tipp achtung">Eine Rechnung <b>nie über „Entfernen“ loswerden</b> – dann gilt die Mitteilung als nicht übergeben (Projektzentrale, Aufbewahrungsfrist in LagerKit). Dafür gibt es „Später – mit der nächsten Mitteilung“.</div>
       <div class="tipp">Ausführlich mit Übung: <a href="#buero-uebergabe">Übergabe ans Büro &amp; Rechnung</a>, Schritt 4. Gutachten aus der Zeit vor BüroKit 1.1 haben keinen Rechnungs-Schritt.</div>
     </div></div>
   </div>
@@ -2658,7 +2662,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="konventionen.js"></script>
 <script>
 'use strict';
-const VERSION = '0.42.0';
+const VERSION = '0.43.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
