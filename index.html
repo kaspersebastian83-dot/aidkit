@@ -174,6 +174,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 .ub-merk{margin:4px 0 12px;padding-left:22px}
 .ub-merk li{margin:0 0 4px}
 .ueb-gesehen{font-size:13px;color:var(--ok);margin:8px 0 0}
+.ueb-warn{font-size:13px;color:var(--warn,#9a5b00);margin:8px 0 0;padding:6px 10px;border:1px dashed currentColor;border-radius:8px}
 .tipp.ueb-rot{border-left-color:var(--err);background:#fdecea;color:#8a1f15}
 .tipp.ueb-frei{border-left-color:var(--ok)}
 .ueb-bericht .antwort{font-size:13px;margin:8px 0 0;min-height:0}
@@ -230,6 +231,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <a href="#brandschaden">Brandschaden von A bis Z</a>
   <a href="#uebung">Lernen durch Machen</a>
   <a href="#uebung-beleg">Abrechnung mit BelegKit</a>
+  <a href="#uebung-termin2">Zweiter Ortstermin</a>
   <a href="#ortstermin">Checkliste Ortstermin</a>
   <a href="#gutachten-aufbau">Aufbau eines Gutachtens</a>
   <a href="#bohrkern-ablauf">Bohrkerne: Schritt für Schritt</a>
@@ -302,6 +304,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <p><a href="#brandschaden"><b>Brandschaden von A bis Z</b></a> – der normale Weg durch alle Apps, vom Projekt bis zur Abrechnung</p>
   <p><a href="#uebung"><b>Lernen durch Machen: ein Brandschaden zum Üben</b></a> – ein erfundener Küchenbrand, einmal selbst durch alle Apps, in 30 bis 40 Minuten</p>
   <p><a href="#uebung-beleg"><b>Abrechnung mit BelegKit: Zeiten, Stand, Rechnung</b></a> – die kleine Übung danach: Zeiten eintragen, Stand speichern, die Rechnung von der Büroseite sehen, in 12 bis 15 Minuten</p>
+  <p><a href="#uebung-termin2"><b>Zweiter Ortstermin: Nachauftrag und 2. Mitteilung</b></a> – die Übung danach: Freimessung nach der Sanierung, Fotos je Termin, nur die neuen Proben ans Labor, die 2. Mitteilung und die Rechnung für beide, in 25 bis 30 Minuten</p>
   <p><a href="#ortstermin"><b>Checkliste Ortstermin Brandschaden</b></a> – ein A4-Blatt zum Abhaken: vorher, vor Ort, nachher</p>
   <p><a href="#gutachten-aufbau"><b>Aufbau eines Gutachtens Brandschaden</b></a> – was in welches Kapitel gehört, immer vom Brandbereich weg</p>
   <p><a href="#bohrkern-ablauf">Bohrkerne: Schritt für Schritt</a> – von der Vorbereitung im Büro bis zum Labor</p>
@@ -806,6 +809,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-grid"><div>
       <p>Jede App hat gelesen, was die vorige gespeichert hat – Projektdaten einmal eingetragen, Probennummern aus LabelKit bis in den Bericht, Werte aus ResultKit in Plan und Bericht. Genau so läuft ein echter Brandschaden: <a href="#brandschaden">Brandschaden von A bis Z</a>.</p>
       <p><b>Warum „Abrechnung“ offen bleibt:</b> Zeiten und Abrechnungsstand trägst du in BelegKit ein, und zwar erst, wenn das Büro die PDF erstellt hat. Das übst du in der kleinen Übung <a href="#uebung-beleg">Abrechnung mit BelegKit</a>.</p>
+      <p><b>Und wenn ein zweiter Ortstermin kommt</b> – Nachbeprobung, Freimessung, eine 2. Mitteilung? Das übst du in <a href="#uebung-termin2">Zweiter Ortstermin: Nachauftrag und 2. Mitteilung</a>, in derselben Runde.</p>
       <ul class="check">
         <li><input type="checkbox" id="ue10a"><label for="ue10a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts.</label></li>
         <li><input type="checkbox" id="ue10b"><label for="ue10b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
@@ -938,6 +942,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><b>„💾 Stand speichern“</b> nach „Ans Büro übergeben“, sobald die PDF des Büros da ist – dann stimmen die Seiten.</li>
         <li>Ändert sich danach etwas (Zeiten, Proben, Fotos, Bericht): neu speichern. BüroKit zeigt sonst gelb „⚠ Seit diesen Angaben … hat sich etwas geändert“.</li>
       </ol>
+      <p>Weiter geht es mit einem zweiten Ortstermin und der 2. Mitteilung: <a href="#uebung-termin2">Zweiter Ortstermin: Nachauftrag und 2. Mitteilung</a> – dann kommt auch BüroKits „Nur das Neue seit dieser Rechnung“ dran.</p>
       <ul class="check">
         <li><input type="checkbox" id="ub6a"><label for="ub6a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts.</label></li>
         <li><input type="checkbox" id="ub6b"><label for="ub6b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
@@ -945,6 +950,224 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div><div>
       <div class="tipp">Noch einmal von vorn? Im roten Band <b>„Übung zurücksetzen“</b>: Die Projektzentrale räumt deine Übungsrunde weg und legt eine neue mit der nächsten Nummer an. Dann den großen Übungsfall bis Schritt 9 und hier <b>„Haken zurücksetzen“</b>.</div>
       <div class="tipp">Mehr dazu: <a href="#app-belegkit">BelegKit Schritt für Schritt</a> und <a href="#buero-uebergabe">Übergabe ans Büro &amp; Rechnung</a>.</div>
+      <a class="app-oeffnen" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="nav-schritte"><button type="button" class="schritt-zurueck">← Zurück</button><button type="button" class="schritt-weiter primaer">Weiter →</button></div>
+</section>
+
+<section id="uebung-termin2" class="ablauf" data-speicher="aidkit-uebung-termin2-haken">
+  <h1>Zweiter Ortstermin: Nachauftrag und 2. Mitteilung</h1>
+  <p class="lead">Die Übung nach dem großen Übungsfall: Nach der Sanierung kommst du ein zweites Mal ins Haus – Freimessung in Küche und Flur. Du trägst den Termin ein, ordnest die Fotos zu, gibst nur die neuen Proben ans Labor, setzt die Punkte in denselben Plan und schreibst die 2. Mitteilung. Gleiche Übungsrunde, gleicher Übungsordner; im Büro kommt nichts davon an. Rechne mit 25 bis 30 Minuten.</p>
+  <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
+  <div class="karte ueb-projekt kein-druck" id="ueb-termin2-projekt" aria-live="polite"><p id="ueb-termin2-projekt-text">Übungsprojekt wird gesucht …</p><div id="ueb-termin2-projekt-knopf"></div></div>
+  <ol class="schritte" aria-label="Schritte"></ol>
+
+  <div class="karte schritt" data-schritt="1" data-titel="Start">
+    <div class="schritt-kopf"><h2>1 · In deiner Übungsrunde weitermachen</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · 1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> dort weitermachen, wo der große Übungsfall mit der Übergabe der 1. Mitteilung aufgehört hat.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz1a"><label for="uz1a">Voraussetzung: <a href="#uebung">Lernen durch Machen</a> bis Schritt 9 <b>„Übergabe ans Büro“</b> – in derselben Runde. Die kleine Übung <a href="#uebung-beleg">Abrechnung mit BelegKit</a> ist freiwillig; sie entscheidet nur, welcher Weg am Ende in BüroKit gilt.</label></li>
+        <li><input type="checkbox" id="uz1b"><label for="uz1b">Steht die Projektzentrale gerade in deinem echten Archivordner: <b>„⋯ Büro &amp; Apps“</b> › <b>„🎓 Übung: ein Brandschaden zum Üben“</b> → <b>„Wechseln“</b>.</label></li>
+        <li><input type="checkbox" id="uz1c"><label for="uz1c">Oben in der Projektzentrale steht das rote Band <b>„ÜBUNG – du arbeitest im Übungsordner“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Oben in diesem Kapitel steht „Dein Übungsprojekt: 26.99… ÜBUNG Musterstraße Musterstadt &lt;dein Kürzel&gt;“.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="start" hidden></p>
+    </div><div>
+      <div class="tipp">In dieser Übung liegt alles an einem Tag: Übergabe der 1. Mitteilung, zweiter Termin, Nachauftrag. Im echten Projekt liegen Tage oder Wochen dazwischen – an zwei Stellen merkst du das (Schritt 3 und Schritt 8).</div>
+      <div class="tipp">Waren Apps schon offen, kennen sie den Übungsordner erst nach einmal <b>neu laden</b> (F5). Am einfachsten: die Knöpfe hier im Handbuch nehmen.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="2" data-titel="Termin">
+    <div class="schritt-kopf"><h2>2 · Projektzentrale: zweiter Ortstermin</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · 2 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> einen zweiten Besuch im selben Projekt eintragen – Termin 1 bleibt, wie er ist.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz2a"><label for="uz2a">Projekt links anklicken → Karte <b>„Projektdaten“</b> aufklappen → <b>„+ Weiterer Ortstermin“</b>.</label></li>
+        <li><input type="checkbox" id="uz2b"><label for="uz2b">Bezeichnung <code>Freimessung</code>, „Wer war da“ dein Kürzel – und <b>zuletzt</b> das Datum: <b>heute</b>. Erst mit dem Datum wird der Termin gespeichert.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In den Projektdaten stehen jetzt zwei Ortstermine – „1“ und „2 · Freimessung“ mit heutigem Datum. Sonst ändert sich nichts, „Jetzt dran“ bleibt bei der 1. Mitteilung.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="termin" hidden></p>
+    </div><div>
+      <div class="tipp achtung"><b>Nicht das Feld „Ortstermin“ oben ändern</b> – das ist Termin 1. Der zweite Termin ist eine eigene Zeile.</div>
+      <div class="tipp">Merksatz: Ein zweiter Termin ist nur ein Eintrag in den Projektdaten – die Apps richten sich danach.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="3" data-titel="Fotos">
+    <div class="schritt-kopf"><h2>3 · FotoKit: Fotos des zweiten Termins</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale → FotoKit · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> Fotos bleiben in ihrem Unterordner – FotoKit fragt je Ordner, zu welchem Termin er gehört.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz3a"><label for="uz3a">In der Projektzentrale im roten Band <b>„Fotos für Termin 2 anlegen“</b>. Die Meldung sagt: „4 Übungsfotos in „Fotos/fotos &lt;Kürzel&gt; &lt;TT.MM&gt;“ angelegt – in FotoKit dem Termin zuordnen.“</label></li>
+        <li><input type="checkbox" id="uz3b"><label for="uz3b">„FotoKit öffnen ↗“. Über den Fotos steht je Ordner eine Frage: für die Fotos direkt in „Fotos“ „Ortstermin am … ? (Aufnahmedatum der Fotos)“, für den neuen Ordner „Ortstermin am &lt;heute&gt; (Freimessung)? (Datum im Ordnernamen)“ – jeweils <b>„Ja“</b>.</label></li>
+        <li><input type="checkbox" id="uz3c"><label for="uz3c">Oben „Termin 2“ wählen, zwei Fotos beschreiben (z. B. „Küche Decke gereinigt“).</label></li>
+        <li><input type="checkbox" id="uz3d"><label for="uz3d"><b>„Bilddokumentation erstellen →“</b> → „Für welchen Termin?“ steht auf Termin 2 → <b>„PDF erstellen“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Oben „Termin 1 · … (8) · Termin 2 · … (4)“, keine gelbe Zeile „Noch ohne Ortstermin“ mehr; in „Fotos“ liegt eine neue Bilddokumentation.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="fotos" hidden></p>
+    </div><div>
+      <div class="tipp">FotoKit ordnet nie ohne Klick zu – solange du nicht „Ja“ sagst, stehen die Fotos gelb „Noch ohne Ortstermin“.</div>
+      <div class="tipp">Die neue PDF heißt „… (2).pdf“: Die Bilddokumentation von Termin 1 hast du heute erstellt, sie trägt dasselbe Datum. Im echten Projekt hat jede das Datum ihres Termins.</div>
+      <div class="tipp">Den Knopf „Fotos für Termin 2 anlegen“ gibt es nur in der Übung. Im echten Projekt legst du die Fotos des zweiten Termins in einen eigenen Unterordner mit dem Datum im Namen, z. B. „fotos Ka 20.08“.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+      <a class="app-oeffnen" data-ueb-app="fotokit" href="../Bildumbenenner/" target="bildumbenenner" rel="noopener">FotoKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="4" data-titel="Nachauftrag">
+    <div class="schritt-kopf"><h2>4 · LabelKit: Nachauftrag</h2><span class="ort buero">Büro</span><span class="dauer">LabelKit · 4 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> nur die neuen Proben ans Labor – die von Termin 1 sind schon dort.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz4a"><label for="uz4a">Kachel <b>„PAK-Wischproben“</b> → dreimal <b>„+ Probe“</b>: <code>EG Küche Brandraum Decke</code> / <code>gereinigt</code> / <code>Untersicht</code> · <code>EG Küche Brandraum Wand B</code> / <code>gereinigt</code> / <code>Ansicht</code> · <code>EG Flur Wand A</code> / <code>gereinigt</code> / <code>Ansicht</code>.</label></li>
+        <li><input type="checkbox" id="uz4b"><label for="uz4b">Kachel <b>„Chlorid-Wischproben“</b> → <b>„Alle PAK-Proben übernehmen“</b> – es kommen nur die drei neuen.</label></li>
+        <li><input type="checkbox" id="uz4c"><label for="uz4c">Unten weiter → Rückfrage <b>„Welche Proben sind schon beim Labor?“</b> → <b>„Übernehmen“</b>.</label></li>
+        <li><input type="checkbox" id="uz4d"><label for="uz4d">Oben „Welche Proben?“ steht auf <b>„Nachauftrag: nur die 6 neuen (P12–P17)“</b> → klein <b>„Weiter zum Laborauftrag“</b> → <b>„Laborauftrag speichern →“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Die neuen Proben tragen das Datum von Termin 2. In „Laboraufträge“ liegen neben den alten Dateien neue mit „…_Auftrag-2_Laborübergabe.xls“.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="nachauftrag" hidden></p>
+    </div><div>
+      <div class="tipp ueb-rot"><b>Die Excel-Dateien nie ins Eurofins-Portal kopieren.</b> Die Laborübergaben tragen kein „ÜBUNG“ – nur die Nummer 26.99… verrät die Übung.</div>
+      <div class="tipp">Fragt der Browser „Diese Datei gibt es im Ordner schon: …Brandgeruch….rtf“ → <b>„OK“</b>. LabelKit schreibt die Brandgeruch-Datei beim Nachauftrag noch einmal; in der Übung ist das harmlos.</div>
+      <div class="tipp">Die Nummern vergibt LabelKit (erst PAK, dann Chlorid) – stehen bei dir andere als P12–P17, nimm die, die LabelKit sagt.</div>
+      <div class="tipp">Merksatz: Nachauftrag = nur die neuen Proben, die Nummern laufen weiter, Auftrag 1 bleibt unberührt.</div>
+      <a class="app-oeffnen" data-ueb-app="labelkit" href="../labelkit/" target="labelkit" rel="noopener">LabelKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="5" data-titel="Labor">
+    <div class="schritt-kopf"><h2>5 · Das Labor hat geantwortet (Bericht 2)</h2><span class="ort buero">Büro</span><span class="dauer">Handbuch · 1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> den Prüfbericht zum Nachauftrag bekommen, ohne auf das Labor zu warten.</p>
+      <div class="ueb-bericht kein-druck">
+        <button type="button" class="primaer" id="ueb-bericht2-knopf" disabled>Übungs-Prüfbericht 2 herunterladen</button>
+        <p class="antwort" id="ueb-bericht2-status" aria-live="polite"></p>
+      </div>
+      <ul class="check">
+        <li><input type="checkbox" id="uz5a"><label for="uz5a"><b>„Übungs-Prüfbericht 2 herunterladen“</b> – zwei Dateien „AR-UEBUNG-00…-02.xml“ und „.pdf“ landen im Download-Ordner.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Unter dem Knopf „✓ Heruntergeladen: … – 6 Proben (Auftrag 2)“. Im PDF steht auf jeder Seite „ÜBUNG – erfundener Prüfbericht …“.</p>
+    </div><div>
+      <div class="tipp">Der Bericht enthält nur die Proben des Nachauftrags – mit den Werten einer Freimessung nach der Sanierung (alles unter Referenzwert bzw. unterhalb). Der erste Bericht bleibt, wie er ist.</div>
+      <div class="tipp">Steht dort „Erst in LabelKit den Nachauftrag speichern …“: Schritt 4 ist noch nicht fertig.</div>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="6" data-titel="ResultKit">
+    <div class="schritt-kopf"><h2>6 · ResultKit: Bericht 2 übernehmen</h2><span class="ort buero">Büro</span><span class="dauer">ResultKit · 2 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> sehen, dass ResultKit zu jeder Probe ihren Laborauftrag kennt.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz6a"><label for="uz6a">Kachel <b>„Labor“</b> → <b>„Berichte importieren →“</b> → beide Dateien von Bericht 2 wählen → <b>„Ablegen“</b>.</label></li>
+        <li><input type="checkbox" id="uz6b"><label for="uz6b"><b>„Ergebnisse übernehmen →“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Vorher „Auftrag 2 (…): 0 von 6 · 6 offen“, danach „Auftrag 1 (…): 11 von 11 ✓ · Auftrag 2 (…): 6 von 6 ✓“ – alle neuen Werte unter Referenzwert bzw. unterhalb.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="resultkit" hidden></p>
+    </div><div>
+      <div class="tipp">Den ersten Bericht nicht noch einmal importieren – er ist schon übernommen.</div>
+      <a class="app-oeffnen" data-ueb-app="resultkit" href="../resultkit/" target="resultkit" rel="noopener">ResultKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="7" data-titel="Plan">
+    <div class="schritt-kopf"><h2>7 · PlanKit: neue Punkte im selben Plan</h2><span class="ort buero">Büro</span><span class="dauer">PlanKit · 4 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> derselbe Grundriss, neue Punkte – die von Termin 1 stehen grau daneben.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz7a"><label for="uz7a">Gelbe Leiste „⚠ Neuerer Laborstand in ResultKit …“ → <b>„Proben übernehmen …“</b> → im Dialog den Bericht <b>„…-02“</b> wählen → <b>„Übernehmen“</b>.</label></li>
+        <li><input type="checkbox" id="uz7b"><label for="uz7b">Die 6 neuen Proben in den Plan tippen – neben die grauen Punkte von Termin 1.</label></li>
+        <li><input type="checkbox" id="uz7c"><label for="uz7c">Schritt ③: Darstellung <b>„Probenplan“</b>, „PDF · A4“ → <b>„PDF speichern →“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> „Ausgabe für den Ortstermin am … – 6 Proben, 11 frühere grau“; in „Pläne“ liegt „Probenplan … - Termin TT.MM.JJJJ.pdf“. Der Plan von Termin 1 bleibt.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="plan" hidden></p>
+    </div><div>
+      <div class="tipp achtung">Im Übernahme-Dialog stehen <b>beide</b> Berichte. Der obere („-01“, „bereits im Plan“) bringt keine neuen Proben – dann gibt ③ den Plan für Termin 1 aus.</div>
+      <div class="tipp">Für die 2. Mitteilung den <b>„Probenplan“</b> ausgeben: Eine Ergebniskarte allein zählt in der Projektzentrale nicht als Plan.</div>
+      <a class="app-oeffnen" data-ueb-app="plankit" href="../Probenplan/" target="plankit" rel="noopener">PlanKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="8" data-titel="2. Mitteilung">
+    <div class="schritt-kopf"><h2>8 · Projektzentrale: 2. Mitteilung beginnen</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> selbst festlegen, was zur 2. Mitteilung gehört – nichts wird still zugeordnet.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz8a"><label for="uz8a"><b>„Mehr zum Projekt …“</b> › <b>„Weitere Mitteilung beginnen …“</b>. Es kommt die Rückfrage „2. Mitteilung beginnen“ mit je einer Zeile für die Ortstermine und die Laboraufträge.</label></li>
+        <li><input type="checkbox" id="uz8b"><label for="uz8b">Genau drei Haken ändern: bei <b>Termin 2</b> den Haken bei der 1. Mitteilung <b>weg</b> und bei der 2. Mitteilung <b>an</b>; bei <b>Auftrag 2</b> den Haken bei der 2. Mitteilung <b>an</b>.</label></li>
+        <li><input type="checkbox" id="uz8c"><label for="uz8c">„Anlass (optional)“ <code>Freimessung</code> → <b>„Anlegen“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Oben „1. Mitteilung beim Büro · 2. Mitteilung in Arbeit“ und „Bezug der 2. Mitteilung: Termin … (Freimessung) · Auftrag 2 …“; „Jetzt dran“ sagt <b>„Brandbericht schreiben →“</b>.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="mitteilung" hidden></p>
+      <p class="ueb-warn kein-druck" data-ueb-warn="mitteilung" hidden></p>
+    </div><div>
+      <div class="tipp">Warum von Hand? Die Projektzentrale schlägt nur vor, was <b>nach</b> dem Tag der Übergabe kam – in der Übung liegt alles am selben Tag (Satz „… nicht vorgewählt, bitte prüfen“). Im echten Projekt kommt der zweite Termin Tage später: Dann bietet „Jetzt dran“ die 2. Mitteilung von selbst an und hakt richtig vor.</div>
+      <div class="tipp">Falsch gehakt? Rechts neben „Bezug der 2. Mitteilung“ steht <b>„ändern“</b> – solange die 2. Mitteilung nicht beim Büro ist.</div>
+      <div class="tipp">Merksatz: Eine Mitteilung ist ein Paket aus Terminen und Aufträgen. Danach richtet sich jede App.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="9" data-titel="Bericht">
+    <div class="schritt-kopf"><h2>9 · BerichtKit: Bericht zur 2. Mitteilung</h2><span class="ort buero">Büro</span><span class="dauer">BerichtKit · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> sehen, dass Bericht 2 nur den zweiten Termin und Auftrag 2 enthält.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz9a"><label for="uz9a">In der Projektzentrale <b>„Brandbericht schreiben →“</b>. Oben in BerichtKit steht „Für welche Mitteilung?“ auf der <b>2. Mitteilung</b>.</label></li>
+        <li><input type="checkbox" id="uz9b"><label for="uz9b">„Welche Form?“ → <b>„Untersuchungsbericht“</b> – eine Freimessung braucht kein Sanierungskonzept (6. heißt dann „Schlussfolgerungen“, kein Abschnitt 8).</label></li>
+        <li><input type="checkbox" id="uz9c"><label for="uz9c"><b>„Brandbericht als Word speichern →“</b> → <b>„Trotzdem speichern“</b> (die Lücken bleiben gelb – wie im großen Übungsfall).</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Im Bericht stehen nur die neuen Proben, Abschnitt 3 nennt nur den zweiten Termin, Anlage 1 den Prüfbericht „…-02“; „Brandgeruch-Prüfung gehört zur 1. Mitteilung – hier nicht im Bericht.“ Gespeichert als „Mitteilungen/2._Mitteilung_26.99….docx“.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="bericht" hidden></p>
+    </div><div>
+      <div class="tipp">Die 1. Mitteilung bleibt, wie sie übergeben wurde – BerichtKit schreibt jetzt nur die 2.</div>
+      <div class="tipp">Steht „Für welche Mitteilung?“ auf der 1. Mitteilung oder fehlt der Prüfbericht -02: zurück zu Schritt 8 und den Bezug prüfen.</div>
+      <a class="app-oeffnen" data-ueb-app="berichtkit" href="../berichtkit/" target="berichtkit" rel="noopener">BerichtKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="10" data-titel="Büro">
+    <div class="schritt-kopf"><h2>10 · Übergabe und Büro</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale → BüroKit · 4 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> die 2. Mitteilung übergeben und sehen, wie das Büro die Rechnung macht – meist eine für beide Mitteilungen.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="uz10a"><label for="uz10a">In BerichtKit <b>„Ans Büro übergeben →“</b> → in der Projektzentrale die Anlagen ansehen (Prüfbericht 2, Bilddokumentation Termin 2, Probenplan Termin 2) → übergeben → <b>„Trotzdem übergeben“</b> → <b>„BüroKit öffnen ↗“</b>.</label></li>
+        <li><input type="checkbox" id="uz10b"><label for="uz10b"><b>Wenn du die kleine Übung „Abrechnung mit BelegKit“ nicht gemacht hast (Weg A):</b> an der Karte der 1. Mitteilung <b>„Später – mit der nächsten Mitteilung“</b> (der Browser fragt nach → „OK“). An der 2. steht „Diese Rechnung gilt auch für: 1. Mitteilung …“ → <b>„③ Rechnung geschrieben ✓“</b> (der Browser fragt wegen fehlender BelegKit-Angaben → „OK“) → <b>„Ja, auch für die 1. Mitteilung“</b>.</label></li>
+        <li><input type="checkbox" id="uz10c"><label for="uz10c"><b>Wenn du sie gemacht hast (Weg B, die 1. ist schon abgerechnet):</b> in BelegKit den zweiten Ortstermin eintragen und <b>„💾 Stand speichern“</b>; in BüroKit an der 2. <b>„Nur das Neue seit dieser Rechnung“</b> → <b>„① Neue Positionen kopieren“</b> (nur ansehen) → <b>„③ Rechnung geschrieben ✓“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> BüroKit zeigt „Nichts offen – alles erledigt. 🎉“; in der Projektzentrale „Alles erledigt“ – „Versandt und abgerechnet.“</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="buero" hidden></p>
+    </div><div>
+      <div class="tipp ueb-rot"><b>Die Kopien aus BelegKit und BüroKit nie in MOS'aik einfügen.</b></div>
+      <div class="tipp">Gegenlesen, PDF und Versand der 2. Mitteilung gehen wie im großen Übungsfall – in BüroKit <b>„Gegengelesen ✓“</b>, <b>„PDF ist gemacht ✓“</b>, <b>„Versandt ✓“</b>. „Versandt ✓“ verschickt nichts, es ist nur ein Haken.</div>
+      <div class="tipp">Die 1. Mitteilung ist schon beim Büro – sie bleibt unverändert. Merksatz: Meist eine Rechnung für beide Mitteilungen („später“) – oder nur das Neue nachberechnen.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+      <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
+      <a class="app-oeffnen" data-ueb-app="aufwandkit" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="11" data-titel="Geschafft">
+    <div class="schritt-kopf"><h2>11 · Das hast du gerade gemacht</h2><span class="ort buero">Büro</span><span class="dauer">1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p><b>Drei Sätze zum Mitnehmen:</b></p>
+      <ol class="ub-merk">
+        <li>Ein zweiter Termin ist nur ein Eintrag in den Projektdaten – Fotos, Proben und Plan richten sich danach.</li>
+        <li>Nachauftrag = nur die neuen Proben ans Labor; Auftrag 1 bleibt, wie er ist.</li>
+        <li>Eine Mitteilung ist ein Paket aus Terminen und Aufträgen – du legst es fest, keine App ordnet still zu.</li>
+      </ol>
+      <ul class="check">
+        <li><input type="checkbox" id="uz11a"><label for="uz11a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts.</label></li>
+        <li><input type="checkbox" id="uz11b"><label for="uz11b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Noch einmal von vorn? Im roten Band <b>„Übung zurücksetzen“</b>: neue Runde mit der nächsten Nummer. Dann den großen Übungsfall bis Schritt 9 und hier <b>„Haken zurücksetzen“</b>.</div>
+      <div class="tipp">Mehr dazu: <a href="#buero-uebergabe">Übergabe ans Büro &amp; Rechnung</a>.</div>
       <a class="app-oeffnen" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
     </div></div>
   </div>
@@ -3030,7 +3253,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.48.0';
+const VERSION = '0.49.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3382,8 +3605,8 @@ const UEBUNG_PROBEN = [   // Station 3: die zwei Proben, die der Kollege selbst 
   { geschoss: 'EG', raum: 'Wohnzimmer', bauteil: 'Wand C', beaufschlagung: 'mit Staub', oberflaeche: 'Ansicht' },
 ];
 document.querySelectorAll('[data-ueb-probe]').forEach(el => { el.textContent = K.wischLabelKit(UEBUNG_PROBEN[+el.dataset.uebProbe])[el.dataset.teil]; });
-const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], baut: false, gelesen: 0 };
-const UEB_KAPITEL = ['uebung', 'uebung-beleg'];   // Kapitel mit Übungs-Technik (Kernweg und Nebentour)
+const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], blobs2: [], baut: false, baut2: false, gelesen: 0 };
+const UEB_KAPITEL = ['uebung', 'uebung-beleg', 'uebung-termin2'];   // Kapitel mit Übungs-Technik (Kernweg und Nebentouren)
 const uebAlle = sel => document.querySelectorAll(UEB_KAPITEL.map(k => '#' + k + ' ' + sel).join(', '));
 uebAlle('[data-ueb-app]').forEach(a => { a.dataset.basis = a.getAttribute('href'); });
 /** App-Knöpfe im Kapitel: wie projektNavigation in der Projektzentrale. Zeigt das Fenster der App schon dieselbe Adresse (nur ein anderes
@@ -3513,6 +3736,87 @@ async function ubGesehen(proj, runde){
   });
   return g;
 }
+/* Nebentour „Zweiter Ortstermin“ (#uebung-termin2, 0.49.0): je Schritt aus den Dateien, die Projektzentrale, FotoKit, LabelKit, ResultKit,
+   PlanKit, BerichtKit und BüroKit schreiben (nur lesen). Termin 2 = erster weiterer Ortstermin mit gültigem Datum (wie die Projektzentrale 1.63,
+   „Fotos für Termin 2 anlegen“). Dazu eine gelbe Zeile, wenn die 2. Mitteilung angelegt ist, Termin 2 oder Auftrag 2 aber nicht bei ihr stehen
+   (nur Anzeige – zugeordnet wird in der Projektzentrale). */
+const ZT_ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
+const ztDe = iso => { const m = ZT_ISO.exec(iso || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+function ztTermin2(pj){
+  for (const t of (pj && Array.isArray(pj.weitereOrtstermine) ? pj.weitereOrtstermine : [])){
+    const n = /^t(\d+)$/.exec(String(t && t.id || '')); if (!n || Number(n[1]) < 2) continue;
+    const m = ZT_ISO.exec(String(t.datum || '')); if (!m) continue;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); if (d.toISOString().slice(0, 10) !== t.datum) continue;
+    return { id: t.id, datum: t.datum, bezeichnung: String(t.bezeichnung || '').trim() };
+  }
+  return null;
+}
+const ZT_WORD2_RE = /^2[._\s]*Mitteilung(?![a-zäöüß]).*\.docx$/i;
+const ztBasis = x => String(x || '').normalize('NFC').split(/[\\/]/).pop();
+async function ztGesehen(proj, runde){
+  const nr = uebNr(runde), S = SpektronOrdner, g = { warn: {} }, start = ['dein Übungsprojekt ist da'];
+  const sicher = async f => { try{ return await f(); }catch(e){ return null; } };
+  const pj = await uebPj(proj), t2 = ztTermin2(pj);
+  // Büro: Gutachten-Aufgaben und der neueste Rechnungs-Vermerk je Aufgabe
+  const buero = await sicher(async () => (await S.ort(proj, 'buero')).dir), aufgaben = [], rechnung = new Map();
+  await sicher(async () => { const a = await S.unter(buero, ['aufgaben'], false);
+    for (const x of await uebDateien(a)) if (/\.json$/i.test(x)) await sicher(async () => { const j = await uebJson(a, x); if (j && j.format === 'spektron-buerokit' && j.typ === 'aufgabe') aufgaben.push(j); }); });
+  await sicher(async () => { const v = await S.unter(buero, ['vermerke'], false);
+    for (const x of await uebDateien(v)) if (/\.json$/i.test(x)) await sicher(async () => {
+      const j = await uebJson(v, x); if (!j || j.format !== 'spektron-buerokit' || j.typ !== 'vermerk' || j.schritt !== 'rechnung' || typeof j.zeit !== 'string') return;
+      const alt = rechnung.get(j.aufgabe); if (!alt || alt.zeit.localeCompare(j.zeit) < 0 || (alt.zeit === j.zeit && String(alt.id).localeCompare(String(j.id)) < 0)) rechnung.set(j.aufgabe, j); }); });
+  const zweite = aufgaben.filter(j => ZT_WORD2_RE.test(ztBasis(j.word)));
+  if (aufgaben.some(j => !ZT_WORD2_RE.test(ztBasis(j.word)))) start.push('die 1. Mitteilung liegt beim Büro');
+  g.start = start.join(' · ');
+  if (t2) g.termin = `zweiter Ortstermin am ${ztDe(t2.datum)}${t2.bezeichnung ? ' (' + t2.bezeichnung + ')' : ''}`;
+  // FotoKit: ein Ordner Termin 2 zugeordnet und eine Bilddokumentation für Termin 2 gemerkt
+  if (t2) await sicher(async () => {
+    const j = await uebJson((await S.ort(proj, 'fotokit')).dir, '_Bildumbenenner.json'), e = j.extensions && typeof j.extensions === 'object' ? j.extensions : {};
+    const ot = j.ordnerTermine || e.ordnerTermine || {}, docs = j.bilddokus || e.bilddokus || {};
+    const ordner = Object.entries(ot).filter(([, v]) => v && v.termin === t2.id).map(([k]) => k);
+    if (ordner.length && docs[t2.id]) g.fotos = `Fotos dem zweiten Termin zugeordnet („${ordner.map(k => k || 'Fotos').join('“, „')}“), Bilddokumentation für Termin 2`;
+  });
+  // LabelKit: Auftrag 2 in der Projektdatei und seine Laborübergabe
+  let a2 = null;
+  await sicher(async () => {
+    const w = await S.labelkitWahl((await S.ort(proj, 'labelkit')).dir, runde), d = w.datei ? JSON.parse(w.datei.text) : null;
+    a2 = d && Array.isArray(d.weitereAuftraege) ? d.weitereAuftraege.find(a => a && a.id === 'a2' && Array.isArray(a.proben) && a.proben.length) : null;
+    const xls = (await uebDateien(await S.unter(proj, ['Laboraufträge'], false))).some(x => x.normalize('NFC').startsWith(nr + '_') && /_Auftrag-2_Laborübergabe\.xls$/i.test(x.normalize('NFC')));
+    if (a2 && xls) g.nachauftrag = `Nachauftrag gespeichert, ${a2.proben.length} neue Proben beim Labor (Auftrag 2)`;
+  });
+  // ResultKit: Proben mit Ergebnis, die zu Auftrag 2 gehören
+  await sicher(async () => {
+    // ResultKit (ab 2.7.0): der Auftrag je Probe steht in auftrag.proben[].auftrag, die Werte in berichte[].proben[] – verbunden über „label“
+    const e = await uebJson((await S.ort(proj, 'resultkit')).dir, '_Ergebnisse.json'), mit = new Set();
+    const a2l = new Set((e.auftrag && Array.isArray(e.auftrag.proben) ? e.auftrag.proben : []).filter(p => p && p.auftrag === 'a2').map(p => String(p.label).toUpperCase()));
+    for (const b of Array.isArray(e.berichte) ? e.berichte : []) for (const p of Array.isArray(b && b.proben) ? b.proben : [])
+      if (p && a2l.has(String(p.label).toUpperCase()) && Array.isArray(p.werte) && p.werte.length) mit.add(String(p.label).toUpperCase());
+    if (mit.size) g.resultkit = `Ergebnisse von Auftrag 2 übernommen (${mit.size} Proben)`;
+  });
+  // PlanKit: Probenplan-PDF mit dem Datum von Termin 2 im Namen
+  if (t2) await sicher(async () => {
+    const soll = ztDe(t2.datum), plaene = await uebDateien(await S.unter(proj, ['Pläne'], false));
+    if (plaene.some(x => { const m = /^Probenplan .* - Termin (\d{2}\.\d{2}\.\d{4})\b.*\.pdf$/i.exec(x.normalize('NFC')); return m && m[1] === soll; })) g.plan = `Probenplan für den Termin am ${soll}`;
+  });
+  // Projektzentrale: 2. Mitteilung mit Termin 2 und Auftrag 2 – sonst gelb
+  if (t2) {
+    const l = pj && Array.isArray(pj.weitereMitteilungen) ? pj.weitereMitteilungen.filter(Boolean) : [], m2 = l.find(m => Number(m.nr) === 2), m1 = l.find(m => Number(m.nr) === 1);
+    if (m2){
+      const hat = (m, k, id) => !!m && Array.isArray(m[k]) && m[k].includes(id), fehler = [];
+      if (hat(m1, 'termine', t2.id)) fehler.push('Termin 2 steht noch bei der 1. Mitteilung');
+      if (!hat(m2, 'termine', t2.id)) fehler.push('Termin 2 fehlt bei der 2. Mitteilung');
+      if (a2 && !hat(m2, 'auftraege', 'a2')) fehler.push('Auftrag 2 fehlt bei der 2. Mitteilung');
+      if (a2 && hat(m1, 'auftraege', 'a2')) fehler.push('Auftrag 2 steht noch bei der 1. Mitteilung');
+      if (fehler.length) g.warn.mitteilung = '⚠ ' + fehler.join(' · ') + ' – in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.';
+      else g.mitteilung = 'die 2. Mitteilung hat Termin 2' + (a2 ? ' und Auftrag 2' : '');
+    }
+  }
+  // BerichtKit: Word-Datei der 2. Mitteilung
+  await sicher(async () => { if ((await uebDateien(await S.unter(proj, ['Mitteilungen'], false))).some(x => ZT_WORD2_RE.test(x.normalize('NFC')))) g.bericht = 'Word-Datei der 2. Mitteilung in „Mitteilungen“'; });
+  // Büro: Übergabe der 2. Mitteilung, dann ihr Rechnungs-Vermerk
+  if (zweite.length) g.buero = zweite.some(j => { const v = rechnung.get(j.id); return v && v.wert === true; }) ? 'die 2. Mitteilung liegt beim Büro · Rechnung geschrieben (im Übungsordner)' : 'die 2. Mitteilung liegt beim Büro';
+  return g;
+}
 /** Je Kapitel: Projekt-Zeile (eigene IDs), was „Im Projekt gesehen ✓“ liest, und der Satz „so startest du“. */
 const UEB_STARTE = 'Starte die Übung in der Projektzentrale: „⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“ (Schritt 1).';
 const KAP = {
@@ -3520,6 +3824,9 @@ const KAP = {
   'uebung-beleg': { box: 'ueb-beleg-projekt', text: 'ueb-beleg-projekt-text', knopf: 'ueb-beleg-projekt-knopf', zugriff: 'ueb-beleg-zugriff', gesehen: ubGesehen,
     nachReset: ' Danach den großen Übungsfall bis Schritt 9 – dann geht es hier weiter.',
     starte: 'Diese kleine Übung baut auf dem großen Übungsfall auf: Starte die Übung in der Projektzentrale („⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“) und gehe <a href="#uebung">Lernen durch Machen</a> bis Schritt 9.' },
+  'uebung-termin2': { box: 'ueb-termin2-projekt', text: 'ueb-termin2-projekt-text', knopf: 'ueb-termin2-projekt-knopf', zugriff: 'ueb-termin2-zugriff', gesehen: ztGesehen,
+    nachReset: ' Danach den großen Übungsfall bis Schritt 9 – dann geht es hier weiter.',
+    starte: 'Diese Übung baut auf dem großen Übungsfall auf: Starte die Übung in der Projektzentrale („⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“) und gehe <a href="#uebung">Lernen durch Machen</a> bis Schritt 9.' },
 };
 function uebZeigen(e, gesehen, kap = 'uebung'){
   const K = KAP[kap], box = $(K.box), text = $(K.text), knopf = $(K.knopf), bk = $('ueb-bericht-knopf');
@@ -3543,7 +3850,12 @@ function uebZeigen(e, gesehen, kap = 'uebung'){
   UEB.runde = e.stand === 'ok' ? e.runde : null; UEB.nr = UEB.runde ? uebNr(UEB.runde) : '';
   uebAlle('[data-ueb-app]').forEach(a => { a.setAttribute('href', UEB.runde ? a.dataset.basis + '#projekt=' + encodeURIComponent(UEB.runde) : a.dataset.basis); });
   $(kap).querySelectorAll('[data-ueb-gesehen]').forEach(p => { const t = gesehen && gesehen[p.dataset.uebGesehen]; p.hidden = !t; p.textContent = t ? 'Im Projekt gesehen ✓ – ' + t : ''; });
+  $(kap).querySelectorAll('[data-ueb-warn]').forEach(p => { const t = gesehen && gesehen.warn && gesehen.warn[p.dataset.uebWarn]; p.hidden = !t; p.textContent = t || ''; });
   bk.disabled = !UEB.runde || UEB.baut;
+  const bk2 = $('ueb-bericht2-knopf'), st2 = $('ueb-bericht2-status');
+  bk2.disabled = !UEB.runde || UEB.baut2;
+  if (st2.dataset.fertig && st2.dataset.fertig !== UEB.runde){ delete st2.dataset.fertig; UEB.blobs2.splice(0).forEach(u => URL.revokeObjectURL(u)); }
+  if (!UEB.baut2 && !st2.dataset.fertig) st2.textContent = UEB.runde ? 'Der Bericht entsteht aus dem Nachauftrag in der LabelKit-Datei von ' + UEB.runde + '.' : 'Erst die Übung in der Projektzentrale starten – dann baut das Handbuch den Bericht aus deinem Übungsprojekt.';
   const st = $('ueb-bericht-status');
   if (st.dataset.fertig && st.dataset.fertig !== UEB.runde){ delete st.dataset.fertig; UEB.blobs.splice(0).forEach(u => URL.revokeObjectURL(u)); }   // andere Runde oder keine Übung mehr: alte Zeile und Links weg
   if (UEB.baut || st.dataset.fertig) return;
@@ -3561,8 +3873,8 @@ async function uebAktualisieren(){
   try{ await UEB.lauf; } finally { UEB.lauf = null; }
 }
 function uebHeute(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-function uebDownload(daten, name, typ){
-  const url = URL.createObjectURL(new Blob([daten], { type: typ })); UEB.blobs.push(url);
+function uebDownload(daten, name, typ, liste = UEB.blobs){
+  const url = URL.createObjectURL(new Blob([daten], { type: typ })); liste.push(url);
   const a = document.createElement('a'); a.href = url; a.download = name; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
   return url;
 }
@@ -3574,7 +3886,7 @@ $('ueb-bericht-knopf').onclick = async () => {
     const e = await uebSuchen();
     if (e.stand !== 'ok'){ out.textContent = 'Kein Übungsprojekt gefunden – erst die Übung in der Projektzentrale starten (Schritt 1).'; return; }
     const w = await SpektronOrdner.labelkitWahl((await SpektronOrdner.ort(e.proj, 'labelkit')).dir, e.runde);
-    const b = w.datei ? UebungBericht.bericht(w.datei.text, { projektName: e.runde, heute: uebHeute() }) : { ok: false, grund: UebungBericht.FEHLT_AUFTRAG };
+    const b = w.datei ? UebungBericht.bericht(w.datei.text, { projektName: e.runde, heute: uebHeute(), auftrag: 1 }) : { ok: false, grund: UebungBericht.FEHLT_AUFTRAG };   // 0.49.0: nur Auftrag 1 (nach einem Nachauftrag wieder genau die Proben von Termin 1)
     if (!b.ok){ out.textContent = b.grund; return; }
     UEB.blobs.splice(0).forEach(u => URL.revokeObjectURL(u));
     const x = uebDownload(b.xml, b.name + '.xml', 'application/xml'), p = uebDownload(b.pdf, b.name + '.pdf', 'application/pdf');
@@ -3586,6 +3898,28 @@ $('ueb-bericht-knopf').onclick = async () => {
     out.dataset.fertig = e.runde;
   }catch(x){ out.textContent = 'Der Bericht ließ sich nicht bauen: ' + (x && x.message || x); }
   finally { UEB.baut = false; knopf.disabled = !UEB.runde; }
+};
+/* 0.49.0: Übungs-Prüfbericht 2 (Nebentour „Zweiter Ortstermin“) – nur die Proben von Auftrag 2, Nummer „…-02“, Werte einer Freimessung. */
+$('ueb-bericht2-knopf').onclick = async () => {
+  const out = $('ueb-bericht2-status'), knopf = $('ueb-bericht2-knopf');
+  if (UEB.baut2) return;
+  UEB.baut2 = true; knopf.disabled = true; out.textContent = 'Bericht wird gebaut …'; delete out.dataset.fertig;
+  try{
+    const e = await uebSuchen();
+    if (e.stand !== 'ok'){ out.textContent = 'Kein Übungsprojekt gefunden – erst die Übung in der Projektzentrale starten.'; return; }
+    const w = await SpektronOrdner.labelkitWahl((await SpektronOrdner.ort(e.proj, 'labelkit')).dir, e.runde);
+    const b = w.datei ? UebungBericht.bericht(w.datei.text, { projektName: e.runde, heute: uebHeute(), auftrag: 2 }) : { ok: false, grund: UebungBericht.FEHLT_NACHAUFTRAG };
+    if (!b.ok){ out.textContent = b.grund; return; }
+    UEB.blobs2.splice(0).forEach(u => URL.revokeObjectURL(u));
+    const x = uebDownload(b.xml, b.name + '.xml', 'application/xml', UEB.blobs2), p = uebDownload(b.pdf, b.name + '.pdf', 'application/pdf', UEB.blobs2);
+    const zusatz = [b.unbekannt.length ? `${b.unbekannt.join(', ')}: Stelle kennt der Übungsfall nicht – unauffällige Werte.` : '',
+      b.nichtBeimLabor.length ? `P${b.nichtBeimLabor.join(', P')} noch nicht beim Labor – nicht im Bericht.` : '',
+      b.sonstige.length ? `Sonstige Proben (P${b.sonstige.join(', P')}) bekommen im Übungsbericht keinen Wert.` : ''].filter(Boolean);
+    out.innerHTML = `✓ Heruntergeladen: ${esc(b.name)}.xml und .pdf – ${b.proben} Proben (Auftrag 2). Einzeln: <a href="${x}" download="${esc(b.name)}.xml">XML</a> · <a href="${p}" download="${esc(b.name)}.pdf">PDF</a>`
+      + zusatz.map(z => '<br>' + esc(z)).join('');
+    out.dataset.fertig = e.runde;
+  }catch(x){ out.textContent = 'Der Bericht ließ sich nicht bauen: ' + (x && x.message || x); }
+  finally { UEB.baut2 = false; knopf.disabled = !UEB.runde; }
 };
 window.addEventListener('hashchange', uebAktualisieren);
 window.addEventListener('focus', uebAktualisieren);
