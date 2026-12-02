@@ -80,13 +80,20 @@ ok('PDF: Kennzeile auf jeder Seite, gleiche Proben und Werte, Labor-Nr.', () => 
   assert.ok(s.includes('/Encoding /WinAnsiEncoding'));
   assert.equal(win('–'), '\x96', 'Gedankenstrich in WinAnsi'); assert.equal(win('ÜäöüßÄÖ„“µ²'), 'Üäöüß\xC4\xD6\x84\x93\xB5\xB2');
 });
+ok('Angaben im PDF (Titel, Betreff) als UTF-16 mit BOM, Steuerzeichen nie im XML', () => {
+  const s = latin1(B.pdf), sub = /\/Subject <FEFF([0-9A-F]+)>/.exec(s);
+  assert.ok(sub, 'Betreff als UTF-16BE'); assert.equal(Buffer.from(sub[1], 'hex').swap16().toString('utf16le'), U.KENNZEILE);
+  const d = JSON.parse(fixture); d.proben[0].z3 = 'ver\u0001rußt';
+  const r = U.bericht(d, { projektName: '26.9901 ÜBUNG Musterstraße Musterstadt Ric' }); assert.doesNotMatch(r.xml, /[\x00-\x08\x0B\x0C\x0E-\x1F]/);
+});
 ok('nirgends „Eurofins“', () => { assert.doesNotMatch(B.xml, /eurofins/i); assert.doesNotMatch(latin1(B.pdf), /eurofins/i); });
 ok('ohne Laborauftrag kein Bericht', () => {
   const vorlage = JSON.parse(fixture); for (const l of ['proben', 'chloridProben', 'asbestProben']) vorlage[l].forEach(p => { delete p.nrFest; });
   const r = U.bericht(vorlage, { projektName: '26.9901 ÜBUNG Musterstraße Musterstadt Ric' });
   assert.equal(r.ok, false); assert.equal(r.grund, 'Erst in LabelKit „Laborauftrag speichern →“ – dann gibt es etwas, worauf das Labor antworten kann.');
-  vorlage.proben.forEach(p => { p.nrFest = { am: '2026-12-02T10:00:00.000Z', anlass: 'Druck' }; });
-  assert.equal(U.bericht(vorlage, {}).ok, false, 'nur gedruckt ist nicht beim Labor');
+  for (const anlass of ['Etiketten', 'Etiketten-PDF']){   // so setzt LabelKit die Nummer beim Etikettendruck fest
+    for (const l of ['proben', 'chloridProben', 'asbestProben']) vorlage[l].forEach(p => { p.nrFest = { am: '2026-12-02T10:00:00.000Z', anlass }; });
+    assert.equal(U.bericht(vorlage, { projektName: '26.9901 ÜBUNG Musterstraße Musterstadt Ric' }).ok, false, 'nur Etiketten gedruckt ist nicht beim Labor: ' + anlass); }
   assert.equal(U.bericht('{kaputt', {}).ok, false); assert.equal(U.bericht({ proben: [] }, { projektName: '26.0612 Teststraße Köln Ric' }).ok, false, 'kein Übungsprojekt');
 });
 ok('nur Proben beim Labor; storniert, Sonstige und unbekannte Stellen', () => {

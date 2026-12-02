@@ -25,7 +25,7 @@ Wie wir im Büro arbeiten: Abläufe über mehrere Apps und gemeinsame Regeln. Wi
 - `konventionen.js` – **eine Quelle** für Regeln, die auch Apps brauchen: Raumkürzel, Geschosse, Flächen, Aufbau und Prüfung der Bohrkern-ID. Andere Spektron-Apps laden diese Datei später unter `../aidkit/konventionen.js`, damit Handbuch und Apps nie auseinanderlaufen.
 - `uebung-bericht.js` – Übungs-Prüfbericht für `#uebung`: aus der LabelKit-Datei des Übungsprojekts ein erfundener Bericht als XML + PDF (Labor „Übungslabor (erfunden)“, Kennzeile auf jeder Seite), den ResultKit wie einen echten importiert. Reine Rechnung, Browser und Node.
 - `spektron-ordner.js`, `uebung.js` – **byte-gleiche Kopien aus der Projektzentrale** (Ordnerlogik, Übungs-Erkennung); `tests/kopien-pz.cjs` prüft das. Das Handbuch liest damit nur – es schreibt nie in einen Ordner.
-- `tests/` – `konventionen.cjs`, `kopien-pz.cjs`, `uebung-bericht.cjs`, `hilfe-anker.cjs` (Node), `aidkit-browser.cjs` und `uebung-browser.cjs` (Chromium; die zweite mit Projektzentrale und LabelKit daneben, mit gebautem ResultKit unter `../resultkit/dist` auch der Import)
+- `tests/` – `konventionen.cjs`, `kopien-pz.cjs`, `uebung-bericht.cjs`, `hilfe-anker.cjs` (Node), `aidkit-browser.cjs` und `uebung-browser.cjs` (Chromium; die zweite mit Projektzentrale, LabelKit und gebautem ResultKit unter `../resultkit/dist` daneben – in der CI alle drei)
 
 Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, Baukasten und Prüfung übernehmen es automatisch.
 

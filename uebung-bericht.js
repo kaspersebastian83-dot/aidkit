@@ -85,7 +85,8 @@ function projektNr(daten, projektName){
 const laborNr = nr => '000-9999-' + String(nr).padStart(8, '0');
 
 /* ---------- XML (Aufbau wie die Eurofins-XML, die ResultKit liest; Namensraum erfunden) ---------- */
-const xmlEsc = s => String(s).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
+const STEUER = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;   // in XML 1.0 nicht erlaubt (ResultKit würde die Datei ablehnen)
+const xmlEsc = s => String(s).replace(STEUER, '').replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
 function baueXml(b){
   const t = (n, v) => String(v) === '' ? `<e:${n}/>` : `<e:${n}>${xmlEsc(v)}</e:${n}>`;   // leer: selbstschließend (sonst bekäme der Wert unten einen Zeilenumbruch)
   const proben = b.proben.map((p, i) => `<e:SamplePartner>${t('Description', p.ref)}${t('SamplePartnerCode', laborNr(p.nr))}${t('SampleOrder', String(i + 1))}`
@@ -147,11 +148,13 @@ function seitenBauen(b){
   return seiten;
 }
 function bauePdf(b){
-  const fehlt = [], esc = t => winAnsi(t, fehlt).replace(/[\\()]/g, '\\$&');
+  const fehlt = [], esc = t => winAnsi(String(t).replace(STEUER, ''), fehlt).replace(/[\\()]/g, '\\$&');
+  // Angaben im Dokument (Titel usw.) liest ein PDF-Programm nicht als WinAnsi – als UTF-16BE mit BOM, sonst wird aus „–“ ein „Œ“
+  const info = t => '<FEFF' + [...String(t)].map(c => { const u = c.codePointAt(0); return u > 0xFFFF ? [0xD800 + ((u - 0x10000) >> 10), 0xDC00 + ((u - 0x10000) & 0x3FF)] : [u]; }).flat().map(x => x.toString(16).toUpperCase().padStart(4, '0')).join('') + '>';
   const seiten = seitenBauen(b);
   const obj = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-    `<< /Title (${esc('Übungs-Prüfbericht ' + b.code)}) /Author (${esc(LABOR)}) /Subject (${esc(KENNZEILE)}) /Producer (Spektron AidKit) >>`], kids = [];
+    `<< /Title ${info('Übungs-Prüfbericht ' + b.code)} /Author ${info(LABOR)} /Subject ${info(KENNZEILE)} /Producer (Spektron AidKit) >>`], kids = [];
   for (const sei of seiten){
     const i = obj.length + 1; kids.push(i + ' 0 R');
     const strom = sei.items.map(it => `BT ${it.art === 'kenn' ? '0.70 0.15 0.12 rg /F2' : it.art === 'fett' ? '0 0 0 rg /F2' : '0 0 0 rg /F1'} ${it.gr} Tf 1 0 0 1 ${it.x} ${H - it.y} Tm (${esc(it.t)}) Tj ET`).join('\n');

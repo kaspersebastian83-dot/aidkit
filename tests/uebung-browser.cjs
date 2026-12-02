@@ -6,7 +6,8 @@
 //  3. Vor dem Laborauftrag kein Bericht („Erst in LabelKit …“); LabelKit Station 2 (echt) → „Im Projekt gesehen ✓“, Bericht als zwei Downloads.
 //  4. Mit gebautem ResultKit daneben (../resultkit/dist, sonst übersprungen): Import „Keine Hinweise. Jetzt übernehmen?“, 11 von 11.
 //  5. „Im Projekt gesehen ✓“ für Fotos, Plan, Bericht, Büro aus Dateien wie die Apps sie schreiben; keine Runde mit Kennzeichen; Zugriff erlauben.
-//  6. Übung beenden → wieder echtes Archiv. Ohne Archivordner im Browser: keine IndexedDB angelegt.
+//  6. Übung zurücksetzen → neue Runde 26.9902, alte Download-Zeile weg; Übung beenden → wieder echtes Archiv. Ohne Archivordner: keine IndexedDB angelegt.
+//  Außerdem: ein schon offenes App-Fenster wird vom Knopf neu geladen (nicht nur „#projekt=…“ geändert); Doppelklick = ein Bericht; Zugriff verweigert.
 //  Durchgehend: AidKit schreibt nie (Schreib- und Löschaufrufe in AidKit-Fenstern mitgezählt: 0), das Archiv ist nach AidKit byte-gleich.
 // Ohne Projektzentrale oder LabelKit daneben: übersprungen (in der CI liegen beide daneben, UEBUNG_PFLICHT=1).
 const assert = require('node:assert/strict'), fs = require('node:fs'), http = require('node:http'), path = require('node:path');
@@ -118,8 +119,8 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     await until(async () => { await zurueck(popup); return (await gesehen(popup)).labelkit; }, 'Station LabelKit gesehen');
     assert.equal((await gesehen(popup)).labelkit, 'Im Projekt gesehen ✓ – Laborauftrag gespeichert, 11 Proben beim Labor');
     const vorBericht = await abbild(), dl = []; popup.on('download', d => dl.push(d));
-    await popup.locator('#uebung .schritte [data-geh="5"]').click(); await popup.locator('#ueb-bericht-knopf').click();
-    await until(async () => dl.length === 2, 'zwei Downloads');
+    await popup.locator('#uebung .schritte [data-geh="5"]').click(); await popup.locator('#ueb-bericht-knopf').dblclick();
+    await until(async () => dl.length === 2, 'zwei Downloads'); await popup.waitForTimeout(800); assert.equal(dl.length, 2, 'Doppelklick: nur ein Bericht');
     assert.deepEqual(dl.map(d => d.suggestedFilename()), ['AR-UEBUNG-0001-01.xml', 'AR-UEBUNG-0001-01.pdf']);
     const datei = {}; for (const d of dl) datei[path.extname(d.suggestedFilename())] = fs.readFileSync(await d.path());
     assert.match(await popup.locator('#ueb-bericht-status').innerText(), /^✓ Heruntergeladen: AR-UEBUNG-0001-01\.xml und \.pdf – 11 Proben\. Einzeln: XML · PDF$/);
@@ -128,6 +129,14 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     assert.doesNotMatch(datei['.xml'].toString('utf8') + datei['.pdf'].toString('latin1'), /eurofins/i);
     assert.deepEqual(await abbild().then(a => Object.keys(a).length), Object.keys(vorBericht).length, 'Bericht: nichts im Archiv angelegt');
     assert.deepEqual(await abbild(), vorBericht, 'Bericht: Archiv byte-gleich');
+
+    // Schon offenes LabelKit-Fenster (anderes Projekt, gleiche Adresse bis auf „#projekt=…“): der Knopf lädt es neu, statt nur zu springen
+    const [lkFenster] = await Promise.all([ctx.waitForEvent('page'), page.evaluate(u => { window.open(u, 'labelkit'); }, url('/labelkit/#projekt=' + encodeURIComponent(R1)))]);
+    await lkFenster.waitForLoadState(); await lkFenster.evaluate(() => { window.__alt = 1; });
+    await popup.locator('#uebung .schritte [data-geh="3"]').click(); await popup.locator('#uebung .schritt.aktiv a[data-ueb-app="labelkit"]').click();
+    await until(async () => lkFenster.url().endsWith('/labelkit/index.html#projekt=' + enc) && (await lkFenster.evaluate(() => !window.__alt)), 'LabelKit-Fenster neu geladen mit dem Übungsprojekt');
+    await until(() => lkFenster.evaluate(() => typeof proben !== 'undefined' && proben.length === 5), 'LabelKit zeigt das Übungsprojekt');
+    await lkFenster.close();
 
     // ---- 4. echtes ResultKit (gebaut, daneben) ----
     if (mitRK){
@@ -153,7 +162,8 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     }
 
     // ---- 5. „Im Projekt gesehen ✓“ aus Dateien, wie die Apps sie schreiben ----
-    await schreibe([...U, 'Fotos', 'Bilddokumentation_26.9901_ÜBUNG Musterstraße Musterstadt_02.12.2026.pdf'], '%PDF-1.4 erfunden');
+    const schrittVorher = await popup.locator('#uebung .schritt.aktiv h2').innerText();
+    await schreibe([...U, 'Fotos', 'Bilddokumentation_26.9901_ÜBUNG Musterstraße Musterstadt_2026-12-02.pdf'], '%PDF-1.4 erfunden');
     await schreibe([...U, '_Spektron', 'PlanKit', 'Probenplan 26.9901 ÜBUNG Musterstraße Musterstadt Ric.probenplan'], '{}');
     await schreibe([...U, 'Mitteilungen', '1._Mitteilung_26.9901.docx'], 'erfunden');
     await schreibe([...U, '_Spektron', 'Buero', 'aufgaben', 'a-1.json'], JSON.stringify({ format: 'spektron-buerokit', version: 1, typ: 'aufgabe', id: 'a-1', art: 'gutachten', projekt: { name: RUNDE, nr: '26.9901' } }));
@@ -163,7 +173,7 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       fotokit: 'Im Projekt gesehen ✓ – Bilddokumentation in „Fotos“', resultkit: 'Im Projekt gesehen ✓ – Ergebnisse übernommen', plankit: 'Im Projekt gesehen ✓ – Probenplan gespeichert',
       berichtkit: 'Im Projekt gesehen ✓ – Word-Datei in „Mitteilungen“', buero: 'Im Projekt gesehen ✓ – Übergabe liegt beim Büro (im Übungsordner)' });
     for (const cb of await popup.locator('#uebung .schritt.aktiv .check input').all()) assert.equal(await cb.isChecked(), false, 'kein automatisches Abhaken');
-    assert.match(await popup.locator('#uebung .schritt.aktiv h2').innerText(), /^5 · /, 'kein Weiterspringen');
+    assert.equal(await popup.locator('#uebung .schritt.aktiv h2').innerText(), schrittVorher, 'kein Weiterspringen');
     // Runde ohne Kennzeichen zählt nicht
     const pj = await lies(...U, '_Spektron', '_Projekt.json');
     await schreibe([...U, '_Spektron', '_Projekt.json'], JSON.stringify({ ...JSON.parse(pj), uebung: 'ja' })); await zurueck(popup, 'ohneRunde');
@@ -177,12 +187,26 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       P.requestPermission = function(o){ window.__angefragt.push(o && o.mode); frei = true; return Promise.resolve('granted'); }; });
     await a2.goto(url('/aidkit/#uebung')); await until(async () => (await stand(a2)) === 'recht', 'Zugriff fehlt');
     assert.match(await a2.locator('#ueb-projekt-text').innerText(), /Das Handbuch darf den Ordner „Übung Ric“ gerade nicht lesen/);
+    await a2.evaluate(() => { const P = FileSystemHandle.prototype, r = P.requestPermission; P.requestPermission = function(o){ P.requestPermission = r; window.__angefragt.push(o && o.mode); return Promise.resolve('denied'); }; });
+    await a2.locator('#ueb-zugriff').click(); await until(async () => /Der Browser hat den Zugriff nicht erlaubt/.test(await a2.locator('#ueb-projekt-text').innerText()), 'verweigert: Hinweis');
     await a2.locator('#ueb-zugriff', { hasText: 'Zugriff erlauben' }).click(); await until(async () => (await stand(a2)) === 'ok', 'nach „Zugriff erlauben“');
-    assert.deepEqual(await a2.evaluate(() => window.__angefragt), ['read'], 'nur Lesen angefragt');
+    assert.deepEqual(await a2.evaluate(() => window.__angefragt), ['read', 'read'], 'nur Lesen angefragt');
 
-    // ---- 6. Übung beenden; Browser ohne Archivordner ----
+    // ---- 6. Übung zurücksetzen → neue Runde; Übung beenden; Browser ohne Archivordner ----
+    assert.doesNotMatch(await popup.locator('#ueb-bericht-status').innerText(), /Heruntergeladen/, 'Runde ohne Kennzeichen: alte Download-Zeile weg');
+    await popup.locator('#uebung .schritte [data-geh="5"]').click(); await popup.locator('#ueb-bericht-knopf').click();
+    await until(async () => /^✓ Heruntergeladen: AR-UEBUNG-0001-01/.test(await popup.locator('#ueb-bericht-status').innerText()), 'Bericht vor dem Zurücksetzen');
+    await page.bringToFront(); await page.locator('#uebReset').click(); await page.locator('#dYes', { hasText: 'Zurücksetzen' }).click();
+    await page.waitForFunction(() => /Übung zurückgesetzt – neue Runde: 26\.9902/.test(document.getElementById('banner').textContent), null, { timeout: 20000 });
+    const R2 = '26.9902 ÜBUNG Musterstraße Musterstadt Ric';
+    await zurueck(popup); await until(async () => /26\.9902/.test(await popup.locator('#ueb-projekt-text').innerText()), 'neue Runde im Handbuch');
+    assert.equal(await popup.locator('#uebung a[data-ueb-app="resultkit"]').getAttribute('href'), '../resultkit/#projekt=' + encodeURIComponent(R2));
+    assert.equal(await popup.locator('#ueb-bericht-status').innerText(), 'Der Bericht entsteht aus der LabelKit-Datei von ' + R2 + '.', 'Download-Zeile der alten Runde weg');
+    assert.deepEqual(await gesehen(popup), { start: 'Im Projekt gesehen ✓ – dein Übungsprojekt ist da' }, 'neue Runde: nur der Start');
+    await popup.locator('#ueb-bericht-knopf').click(); await until(async () => /Erst in LabelKit/.test(await popup.locator('#ueb-bericht-status').innerText()), 'neue Runde: noch kein Laborauftrag');
     await page.bringToFront(); await page.locator('#uebEnde').click(); await page.locator('#uebungBand').waitFor({ state: 'detached', timeout: 15000 });
     await zurueck(popup, 'echt'); assert.equal(await popup.locator('#uebung a[data-ueb-app="plankit"]').getAttribute('href'), '../Probenplan/');
+    assert.equal(await popup.locator('#ueb-bericht-knopf').isDisabled(), true); assert.match(await popup.locator('#ueb-bericht-status').innerText(), /^Erst die Übung in der Projektzentrale starten/);
     const leer = await browser.newContext({ serviceWorkers: 'block' }), l = await leer.newPage(); await l.goto(url('/aidkit/#uebung'));
     await l.waitForFunction(() => document.getElementById('ueb-projekt').dataset.stand === 'keinArchiv');
     assert.equal(await l.evaluate(async () => (await indexedDB.databases()).some(d => d.name === 'mosaik-suite')), false, 'ohne Archivordner: keine IndexedDB angelegt');

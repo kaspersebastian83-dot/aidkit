@@ -682,7 +682,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="ue4c"><label for="ue4c">Drei weitere Fotos ebenso beschreiben – die Aufschrift sagt, was drauf ist. Bei „Küche Decke verrußt“ unter <b>„Gehört zu Probe“</b> P1 wählen.</label></li>
         <li><input type="checkbox" id="ue4d"><label for="ue4d">Unten rechts <b>„Bilddokumentation erstellen →“</b>, das Deckblatt ansehen (alles vorbelegt) → <b>„PDF erstellen“</b>.</label></li>
       </ul>
-      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In „Fotos“ liegt „Bilddokumentation_26.99… ÜBUNG Musterstraße Musterstadt_&lt;Datum&gt;.pdf“, im Kopfband steht bei Fotos ein ✓.</p>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In „Fotos“ liegt „Bilddokumentation_26.99…_ÜBUNG Musterstraße Musterstadt_&lt;JJJJ-MM-TT&gt;.pdf“, im Kopfband steht bei Fotos ein ✓.</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="fotokit" hidden></p>
     </div><div>
       <div class="tipp">Fotos ohne Beschreibung kommen ohne Beschriftung mit. Für die Übung reichen vier.</div>
@@ -705,7 +705,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <button type="button" class="primaer" id="ueb-bericht-knopf" disabled>Übungs-Prüfbericht herunterladen</button>
         <p class="antwort" id="ueb-bericht-status" aria-live="polite"></p>
       </div>
-      <div class="tipp">Fragt der Browser, ob die Seite mehrere Dateien herunterladen darf: <b>„Zulassen“</b>.</div>
+      <div class="tipp">Fragt der Browser, ob die Seite mehrere Dateien herunterladen darf: <b>„Zulassen“</b>. Kam nur eine Datei an, stehen unter dem Knopf die beiden einzeln („Einzeln: XML · PDF“).</div>
       <div class="tipp">Der Bericht entsteht aus deiner LabelKit-Datei – mit genau deinen Probennummern. Eine Probe an einer Stelle, die der Übungsfall nicht kennt, bekommt unauffällige Werte. Im echten Projekt kommen XML und PDF von Eurofins (EOL).</div>
     </div></div>
   </div>
@@ -724,7 +724,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="resultkit" hidden></p>
     </div><div>
       <div class="tipp">Bewertet wird wie immer nach VdS 2357: PAK in Wohnräumen ab 10 µg/m² „Referenzwert erreicht/überschritten“, Chlorid von 5 bis 10 µg/cm² „im Bereich“, darüber „oberhalb“.</div>
-      <div class="tipp">Nach dem Import nennen die Apps den Bericht „Eurofins“ – ResultKit trägt das bei jeder XML ein. Die Datei selbst kommt vom „Übungslabor (erfunden)“.</div>
+      <div class="tipp">Nach dem Import nennen die Apps den Bericht „Eurofins“ – ResultKit trägt das bei jeder XML ein; so steht es auch in der PlanKit-Anlage. Im Brandbericht steht das Labor aus den Büro-Einstellungen. Die Datei selbst kommt vom „Übungslabor (erfunden)“ – darum nichts davon weitergeben.</div>
       <a class="app-oeffnen" data-ueb-app="resultkit" href="../resultkit/" target="resultkit" rel="noopener">ResultKit öffnen ↗</a>
     </div></div>
   </div>
@@ -3242,8 +3242,26 @@ const UEBUNG_PROBEN = [   // Station 3: die zwei Proben, die der Kollege selbst 
   { geschoss: 'EG', raum: 'Wohnzimmer', bauteil: 'Wand C', beaufschlagung: 'mit Staub', oberflaeche: 'Ansicht' },
 ];
 document.querySelectorAll('[data-ueb-probe]').forEach(el => { el.textContent = K.wischLabelKit(UEBUNG_PROBEN[+el.dataset.uebProbe])[el.dataset.teil]; });
-const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [] };
+const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], baut: false };
 document.querySelectorAll('#uebung [data-ueb-app]').forEach(a => { a.dataset.basis = a.getAttribute('href'); });
+/** App-Knöpfe im Kapitel: wie projektNavigation in der Projektzentrale. Zeigt das Fenster der App schon dieselbe Adresse (nur ein anderes
+    „#projekt=…“), wäre ein schlichter Link nur ein Sprung im Dokument – die App bliebe beim alten (vielleicht echten) Projekt.
+    Dann über „…/index.html“ bzw. zurück auf „…/“ öffnen, damit das Fenster neu lädt. */
+function uebNavigation(href, target){
+  const ziel = new URL(href, location.href), fenster = target ? window.open('', target) : window;
+  if (!fenster) return false;
+  let bisher; try{ bisher = new URL(fenster.location.href); }catch(e){}
+  if (bisher && ziel.origin === bisher.origin && ziel.pathname === bisher.pathname && ziel.search === bisher.search){
+    if (ziel.protocol === 'file:') ziel.search = ziel.search.endsWith('&') ? ziel.search.slice(0, -1) : ziel.search + '&';
+    else ziel.pathname = ziel.pathname.endsWith('/index.html') ? ziel.pathname.slice(0, -10) : ziel.pathname + (ziel.pathname.endsWith('/') ? 'index.html' : '/index.html');
+  }
+  fenster.location.assign(ziel.href); if (target) fenster.focus();
+  return true;
+}
+document.querySelectorAll('#uebung a.app-oeffnen').forEach(a => a.addEventListener('click', e => {
+  if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // Strg-Klick usw.: wie ein normaler Link
+  if (uebNavigation(a.href, a.target)) e.preventDefault();
+}));
 /** Wert aus „mosaik-suite“/„kv“ lesen. Gibt es die Datenbank nicht, wird sie NICHT angelegt (Anlegen abbrechen) – sonst fände die
     Projektzentrale später eine Datenbank ohne „kv“. */
 function uebKv(schluessel){
@@ -3314,13 +3332,18 @@ function uebZeigen(e, gesehen){
   box.classList.toggle('ist-ok', e.stand === 'ok'); box.classList.toggle('ist-warn', e.stand !== 'ok');
   box.dataset.stand = e.stand;
   knopf.innerHTML = e.stand === 'recht' ? '<button type="button" class="primaer" id="ueb-zugriff">Zugriff erlauben</button>' : '';
-  if (e.stand === 'recht') $('ueb-zugriff').onclick = async () => { try{ await e.archiv.requestPermission({ mode: 'read' }); }catch(x){} uebAktualisieren(); };
+  if (e.stand === 'recht') $('ueb-zugriff').onclick = async () => {
+    let r = ''; try{ r = await e.archiv.requestPermission({ mode: 'read' }); }catch(x){}
+    if (r !== 'granted'){ text.innerHTML = T.recht + ' <b>Der Browser hat den Zugriff nicht erlaubt.</b> Dann die Übung über die Projektzentrale öffnen (dort „Zugriff erlauben“) und dieses Handbuch von dort neu öffnen.'; return; }
+    uebAktualisieren(); };
   UEB.runde = e.stand === 'ok' ? e.runde : null; UEB.nr = UEB.runde ? uebNr(UEB.runde) : '';
   document.querySelectorAll('#uebung [data-ueb-app]').forEach(a => { a.setAttribute('href', UEB.runde ? a.dataset.basis + '#projekt=' + encodeURIComponent(UEB.runde) : a.dataset.basis); });
   document.querySelectorAll('#uebung [data-ueb-gesehen]').forEach(p => { const t = gesehen && gesehen[p.dataset.uebGesehen]; p.hidden = !t; p.textContent = t ? 'Im Projekt gesehen ✓ – ' + t : ''; });
-  bk.disabled = !UEB.runde;
-  if (!UEB.runde && !$('ueb-bericht-status').dataset.fertig) $('ueb-bericht-status').textContent = 'Erst die Übung in der Projektzentrale starten (Schritt 1) – dann baut das Handbuch den Bericht aus deinem Übungsprojekt.';
-  else if (UEB.runde && !$('ueb-bericht-status').dataset.fertig) $('ueb-bericht-status').textContent = 'Der Bericht entsteht aus der LabelKit-Datei von ' + UEB.runde + '.';
+  bk.disabled = !UEB.runde || UEB.baut;
+  const st = $('ueb-bericht-status');
+  if (st.dataset.fertig && st.dataset.fertig !== UEB.runde){ delete st.dataset.fertig; UEB.blobs.splice(0).forEach(u => URL.revokeObjectURL(u)); }   // andere Runde oder keine Übung mehr: alte Zeile und Links weg
+  if (UEB.baut || st.dataset.fertig) return;
+  st.textContent = UEB.runde ? 'Der Bericht entsteht aus der LabelKit-Datei von ' + UEB.runde + '.' : 'Erst die Übung in der Projektzentrale starten (Schritt 1) – dann baut das Handbuch den Bericht aus deinem Übungsprojekt.';
 }
 /** Neu lesen – beim Öffnen des Kapitels und beim Zurückkommen ins Fenster. Läuft schon ein Lesen, danach noch einmal. */
 async function uebAktualisieren(){
@@ -3339,7 +3362,8 @@ function uebDownload(daten, name, typ){
 }
 $('ueb-bericht-knopf').onclick = async () => {
   const out = $('ueb-bericht-status'), knopf = $('ueb-bericht-knopf');
-  knopf.disabled = true; out.textContent = 'Bericht wird gebaut …'; delete out.dataset.fertig;
+  if (UEB.baut) return;
+  UEB.baut = true; knopf.disabled = true; out.textContent = 'Bericht wird gebaut …'; delete out.dataset.fertig;
   try{
     const e = await uebSuchen();
     if (e.stand !== 'ok'){ out.textContent = 'Kein Übungsprojekt gefunden – erst die Übung in der Projektzentrale starten (Schritt 1).'; return; }
@@ -3353,9 +3377,9 @@ $('ueb-bericht-knopf').onclick = async () => {
       b.sonstige.length ? `Sonstige Proben (P${b.sonstige.join(', P')}) bekommen im Übungsbericht keinen Wert.` : ''].filter(Boolean);
     out.innerHTML = `✓ Heruntergeladen: ${esc(b.name)}.xml und .pdf – ${b.proben} Proben. Einzeln: <a href="${x}" download="${esc(b.name)}.xml">XML</a> · <a href="${p}" download="${esc(b.name)}.pdf">PDF</a>`
       + zusatz.map(z => '<br>' + esc(z)).join('');
-    out.dataset.fertig = '1';
+    out.dataset.fertig = e.runde;
   }catch(x){ out.textContent = 'Der Bericht ließ sich nicht bauen: ' + (x && x.message || x); }
-  finally { knopf.disabled = !UEB.runde; }
+  finally { UEB.baut = false; knopf.disabled = !UEB.runde; }
 };
 window.addEventListener('hashchange', uebAktualisieren);
 window.addEventListener('focus', uebAktualisieren);

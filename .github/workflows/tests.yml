@@ -49,7 +49,13 @@ jobs:
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
       - name: Handbuch im Browser
         run: node tests/aidkit-browser.cjs chromium
-      - name: Lernen durch Machen mit Projektzentrale und LabelKit (ResultKit-Import nur lokal mit gebautem ResultKit)
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: ResultKit bauen (für den Import des Übungs-Prüfberichts)
+        run: pnpm --dir ../resultkit install --frozen-lockfile && pnpm --dir ../resultkit run build
+      - name: Lernen durch Machen mit Projektzentrale, LabelKit und ResultKit
         run: node tests/uebung-browser.cjs chromium
         env:
           UEBUNG_PFLICHT: '1'
+          RESULTKIT_PFLICHT: '1'
