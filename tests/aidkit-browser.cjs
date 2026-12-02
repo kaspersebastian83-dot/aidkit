@@ -290,6 +290,46 @@ const root = path.join(__dirname, '..');
     await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.setViewportSize({ width: 390, height: 800 }); await page.waitForTimeout(100);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Aufbau: kein waagerechtes Scrollen bei 390 px');
+    // 0.46.0: Lernen durch Machen (#uebung) – ohne Übung im Browser: Kapitel per Adresse, 10 Schritte, eigene Haken, Knöpfe ohne Projekt,
+    // Bericht-Knopf aus, keine IndexedDB angelegt; Menü, Startseite, Brandschaden und Projektzentrale verweisen; 390 px; Druck nur das Kapitel.
+    // (Mit Übung, echten Apps und „schreibt nie“: tests/uebung-browser.cjs)
+    await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(base + '#uebung');
+    assert.equal(await page.locator('#uebung').isVisible(), true, '#uebung über die Adresse');
+    assert.equal(await page.title(), 'Lernen durch Machen: ein Brandschaden zum Üben · AidKit · Spektron');
+    assert.equal(await page.locator('nav a[href="#uebung"]').getAttribute('aria-current'), 'page');
+    assert.deepEqual(await page.locator('#uebung .schritte button').allInnerTexts().then(t => t.map(x => x.replace(/^\D*\d+\s*·?\s*/, '').replace(/\s*✓$/, '').trim())),
+      ['Start', 'Projektzentrale', 'LabelKit', 'FotoKit', 'Labor antwortet', 'ResultKit', 'PlanKit', 'BerichtKit', 'Übergabe', 'Geschafft']);
+    await page.waitForFunction(() => document.getElementById('ueb-projekt').dataset.stand);
+    assert.equal(await page.locator('#ueb-projekt').getAttribute('data-stand'), 'keinArchiv');
+    assert.match(await page.locator('#ueb-projekt-text').innerText(), /Starte die Übung in der Projektzentrale: „⋯ Büro & Apps“ › „🎓 Übung: ein Brandschaden zum Üben“/);
+    assert.deepEqual(await page.locator('#uebung a[data-ueb-app]').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href') + ' ' + a.target))].sort()),
+      ['../Bildumbenenner/ bildumbenenner', '../Probenplan/ plankit', '../Projektzentrale/ projektzentrale', '../berichtkit/ berichtkit', '../labelkit/ labelkit', '../resultkit/ resultkit'], 'ohne Übung: Knöpfe ohne Projekt');
+    assert.equal(await page.evaluate(async () => (await indexedDB.databases()).some(d => d.name === 'mosaik-suite')), false, 'AidKit legt keine IndexedDB an');
+    await page.locator('#uebung .schritte [data-geh="5"]').click();
+    assert.equal(await page.locator('#ueb-bericht-knopf').isDisabled(), true); assert.match(await page.locator('#ueb-bericht-status').innerText(), /Erst die Übung in der Projektzentrale starten/);
+    await page.locator('#uebung .schritte [data-geh="3"]').click();
+    assert.match(await page.locator('#uebung .schritt.aktiv').innerText(), /„Raum \/ Ort“ EG Flur Wand A, „Beaufschlagung“ leicht verrußt, „Oberflächenart“ Ansicht[\s\S]*EG Wohnzimmer Wand C, mit Staub, Ansicht/);
+    assert.match(await page.locator('#uebung .schritt.aktiv .ueb-rot').innerText(), /nie ins Eurofins-Portal kopieren/);
+    for (const cb of await page.locator('#uebung .schritt.aktiv .check input').all()) await cb.check();
+    assert.match(await page.locator('#uebung .schritte button').nth(2).innerText(), /✓/);
+    assert.doesNotMatch(await page.locator('#brandschaden .schritte button').nth(2).innerText(), /✓/, 'Haken nur im Kapitel Übung');
+    assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('aidkit-uebung-haken')))).sort(), ['ue3a', 'ue3b', 'ue3c', 'ue3d', 'ue3e', 'ue3f']);
+    assert.equal(await page.locator('#uebung input[type=checkbox]').count(), 35, 'Haken im Kapitel');
+    await page.locator('#uebung .schritte [data-geh="10"]').click(); await page.locator('#uebung .fluss [data-geh="6"]').click();
+    assert.match(await page.locator('#uebung .schritt.aktiv h2').innerText(), /6 · ResultKit/, 'Datenweg springt zum Schritt');
+    await page.goto(base + '#start'); assert.ok(await page.locator('#start a[href="#uebung"]').count() >= 2, 'Startseite: „Neu im Team?“ und „Abläufe“');
+    await page.goto(base + '#brandschaden'); assert.equal(await page.locator('#brandschaden .lead a[href="#uebung"]').count(), 1, 'Brandschaden verweist');
+    assert.equal(await page.locator('#brandschaden input[type=checkbox]').count(), 46, 'Brandschaden: keine neuen Haken (wie 0.45.0)');
+    await page.goto(base + '#app-projektzentrale'); assert.equal(await page.locator('#app-projektzentrale .app-kopf a[href="#uebung"]').count(), 1, 'Projektzentrale verweist');
+    await page.setViewportSize({ width: 390, height: 800 });
+    for (const n of [1, 5, 10]){ await page.goto(base + '#uebung'); await page.locator(`#uebung .schritte [data-geh="${n}"]`).click(); await page.waitForTimeout(50);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Übung Schritt ${n}: kein waagerechtes Scrollen bei 390 px`); }
+    await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(base + '#uebung');
+    await page.evaluate(() => { document.body.dataset.druck = '1'; document.getElementById('uebung').classList.add('druckziel'); }); await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('#brandschaden').isVisible(), false, 'Druck: nur das Kapitel');
+    assert.equal(await page.locator('#uebung .schritt:visible').count(), 10, 'Druck: alle zehn Schritte');
+    assert.equal(await page.locator('#ueb-projekt').isVisible(), false, 'Druck: ohne Projektzeile'); assert.equal(await page.locator('#ueb-bericht-knopf').isVisible(), false, 'Druck: ohne Knopf');
+    await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     // Rückmeldung: Links auf der Startseite und im Brandschaden-Ablauf, Programm + Version vorbelegt, eigenes Fenster
     await page.goto(base + '#start');
     const rm = await page.locator('a.rueckmeldung').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.target, a.rel]));
@@ -298,6 +338,6 @@ const root = path.join(__dirname, '..');
     for (const [href, target, rel] of rm) { assert.equal(href, `../rueckmeldung/?app=handbuch&version=${ver}`); assert.equal(target, 'rueckmeldung'); assert.equal(rel, 'noopener'); }
 
     assert.deepEqual(errors, []);
-    console.log(`OK ${name}: Kapitel, ID-Baukasten, Prüfung, Raumsuche, Bohrkern-Ablauf, Brandschaden, Checkliste Ortstermin, Aufbau Gutachten, 390 px`);
+    console.log(`OK ${name}: Kapitel, ID-Baukasten, Prüfung, Raumsuche, Bohrkern-Ablauf, Brandschaden, Lernen durch Machen, Checkliste Ortstermin, Aufbau Gutachten, 390 px`);
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

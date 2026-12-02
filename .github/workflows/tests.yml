@@ -35,6 +35,13 @@ jobs:
           ROLLE_PFLICHT: '1'
       - name: Hilfe-Adressen der Apps vorhanden
         run: node tests/hilfe-anker.cjs
+      - name: ResultKit daneben holen (Beschreibungsregel des Übungs-Prüfberichts vergleichen)
+        run: git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/resultkit.git ../resultkit
+      - name: Übungs-Prüfbericht (ohne Browser)
+        run: node tests/uebung-bericht.cjs
+        env:
+          BESCHREIBUNG_PFLICHT: '1'
+          LABELKIT_PFLICHT: '1'
       - name: Install Playwright (pinned, not part of the repository)
         run: |
           npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1
@@ -42,3 +49,7 @@ jobs:
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
       - name: Handbuch im Browser
         run: node tests/aidkit-browser.cjs chromium
+      - name: Lernen durch Machen mit Projektzentrale und LabelKit (ResultKit-Import nur lokal mit gebautem ResultKit)
+        run: node tests/uebung-browser.cjs chromium
+        env:
+          UEBUNG_PFLICHT: '1'

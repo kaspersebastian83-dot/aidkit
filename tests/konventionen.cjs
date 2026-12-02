@@ -73,4 +73,25 @@ ok('Wischproben-Listen gleich wie in LabelKit (falls LabelKit daneben liegt)', (
   const h = fs.readFileSync(f, 'utf8'), liste = name => JSON.parse(h.match(new RegExp('const ' + name + '=(\\[[^\\]]*\\])'))[1].replace(/'/g, '"'));
   assert.deepEqual(liste('BEAUFSCHLAGUNG'), K.W_BEAUFSCHLAGUNG); assert.deepEqual(liste('OBERFLAECHEN'), K.W_OBERFLAECHEN);
 });
+ok('Übung „Lernen durch Machen“: Probenbezeichnungen nach der Wischproben-Regel (Kapitel #uebung, Vorlage der Projektzentrale)', () => {
+  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), m = html.match(/const UEBUNG_PROBEN = (\[[\s\S]*?\]);/);
+  assert.ok(m, 'UEBUNG_PROBEN in index.html');
+  const proben = JSON.parse(JSON.stringify(vm.runInNewContext(m[1])));   // aus dem vm-Kontext lösen (deepEqual vergleicht sonst die Prototypen)
+  assert.deepEqual(proben.map(K.wischLabelKit), [{ raumOrt: 'EG Flur Wand A', oberflaeche: 'Ansicht', beaufschlagung: 'leicht verrußt' }, { raumOrt: 'EG Wohnzimmer Wand C', oberflaeche: 'Ansicht', beaufschlagung: 'mit Staub' }]);
+  for (const p of proben){ assert.ok(K.W_BAUTEILE.includes(p.bauteil)); assert.ok(K.W_OBERFLAECHEN.includes(p.oberflaeche)); assert.ok(K.W_BEAUFSCHLAGUNG.includes(p.beaufschlagung)); }
+  // Was die Seite ohne Skript zeigt, ist dasselbe (das Skript setzt es ohnehin neu)
+  for (const [i, p] of proben.entries()) for (const [teil, wert] of Object.entries(K.wischLabelKit(p)))
+    assert.ok(html.includes(`data-ueb-probe="${i}" data-teil="${teil}">${wert}<`), `Kapitel #uebung: ${teil} von Probe ${i}`);
+  // Vorbereitete Proben der Projektzentrale (uebung-labelkit-vorlage.json) folgen derselben Regel (falls daneben)
+  const v = path.join(__dirname, '..', '..', 'projektzentrale', 'uebung-labelkit-vorlage.json');
+  if (!fs.existsSync(v)){ assert.ok(!process.env.ROLLE_PFLICHT, '../projektzentrale fehlt'); return; }
+  const d = JSON.parse(fs.readFileSync(v, 'utf8'));
+  assert.deepEqual(d.proben.map(p => [p.z2, p.z3, p.z4]), [
+    { geschoss: 'EG', raum: 'Küche', zusatz: 'Brandraum', bauteil: 'Decke', beaufschlagung: 'verrußt', oberflaeche: 'Untersicht' },
+    { geschoss: 'EG', raum: 'Küche', zusatz: 'Brandraum', bauteil: 'Wand B', beaufschlagung: 'verrußt', oberflaeche: 'Ansicht' },
+    { geschoss: 'EG', raum: 'Gäste-WC', zusatz: 'Referenz unbelastet', bauteil: 'Wand B', beaufschlagung: 'mit Staub', oberflaeche: 'Ansicht' },
+  ].map(K.wischLabelKit).map(x => [x.raumOrt, x.beaufschlagung, x.oberflaeche]));
+  assert.equal(d.asbestProben[0].z2, K.wischLabelKit({ geschoss: 'EG', raum: 'Küche', zusatz: 'Brandraum', bauteil: 'Wand A' }).raumOrt);
+});
 console.log(`OK Konventionen: ${n} Fälle`);
