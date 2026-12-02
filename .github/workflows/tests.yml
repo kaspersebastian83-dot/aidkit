@@ -23,12 +23,13 @@ jobs:
           node-version: 24
       - name: LabelKit daneben holen (Wischproben-Listen vergleichen)
         run: git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/labelkit.git ../labelkit
+      - name: Projektzentrale daneben holen (rolleAuto, Kopien und Übungsvorlage vergleichen)
+        run: git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/projektzentrale.git ../projektzentrale 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/projektzentrale.git ../projektzentrale
       - name: Probenbezeichnung (ohne Browser)
         run: node tests/konventionen.cjs
         env:
           LABELKIT_PFLICHT: '1'
-      - name: Projektzentrale daneben holen (rolleAuto vergleichen)
-        run: git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/projektzentrale.git ../projektzentrale 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/projektzentrale.git ../projektzentrale
+          UEBUNG_PFLICHT: '1'
       - name: Rolle einer Probe wie in der Projektzentrale (ohne Browser)
         run: node tests/kopien-pz.cjs
         env:

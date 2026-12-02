@@ -85,7 +85,7 @@ ok('Übung „Lernen durch Machen“: Probenbezeichnungen nach der Wischproben-R
     assert.ok(html.includes(`data-ueb-probe="${i}" data-teil="${teil}">${wert}<`), `Kapitel #uebung: ${teil} von Probe ${i}`);
   // Vorbereitete Proben der Projektzentrale (uebung-labelkit-vorlage.json) folgen derselben Regel (falls daneben)
   const v = path.join(__dirname, '..', '..', 'projektzentrale', 'uebung-labelkit-vorlage.json');
-  if (!fs.existsSync(v)){ assert.ok(!process.env.ROLLE_PFLICHT, '../projektzentrale fehlt'); return; }
+  if (!fs.existsSync(v)){ assert.ok(!process.env.UEBUNG_PFLICHT, '../projektzentrale fehlt – Übungsvorlage nicht verglichen (in der CI Pflicht, UEBUNG_PFLICHT=1)'); return; }
   const d = JSON.parse(fs.readFileSync(v, 'utf8'));
   assert.deepEqual(d.proben.map(p => [p.z2, p.z3, p.z4]), [
     { geschoss: 'EG', raum: 'Küche', zusatz: 'Brandraum', bauteil: 'Decke', beaufschlagung: 'verrußt', oberflaeche: 'Untersicht' },
