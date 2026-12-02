@@ -171,6 +171,8 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 .ueb-projekt.ist-warn{border-left-color:var(--warn)}
 #ueb-projekt-knopf:not(:empty){margin-top:8px}
 .ueb-ziel{margin:0 0 2px}
+.ub-merk{margin:4px 0 12px;padding-left:22px}
+.ub-merk li{margin:0 0 4px}
 .ueb-gesehen{font-size:13px;color:var(--ok);margin:8px 0 0}
 .tipp.ueb-rot{border-left-color:var(--err);background:#fdecea;color:#8a1f15}
 .tipp.ueb-frei{border-left-color:var(--ok)}
@@ -227,6 +229,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <div class="gruppe">Abläufe</div>
   <a href="#brandschaden">Brandschaden von A bis Z</a>
   <a href="#uebung">Lernen durch Machen</a>
+  <a href="#uebung-beleg">Abrechnung mit BelegKit</a>
   <a href="#ortstermin">Checkliste Ortstermin</a>
   <a href="#gutachten-aufbau">Aufbau eines Gutachtens</a>
   <a href="#bohrkern-ablauf">Bohrkerne: Schritt für Schritt</a>
@@ -298,6 +301,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <h2>Abläufe</h2>
   <p><a href="#brandschaden"><b>Brandschaden von A bis Z</b></a> – der normale Weg durch alle Apps, vom Projekt bis zur Abrechnung</p>
   <p><a href="#uebung"><b>Lernen durch Machen: ein Brandschaden zum Üben</b></a> – ein erfundener Küchenbrand, einmal selbst durch alle Apps, in 30 bis 40 Minuten</p>
+  <p><a href="#uebung-beleg"><b>Abrechnung mit BelegKit: Zeiten, Stand, Rechnung</b></a> – die kleine Übung danach: Zeiten eintragen, Stand speichern, die Rechnung von der Büroseite sehen, in 12 bis 15 Minuten</p>
   <p><a href="#ortstermin"><b>Checkliste Ortstermin Brandschaden</b></a> – ein A4-Blatt zum Abhaken: vorher, vor Ort, nachher</p>
   <p><a href="#gutachten-aufbau"><b>Aufbau eines Gutachtens Brandschaden</b></a> – was in welches Kapitel gehört, immer vom Brandbereich weg</p>
   <p><a href="#bohrkern-ablauf">Bohrkerne: Schritt für Schritt</a> – von der Vorbereitung im Büro bis zum Labor</p>
@@ -781,6 +785,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div><div>
       <div class="tipp ueb-frei"><b>Freiwillig: LektorKit.</b> Vor dem Übergeben unter der Word-Datei <b>„Vorher gegenlesen (LektorKit) ↗“</b> – LektorKit prüft Werte, Proben und Daten im Bericht gegen die Projektdaten. Mehr: <a href="#app-lektorkit">LektorKit Schritt für Schritt</a>.</div>
       <div class="tipp">„Wer bist du?“ ist in BüroKit für Sachverständige ungewohnt – BüroKit ist sonst die Liste des Büros.</div>
+      <div class="tipp">In der Übung führen „In Word öffnen“ und „Pfad kopieren“ in BüroKit ins Leere – der Übungsordner liegt tiefer.</div>
       <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
       <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
     </div></div>
@@ -800,7 +805,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div>
     <div class="schritt-grid"><div>
       <p>Jede App hat gelesen, was die vorige gespeichert hat – Projektdaten einmal eingetragen, Probennummern aus LabelKit bis in den Bericht, Werte aus ResultKit in Plan und Bericht. Genau so läuft ein echter Brandschaden: <a href="#brandschaden">Brandschaden von A bis Z</a>.</p>
-      <p><b>Warum „Abrechnung“ offen bleibt:</b> Zeiten und Abrechnungsstand trägst du in BelegKit ein, und zwar erst, wenn das Büro die PDF erstellt hat. Das kommt später als eigene kleine Übung.</p>
+      <p><b>Warum „Abrechnung“ offen bleibt:</b> Zeiten und Abrechnungsstand trägst du in BelegKit ein, und zwar erst, wenn das Büro die PDF erstellt hat. Das übst du in der kleinen Übung <a href="#uebung-beleg">Abrechnung mit BelegKit</a>.</p>
       <ul class="check">
         <li><input type="checkbox" id="ue10a"><label for="ue10a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts.</label></li>
         <li><input type="checkbox" id="ue10b"><label for="ue10b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
@@ -808,6 +813,137 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div><div>
       <div class="tipp">Noch einmal von vorn? Im roten Band <b>„Übung zurücksetzen“</b>: Die Projektzentrale räumt deine Übungsrunde weg und legt eine neue mit der nächsten Nummer an. Hier im Handbuch dann <b>„Haken zurücksetzen“</b>.</div>
       <div class="tipp">Später weitermachen? Derselbe Eintrag „🎓 Übung: ein Brandschaden zum Üben“ bringt dich zurück in deine Runde.</div>
+      <a class="app-oeffnen" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="nav-schritte"><button type="button" class="schritt-zurueck">← Zurück</button><button type="button" class="schritt-weiter primaer">Weiter →</button></div>
+</section>
+
+<section id="uebung-beleg" class="ablauf" data-speicher="aidkit-uebung-beleg-haken">
+  <h1>Abrechnung mit BelegKit: Zeiten, Stand, Rechnung</h1>
+  <p class="lead">Die kleine Übung nach dem großen Übungsfall: Zeiten eintragen, den Abrechnungsstand speichern – einmal zu früh, einmal richtig – und sehen, was die Bürokraft daraus macht. Gleiche Übungsrunde, gleicher Übungsordner; im Büro kommt nichts davon an. Rechne mit 12 bis 15 Minuten.</p>
+  <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
+  <div class="karte ueb-projekt kein-druck" id="ueb-beleg-projekt" aria-live="polite"><p id="ueb-beleg-projekt-text">Übungsprojekt wird gesucht …</p><div id="ueb-beleg-projekt-knopf"></div></div>
+  <ol class="schritte" aria-label="Schritte"></ol>
+
+  <div class="karte schritt" data-schritt="1" data-titel="Start">
+    <div class="schritt-kopf"><h2>1 · In deiner Übungsrunde weitermachen</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · 1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> dort weitermachen, wo der große Übungsfall mit der Übergabe aufgehört hat.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ub1a"><label for="ub1a">Voraussetzung: <a href="#uebung">Lernen durch Machen</a> bis Schritt 9 <b>„Übergabe ans Büro“</b> – in derselben Runde. Noch nicht so weit? Erst dort weitermachen.</label></li>
+        <li><input type="checkbox" id="ub1b"><label for="ub1b">Steht die Projektzentrale gerade in deinem echten Archivordner: <b>„⋯ Büro &amp; Apps“</b> › <b>„🎓 Übung: ein Brandschaden zum Üben“</b> → <b>„Wechseln“</b>.</label></li>
+        <li><input type="checkbox" id="ub1c"><label for="ub1c">Oben in der Projektzentrale steht das rote Band <b>„ÜBUNG – du arbeitest im Übungsordner“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Oben in diesem Kapitel steht „Dein Übungsprojekt: 26.99… ÜBUNG Musterstraße Musterstadt &lt;dein Kürzel&gt;“.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="start" hidden></p>
+    </div><div>
+      <div class="tipp">Beim Wechseln öffnet die Projektzentrale das Handbuch bei „Lernen durch Machen“. Hierher kommst du dort über Schritt 10 oder links im Menü „Abrechnung mit BelegKit“.</div>
+      <div class="tipp">Waren BelegKit oder BüroKit schon offen, kennen sie den Übungsordner erst nach einmal <b>neu laden</b> (F5). Am einfachsten: die Knöpfe hier im Handbuch nehmen.</div>
+      <div class="tipp">„MUSTER“ ist ein erfundener Probenehmer. Die Projektzentrale legt ihn in jeder neuen Runde an – mit 5 Stunden am Ortstermin.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="2" data-titel="Zeiten">
+    <div class="schritt-kopf"><h2>2 · BelegKit: Zeiten und km</h2><span class="ort buero">Büro</span><span class="dauer">BelegKit → „Meine Zeiten“ · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> deine eigenen Stunden und km eintragen – jeder trägt seine eigenen Zeiten ein.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ub2a"><label for="ub2a">In der Projektzentrale die Kachel <b>„Abrechnung“</b> – oder hier „BelegKit öffnen ↗“. Oben steht „Übung &lt;dein Kürzel&gt; › 26.99… ÜBUNG Musterstraße Musterstadt …“.</label></li>
+        <li><input type="checkbox" id="ub2b"><label for="ub2b">Reiter <b>„Meine Zeiten“</b> → <b>„+ Ortstermin“</b> – das Datum ist schon der Ortstermin. „Stunden“ <code>6</code>, „km“ <code>84</code>, „Spesen Tage“ <code>1</code>.</label></li>
+        <li><input type="checkbox" id="ub2c"><label for="ub2c"><b>„+ Auswertung / Bericht“</b> → „Stunden“ <code>3</code>.</label></li>
+        <li><input type="checkbox" id="ub2d"><label for="ub2d">Darunter <b>„Alle Kollegen in diesem Projekt“</b> lesen: du und MUSTER. Der Probenehmer hat seine 5 Stunden schon selbst eingetragen – in seiner eigenen Datei.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Unten „✓ gespeichert in „_Spektron/BelegKit/Aufwand_&lt;dein Kürzel&gt;.json““ – BelegKit speichert schon beim Tippen, einen Knopf dafür gibt es nicht. Unter „Alle Kollegen in diesem Projekt“ stehen zwei Zeilen.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="zeiten" hidden></p>
+    </div><div>
+      <div class="tipp">„Ihr Kürzel“ oben steht schon da (aus „Ich bin …“ der Projektzentrale). Nicht ändern – LabelKit nimmt dasselbe Kürzel.</div>
+      <div class="tipp">🗺 (Route) in der Übung weglassen – die Adresse ist erfunden. Fahrzeit gehört zum Ortstermin, km trägt nur der Fahrer ein; MUSTER fuhr mit.</div>
+      <div class="tipp achtung"><b>Kein MUSTER unter „Alle Kollegen“?</b> Dann ist die Runde älter als diese Übung. In der Projektzentrale einmal „Übung zurücksetzen“ – danach aber den großen Übungsfall bis Schritt 9 neu. Schneller: den Probenehmer selbst eintragen – noch einmal „+ Ortstermin“, das Datum von Hand auf den Ortstermin (wie die erste Zeile), „Rolle“ <b>Probenehmer</b>, „Stunden“ <code>5</code>.</div>
+      <div class="tipp ueb-rot"><b>Übungs-Ortstermine nie in SpesenKit eintragen.</b> SpesenKit ist deine echte Reisekostenabrechnung und weiß nichts von der Übung.</div>
+      <a class="app-oeffnen" data-ueb-app="aufwandkit" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="3" data-titel="Erster Stand">
+    <div class="schritt-kopf"><h2>3 · Proben, Bericht – und der erste Stand</h2><span class="ort buero">Büro</span><span class="dauer">BelegKit → BüroKit · 4 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> sehen, dass Proben und Fotos von selbst kommen – und warum der Stand jetzt noch nicht fertig ist.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ub3a"><label for="ub3a">Reiter <b>„Proben“</b> lesen: 5 PAK- und 5 Chlorid-Wischproben, 1 Asbest-Materialprobe – alles aus LabelKit. Brandgeruch steht auf „nicht abrechnen“.</label></li>
+        <li><input type="checkbox" id="ub3b"><label for="ub3b">Reiter <b>„Bericht &amp; Fotos“</b>: oben „8 Fotos“. Beim Bericht „1._Mitteilung_26.99…“ <b>„abrechnen“</b> ankreuzen. „Seiten“ leer lassen.</label></li>
+        <li><input type="checkbox" id="ub3c"><label for="ub3c">Reiter <b>„Abrechnung“</b>: die Hinweise oben lesen → <b>„💾 Stand speichern“</b>.</label></li>
+        <li><input type="checkbox" id="ub3d"><label for="ub3d">„BüroKit öffnen ↗“ → an der Karte <b>„Details“</b> → <b>„Rechnung vorbereiten (Positionen aus BelegKit)“</b>. Fragt BüroKit „Wer bist du?“: dich wählen → <b>„Weiter“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> BelegKit meldet „✓ Stand gespeichert: … – das Büro rechnet danach ab“. In BüroKit steht grün „✓ Die Angaben sind aktuell“ – darunter gelb „BelegKit meldete beim Speichern: Bericht „1._Mitteilung_…“: Seitenzahl noch nicht bestätigt.“, und bei 3.002 fehlt der Betrag.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="stand1" hidden></p>
+    </div><div>
+      <div class="tipp achtung"><b>Grün heißt nur „seit dem Stand nichts geändert“ – was fehlt, steht im gelben Kasten.</b> Genau darum ist dieser Stand noch zu früh: Die Seitenzahl steht erst fest, wenn das Büro die PDF gemacht hat.</div>
+      <div class="tipp">In der Projektzentrale zeigt die Kachel „Abrechnung“ jetzt „✓ Abrechnungsstand vom …“.</div>
+      <div class="tipp">Die Einstellungen in BelegKit (Positionen, Preise) in der Übung nicht ändern. Es ist eine Kopie der Büro-Einstellungen – die nächste Runde holt sie neu.</div>
+      <a class="app-oeffnen" data-ueb-app="aufwandkit" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
+      <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="4" data-titel="Zweiter Stand">
+    <div class="schritt-kopf"><h2>4 · Das Büro macht die PDF – zweiter Stand</h2><span class="ort buero">Büro</span><span class="dauer">Word → BelegKit · 4 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> erleben, wann „Stand speichern“ wirklich dran ist: wenn die PDF des Büros da ist.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ub4a"><label for="ub4a">Im <b>Explorer</b> den Ordner <code>&lt;Archivordner&gt;\_Spektron-Uebung\Übung &lt;Kürzel&gt;\26.99… ÜBUNG …\Mitteilungen</code> öffnen und die Word-Datei „1._Mitteilung_26.99….docx“ öffnen.</label></li>
+        <li><input type="checkbox" id="ub4b"><label for="ub4b">In Word <b>„Datei“</b> › <b>„Speichern unter“</b> (oder „Exportieren“) → Dateityp <b>PDF</b>, gleicher Ordner, gleicher Name → speichern.</label></li>
+        <li><input type="checkbox" id="ub4c"><label for="ub4c">In BelegKit oben <b>„Neu einlesen“</b> → Reiter <b>„Bericht &amp; Fotos“</b> → <b>„PDF: n Seiten übernehmen“</b>.</label></li>
+        <li><input type="checkbox" id="ub4d"><label for="ub4d">Reiter <b>„Abrechnung“</b> → <b>„💾 Stand speichern“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In der Abrechnung „✓ Keine offenen Punkte.“, bei 3.002 „n Berichtsseiten, 8 Fotos“. Gespeichert als „…_Aufwand_&lt;Datum&gt;_2.json“ – der erste Stand bleibt liegen, das Büro nimmt immer den neuesten.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="stand2" hidden></p>
+    </div><div>
+      <div class="tipp achtung">Die Word-Datei <b>über den Explorer</b> öffnen, nicht über „In Word öffnen“ in BüroKit – der Pfad dort passt im Übungsordner nicht.</div>
+      <div class="tipp">Im echten Büro macht die Bürokraft die PDF. Hier spielst du sie selbst. Die Seitenzahl kommt aus der PDF, nicht aus Word – Word speichert sie nicht zuverlässig.</div>
+      <a class="app-oeffnen" data-ueb-app="aufwandkit" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="5" data-titel="Büro">
+    <div class="schritt-kopf"><h2>5 · Was die Bürokraft daraus macht</h2><span class="ort buero">Büro</span><span class="dauer">BüroKit · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> den Rechnungs-Schritt einmal von der Büroseite sehen – das Büro rechnet immer nach dem neuesten Stand.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ub5a"><label for="ub5a">In BüroKit im Block „Rechnung vorbereiten“ <b>„neu lesen“</b> – der gelbe Kasten zur Seitenzahl ist weg.</label></li>
+        <li><input type="checkbox" id="ub5b"><label for="ub5b">Wie die Bürokraft: <b>„Gegengelesen ✓“</b> → <b>„PDF ist gemacht ✓“</b> → (falls zugeklappt „Jetzt versenden →“) unter „✉ An wen“ <b>„Versandt ✓“</b>.</label></li>
+        <li><input type="checkbox" id="ub5c"><label for="ub5c">Die Karte steht jetzt unter „Rechnung schreiben“ (falls zugeklappt „Rechnung schreiben →“). <b>„① Positionen kopieren“</b> und <b>„Rechnungskopf kopieren“</b> – nur ansehen oder in einen Editor einfügen.</label></li>
+        <li><input type="checkbox" id="ub5d"><label for="ub5d"><b>„③ Rechnung geschrieben ✓“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> BüroKit zeigt „Nichts offen – alles erledigt. 🎉“. In der Projektzentrale steht an der Kachel „Abrechnung“ „✓ Abgerechnet &lt;Datum&gt; (&lt;Kürzel&gt;)“, oben „Alles erledigt · Versandt und abgerechnet.“</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="buero" hidden></p>
+    </div><div>
+      <div class="tipp ueb-rot"><b>Die Kopien aus BelegKit und BüroKit nie in MOS'aik einfügen.</b> Die Positionen tragen kein „ÜBUNG“ – nur der Rechnungskopf (ÜBUNG-00…, 26.99…) verrät die Übung.</div>
+      <div class="tipp">„Versandt ✓“ verschickt nichts – es ist nur ein Haken. „① Positionen kopieren“ setzt zugleich „Ich kümmere mich“. Alles landet im Übungsordner.</div>
+      <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="6" data-titel="Geschafft">
+    <div class="schritt-kopf"><h2>6 · Das hast du gerade gemacht</h2><span class="ort buero">Büro</span><span class="dauer">1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p><b>Drei Sätze zum Mitnehmen:</b></p>
+      <ol class="ub-merk">
+        <li>Zeiten tragen alle selbst ein, sobald der Ortstermin vorbei ist – BelegKit speichert sie sofort.</li>
+        <li><b>„💾 Stand speichern“</b> nach „Ans Büro übergeben“, sobald die PDF des Büros da ist – dann stimmen die Seiten.</li>
+        <li>Ändert sich danach etwas (Zeiten, Proben, Fotos, Bericht): neu speichern. BüroKit zeigt sonst gelb „⚠ Seit diesen Angaben … hat sich etwas geändert“.</li>
+      </ol>
+      <ul class="check">
+        <li><input type="checkbox" id="ub6a"><label for="ub6a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts.</label></li>
+        <li><input type="checkbox" id="ub6b"><label for="ub6b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Noch einmal von vorn? Im roten Band <b>„Übung zurücksetzen“</b>: Die Projektzentrale räumt deine Übungsrunde weg und legt eine neue mit der nächsten Nummer an. Dann den großen Übungsfall bis Schritt 9 und hier <b>„Haken zurücksetzen“</b>.</div>
+      <div class="tipp">Mehr dazu: <a href="#app-belegkit">BelegKit Schritt für Schritt</a> und <a href="#buero-uebergabe">Übergabe ans Büro &amp; Rechnung</a>.</div>
       <a class="app-oeffnen" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
     </div></div>
   </div>
@@ -1987,7 +2123,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 
 <section id="app-belegkit" class="ablauf" data-speicher="aidkit-app-belegkit-haken">
   <h1>BelegKit</h1>
-  <div class="app-kopf"><span class="zweck">Erfasst je Projekt, was in die Rechnung gehört – mit den Positionsnummern zum Übertragen ins Rechnungsprogramm. Die Rechnung selbst bleibt im Rechnungsprogramm.</span><a class="app-oeffnen" style="margin:0" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a></div>
+  <div class="app-kopf"><span class="zweck">Erfasst je Projekt, was in die Rechnung gehört – mit den Positionsnummern zum Übertragen ins Rechnungsprogramm. Die Rechnung selbst bleibt im Rechnungsprogramm. Zum Üben: <a href="#uebung-beleg">Abrechnung mit BelegKit</a> – eine kleine Übung im Übungsordner, nach dem großen Übungsfall.</span><a class="app-oeffnen" style="margin:0" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a></div>
   <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
   <ol class="schritte" aria-label="Schritte"></ol>
 
@@ -2892,7 +3028,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.46.0';
+const VERSION = '0.47.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3231,7 +3367,9 @@ $('pruefen').addEventListener('input', () => {
   out.innerHTML = (p.ok ? `<p class="ok" style="margin:8px 0 0">✓ ${esc(p.gesprochen)}</p>` : `<ul class="err">${p.fehler.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`)
     + (p.hinweise.length ? `<ul class="warn">${p.hinweise.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : '');
 });
-/* Lernen durch Machen (#uebung) – NUR LESEN. Den Übungsordner legt die Projektzentrale an (U2); das Handbuch sucht darin das
+/* Lernen durch Machen (#uebung) und die Nebentour „Abrechnung mit BelegKit“ (#uebung-beleg, 0.47.0) – NUR LESEN. Beide Kapitel teilen
+   sich die Übungs-Technik: Projekt-Zeile, App-Knöpfe, „Zugriff erlauben“, Neulesen beim Zurückkommen; „Im Projekt gesehen ✓“ je Kapitel.
+   Den Übungsordner legt die Projektzentrale an (U2); das Handbuch sucht darin das
    Übungsprojekt, baut die App-Knöpfe mit „#projekt=<Ordnername>“, zeigt je Schritt ruhig „Im Projekt gesehen ✓“ (aus denselben
    Dateien wie das Kopfband) und erzeugt den Übungs-Prüfbericht als Download. Archiv-Griff: IndexedDB „mosaik-suite“/„kv“/„archiv“
    (und „archiv-echt“ während der Übung). Erkennen: Uebung.erkennen (Kopie aus der Projektzentrale), Runde = „26.99NN ÜBUNG …“ mit
@@ -3243,7 +3381,9 @@ const UEBUNG_PROBEN = [   // Station 3: die zwei Proben, die der Kollege selbst 
 ];
 document.querySelectorAll('[data-ueb-probe]').forEach(el => { el.textContent = K.wischLabelKit(UEBUNG_PROBEN[+el.dataset.uebProbe])[el.dataset.teil]; });
 const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], baut: false };
-document.querySelectorAll('#uebung [data-ueb-app]').forEach(a => { a.dataset.basis = a.getAttribute('href'); });
+const UEB_KAPITEL = ['uebung', 'uebung-beleg'];   // Kapitel mit Übungs-Technik (Kernweg und Nebentour)
+const uebAlle = sel => document.querySelectorAll(UEB_KAPITEL.map(k => '#' + k + ' ' + sel).join(', '));
+uebAlle('[data-ueb-app]').forEach(a => { a.dataset.basis = a.getAttribute('href'); });
 /** App-Knöpfe im Kapitel: wie projektNavigation in der Projektzentrale. Zeigt das Fenster der App schon dieselbe Adresse (nur ein anderes
     „#projekt=…“), wäre ein schlichter Link nur ein Sprung im Dokument – die App bliebe beim alten (vielleicht echten) Projekt.
     Dann über „…/index.html“ bzw. zurück auf „…/“ öffnen, damit das Fenster neu lädt. */
@@ -3258,7 +3398,7 @@ function uebNavigation(href, target){
   fenster.location.assign(ziel.href); if (target) fenster.focus();
   return true;
 }
-document.querySelectorAll('#uebung a.app-oeffnen').forEach(a => a.addEventListener('click', e => {
+uebAlle('a.app-oeffnen').forEach(a => a.addEventListener('click', e => {
   if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // Strg-Klick usw.: wie ein normaler Link
   if (uebNavigation(a.href, a.target)) e.preventDefault();
 }));
@@ -3317,9 +3457,70 @@ async function uebGesehen(proj, runde){
   });
   return g;
 }
-function uebZeigen(e, gesehen){
-  const box = $('ueb-projekt'), text = $('ueb-projekt-text'), knopf = $('ueb-projekt-knopf'), bk = $('ueb-bericht-knopf');
-  const STARTE = 'Starte die Übung in der Projektzentrale: „⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“ (Schritt 1).';
+/* Nebentour BelegKit (#uebung-beleg): je Schritt aus den Dateien, die BelegKit und BüroKit schreiben (nur lesen). Den BelegKit-Ort
+   bestimmt SpektronOrdner (Bereich „belegkit“, ohne Anlegen). Die Zeitdatei des erfundenen Probenehmers „MUSTER“ (Projektzentrale 1.62)
+   zählt nie als deine Zeitdatei. */
+const UB_ZEIT_RE = /^Aufwand_([A-Za-zÄÖÜäöü]{1,6})\.json$/;   // wie BelegKit: eine Zeitdatei je Kürzel
+const UB_STAND_RE = /^.+_Aufwand_(\d{4}-\d{2}-\d{2})(?:_(\d+))?\.json$/i;   // „💾 Stand speichern“: nie überschreibend, der zweite am Tag „_2“
+const UB_MITTEILUNG_RE = /^\d+[._\s]*Mitteilung(?![a-zäöüß]).*\.docx$/i;   // wie im Kernweg (Station BerichtKit)
+async function uebJson(dir, name){ return JSON.parse(await (await (await dir.getFileHandle(name)).getFile()).text()); }
+/** Neuester Stand zuerst: Datum im Namen, dann die laufende Nummer (ohne = 1). */
+function ubStaende(namen){
+  return namen.map(n => { const m = UB_STAND_RE.exec(n.normalize('NFC')); return m && { name: n, datum: m[1], n: m[2] ? +m[2] : 1 }; }).filter(Boolean)
+    .sort((a, b) => b.datum.localeCompare(a.datum) || b.n - a.n);
+}
+async function ubGesehen(proj, runde){
+  const g = {}, S = SpektronOrdner, start = ['dein Übungsprojekt ist da'];
+  const sicher = async f => { try{ return await f(); }catch(e){ return null; } };
+  const beleg = await sicher(async () => (await S.ort(proj, 'belegkit')).dir), buero = await sicher(async () => (await S.ort(proj, 'buero')).dir);
+  const namen = (await sicher(() => uebDateien(beleg))) || [];
+  await sicher(async () => {
+    const a = await S.unter(buero, ['aufgaben'], false);
+    for (const x of await uebDateien(a)) if (/\.json$/i.test(x)){ const j = await uebJson(a, x); if (j && j.format === 'spektron-buerokit' && j.typ === 'aufgabe'){ start.push('die Übergabe liegt beim Büro'); break; } }
+  });
+  if (namen.includes(Uebung.MUSTER_DATEI)) start.push('Probenehmer MUSTER ist vorbereitet');
+  g.start = start.join(' · ');
+  // Schritt 2: eigene Zeitdatei (nicht MUSTER) mit mindestens einer Zeile mit Stunden
+  const kz = [];
+  for (const x of namen){
+    const m = UB_ZEIT_RE.exec(x.normalize('NFC')); if (!m || m[1].toUpperCase() === Uebung.MUSTER_KUERZEL) continue;
+    await sicher(async () => { const j = await uebJson(beleg, x);
+      if (j && j.format === 'aufwandkit-zeiten' && Array.isArray(j.eintraege) && j.eintraege.some(z => z && String(z.stunden || '').trim() && String(z.stunden).trim() !== '0')) kz.push(m[1].toUpperCase()); });
+  }
+  if (kz.length) g.zeiten = 'deine Zeiten in BelegKit (Kürzel ' + kz.join(', ') + ')';
+  // Schritt 3: ein Stand gespeichert
+  const staende = ubStaende(namen);
+  if (staende.length) g.stand1 = staende.length === 1 ? 'Abrechnungsstand gespeichert' : staende.length + ' Abrechnungsstände gespeichert';
+  // Schritt 4: PDF neben der Mitteilung und der neueste Stand mit Berichtsseiten
+  await sicher(async () => {
+    const mt = await uebDateien(await S.unter(proj, ['Mitteilungen'], false)), klein = new Set(mt.map(x => x.normalize('NFC').toLowerCase()));
+    const pdf = mt.some(x => UB_MITTEILUNG_RE.test(x.normalize('NFC')) && klein.has(x.normalize('NFC').toLowerCase().replace(/\.docx$/, '.pdf')));
+    if (!pdf || !staende.length) return;
+    const j = await uebJson(beleg, staende[0].name), seiten = j && j.format === 'aufwandkit-stand' ? Number(j.seiten) : 0;
+    if (seiten > 0) g.stand2 = 'PDF neben der Mitteilung, neuester Stand mit ' + seiten + ' Berichtsseite' + (seiten === 1 ? '' : 'n');
+  });
+  // Schritt 5: „③ Rechnung geschrieben ✓“ – je Aufgabe gilt der neueste Rechnungs-Vermerk (Haken lassen sich wieder wegnehmen)
+  await sicher(async () => {
+    const v = await S.unter(buero, ['vermerke'], false), letzter = new Map();
+    for (const x of await uebDateien(v)) if (/\.json$/i.test(x)) await sicher(async () => {
+      const j = await uebJson(v, x);
+      if (!j || j.format !== 'spektron-buerokit' || j.typ !== 'vermerk' || j.schritt !== 'rechnung' || typeof j.zeit !== 'string') return;
+      const alt = letzter.get(j.aufgabe); if (!alt || alt.zeit.localeCompare(j.zeit) < 0 || (alt.zeit === j.zeit && String(alt.id).localeCompare(String(j.id)) < 0)) letzter.set(j.aufgabe, j);
+    });
+    if ([...letzter.values()].some(j => j.wert === true)) g.buero = 'Rechnung geschrieben (im Übungsordner)';
+  });
+  return g;
+}
+/** Je Kapitel: Projekt-Zeile (eigene IDs), was „Im Projekt gesehen ✓“ liest, und der Satz „so startest du“. */
+const UEB_STARTE = 'Starte die Übung in der Projektzentrale: „⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“ (Schritt 1).';
+const KAP = {
+  uebung: { box: 'ueb-projekt', text: 'ueb-projekt-text', knopf: 'ueb-projekt-knopf', zugriff: 'ueb-zugriff', gesehen: uebGesehen, starte: UEB_STARTE },
+  'uebung-beleg': { box: 'ueb-beleg-projekt', text: 'ueb-beleg-projekt-text', knopf: 'ueb-beleg-projekt-knopf', zugriff: 'ueb-beleg-zugriff', gesehen: ubGesehen,
+    starte: 'Diese kleine Übung baut auf dem großen Übungsfall auf: Starte die Übung in der Projektzentrale („⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“) und gehe <a href="#uebung">Lernen durch Machen</a> bis Schritt 9.' },
+};
+function uebZeigen(e, gesehen, kap = 'uebung'){
+  const K = KAP[kap], box = $(K.box), text = $(K.text), knopf = $(K.knopf), bk = $('ueb-bericht-knopf');
+  const STARTE = K.starte;
   const T = {
     keinArchiv: `Noch kein Übungsprojekt in diesem Browser. ${STARTE} Danach steht hier dein Übungsprojekt, und die Knöpfe öffnen die Apps gleich damit.`,
     recht: `Das Handbuch darf den Ordner „${esc(e.archiv && e.archiv.name || '')}“ gerade nicht lesen – das ist nach jedem Browserneustart einmal so. Mit „Zugriff erlauben“ findet es dein Übungsprojekt; es liest nur.`,
@@ -3331,26 +3532,28 @@ function uebZeigen(e, gesehen){
   text.innerHTML = T[e.stand] || T.keinArchiv;
   box.classList.toggle('ist-ok', e.stand === 'ok'); box.classList.toggle('ist-warn', e.stand !== 'ok');
   box.dataset.stand = e.stand;
-  knopf.innerHTML = e.stand === 'recht' ? '<button type="button" class="primaer" id="ueb-zugriff">Zugriff erlauben</button>' : '';
-  if (e.stand === 'recht') $('ueb-zugriff').onclick = async () => {
+  knopf.innerHTML = e.stand === 'recht' ? `<button type="button" class="primaer" id="${K.zugriff}">Zugriff erlauben</button>` : '';
+  if (e.stand === 'recht') $(K.zugriff).onclick = async () => {
     let r = ''; try{ r = await e.archiv.requestPermission({ mode: 'read' }); }catch(x){}
     if (r !== 'granted'){ text.innerHTML = T.recht + ' <b>Der Browser hat den Zugriff nicht erlaubt.</b> Dann die Übung über die Projektzentrale öffnen (dort „Zugriff erlauben“) und dieses Handbuch von dort neu öffnen.'; return; }
     uebAktualisieren(); };
   UEB.runde = e.stand === 'ok' ? e.runde : null; UEB.nr = UEB.runde ? uebNr(UEB.runde) : '';
-  document.querySelectorAll('#uebung [data-ueb-app]').forEach(a => { a.setAttribute('href', UEB.runde ? a.dataset.basis + '#projekt=' + encodeURIComponent(UEB.runde) : a.dataset.basis); });
-  document.querySelectorAll('#uebung [data-ueb-gesehen]').forEach(p => { const t = gesehen && gesehen[p.dataset.uebGesehen]; p.hidden = !t; p.textContent = t ? 'Im Projekt gesehen ✓ – ' + t : ''; });
+  uebAlle('[data-ueb-app]').forEach(a => { a.setAttribute('href', UEB.runde ? a.dataset.basis + '#projekt=' + encodeURIComponent(UEB.runde) : a.dataset.basis); });
+  $(kap).querySelectorAll('[data-ueb-gesehen]').forEach(p => { const t = gesehen && gesehen[p.dataset.uebGesehen]; p.hidden = !t; p.textContent = t ? 'Im Projekt gesehen ✓ – ' + t : ''; });
   bk.disabled = !UEB.runde || UEB.baut;
   const st = $('ueb-bericht-status');
   if (st.dataset.fertig && st.dataset.fertig !== UEB.runde){ delete st.dataset.fertig; UEB.blobs.splice(0).forEach(u => URL.revokeObjectURL(u)); }   // andere Runde oder keine Übung mehr: alte Zeile und Links weg
   if (UEB.baut || st.dataset.fertig) return;
   st.textContent = UEB.runde ? 'Der Bericht entsteht aus der LabelKit-Datei von ' + UEB.runde + '.' : 'Erst die Übung in der Projektzentrale starten (Schritt 1) – dann baut das Handbuch den Bericht aus deinem Übungsprojekt.';
 }
-/** Neu lesen – beim Öffnen des Kapitels und beim Zurückkommen ins Fenster. Läuft schon ein Lesen, danach noch einmal. */
+/** Neu lesen – beim Öffnen eines der beiden Kapitel und beim Zurückkommen ins Fenster. Läuft schon ein Lesen, danach noch einmal
+    (dann für das Kapitel, das inzwischen offen ist). */
+const uebKapitel = () => UEB_KAPITEL.find(k => $(k).classList.contains('aktiv'));
 async function uebAktualisieren(){
-  if (!$('uebung').classList.contains('aktiv')) return;
+  if (!uebKapitel()) return;
   if (UEB.lauf){ UEB.nochmal = true; return; }
   UEB.lauf = (async () => {
-    do { UEB.nochmal = false; const e = await uebSuchen(); uebZeigen(e, e.stand === 'ok' ? await uebGesehen(e.proj, e.runde) : null); } while (UEB.nochmal);
+    do { UEB.nochmal = false; const kap = uebKapitel(); if (!kap) break; const e = await uebSuchen(); uebZeigen(e, e.stand === 'ok' ? await KAP[kap].gesehen(e.proj, e.runde) : null, kap); } while (UEB.nochmal);
   })();
   try{ await UEB.lauf; } finally { UEB.lauf = null; }
 }

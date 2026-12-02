@@ -9,20 +9,56 @@
 //  6. Übung zurücksetzen → neue Runde 26.9902, alte Download-Zeile weg; Übung beenden → wieder echtes Archiv. Ohne Archivordner: keine IndexedDB angelegt.
 //  Außerdem: ein schon offenes App-Fenster wird vom Knopf neu geladen (nicht nur „#projekt=…“ geändert); Doppelklick = ein Bericht; Zugriff verweigert.
 //  Durchgehend: AidKit schreibt nie (Schreib- und Löschaufrufe in AidKit-Fenstern mitgezählt: 0), das Archiv ist nach AidKit byte-gleich.
-// Ohne Projektzentrale oder LabelKit daneben: übersprungen (in der CI liegen beide daneben, UEBUNG_PFLICHT=1).
+// 0.47.0 – Nebentour „Abrechnung mit BelegKit“ (#uebung-beleg) mit echtem BelegKit (../aufwandkit) und BüroKit (../buerokit), nach Schritt 9:
+//  4b. Übergabe über den Link der Projektzentrale (erfundene Word-Datei), BelegKit über die Oberfläche (Zeiten, „abrechnen“, „💾 Stand speichern“)
+//      → „Im Projekt gesehen ✓“ erster Stand; erfundene PDF mit fester Seitenzahl daneben, „PDF: 3 Seiten übernehmen“, zweiter Stand → gesehen;
+//      BüroKit bis „③ Rechnung geschrieben ✓“ → gesehen. Gegenfälle: nur MUSTER = keine eigene Zeitdatei; PDF ohne zweiten Stand; Rechnung
+//      zurückgenommen. App-Knopf BelegKit lädt ein offenes BelegKit-Fenster neu. Am Ende: echtes Archiv byte-gleich (bis auf _Spektron-Uebung).
+// Ohne Projektzentrale, LabelKit, BelegKit oder BüroKit daneben: übersprungen (in der CI liegen alle daneben, UEBUNG_PFLICHT=1).
 const assert = require('node:assert/strict'), fs = require('node:fs'), http = require('node:http'), path = require('node:path');
 const playwright = require('playwright');
 const name = process.argv[2] || 'chromium', root = path.join(__dirname, '..');
-const NEBEN = { projektzentrale: path.join(root, '..', 'projektzentrale'), labelkit: path.join(root, '..', 'labelkit'), resultkit: path.join(root, '..', 'resultkit', 'dist') };
+const NEBEN = { projektzentrale: path.join(root, '..', 'projektzentrale'), labelkit: path.join(root, '..', 'labelkit'), resultkit: path.join(root, '..', 'resultkit', 'dist'),
+  aufwandkit: path.join(root, '..', 'aufwandkit'), buerokit: path.join(root, '..', 'buerokit') };
 const R1 = '26.0612 Teststraße Köln Ric', RUNDE = '26.9901 ÜBUNG Musterstraße Musterstadt Ric', U = ['_Spektron-Uebung', 'Übung Ric', RUNDE];
 const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.txt': 'text/plain' };
+// Erfundene BelegKit-Einstellungen (keine echten Preise) – wie in der Projektzentrale tests/uebung-browser.cjs: mit Asbestposition und Sätzen für 3.002
+const EINST = { format: 'aufwandkit-einstellungen', version: 1,
+  positionen: [{ key: 'lab-asbest', titel: 2, nr: '2.010', text: 'Asbestanalyse(n)', einheit: '', preis: '7,00' }],
+  zuordnung: { 'pak-wisch': 'lab-pak', 'pak-material': 'lab-pak', 'chlorid-wisch': 'lab-chlorid-wisch', 'brandgeruch': '-', 'asbest-material': 'lab-asbest' },
+  personen: [{ kuerzel: 'RIC', name: 'Rita Beispiel', rolle: 'Sachverständiger' }], saetze: { seite: '1,00', foto: '0,50', pauschale: '3,00' }, erfunden: 'Testdaten' };
+// Kleinste Word-Datei (ZIP ohne Kompression, wie Word sie lesen kann): eine Zeile erfundener Text, keine Seitenzahl in docProps/app.xml –
+// wie die Word-Datei aus BerichtKit (BelegKit zeigt dann keinen Word-Vorschlag).
+const CRC = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+const crc32 = b => { let c = ~0; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (~c) >>> 0; };
+function zipOhneKompression(dateien){
+  const teile = [], zentral = []; let off = 0;
+  for (const [n, t] of dateien){
+    const name = Buffer.from(n, 'utf8'), d = Buffer.from(t, 'utf8'), c = crc32(d), lh = Buffer.alloc(30), ch = Buffer.alloc(46);
+    lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(0x0800, 6); lh.writeUInt16LE(33, 12); lh.writeUInt32LE(c, 14); lh.writeUInt32LE(d.length, 18); lh.writeUInt32LE(d.length, 22); lh.writeUInt16LE(name.length, 26);
+    ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6); ch.writeUInt16LE(0x0800, 8); ch.writeUInt16LE(33, 14); ch.writeUInt32LE(c, 16); ch.writeUInt32LE(d.length, 20); ch.writeUInt32LE(d.length, 24); ch.writeUInt16LE(name.length, 28); ch.writeUInt32LE(off, 42);
+    teile.push(lh, name, d); zentral.push(ch, name); off += 30 + name.length + d.length;
+  }
+  const cd = Buffer.concat(zentral), e = Buffer.alloc(22);
+  e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(dateien.length, 8); e.writeUInt16LE(dateien.length, 10); e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(off, 16);
+  return Buffer.concat([...teile, cd, e]);
+}
+const WORD = zipOhneKompression([
+  ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>ÜBUNG – erfundene 1. Mitteilung 26.9901, kein echtes Gutachten.</w:t></w:r></w:p></w:body></w:document>'],
+]);
+// Erfundene „Büro-PDF“ mit fester Seitenzahl (3) – BelegKit zählt /Count des Seitenbaums
+const PDF_SEITEN = 3;
+const PDF = ['%PDF-1.4', '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj', `2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count ${PDF_SEITEN} >> endobj`,
+  ...[3, 4, 5].map(n => `${n} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] >> endobj`), 'trailer << /Root 1 0 R >>', '%%EOF', ''].join('\n');
 const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for (;;){ const v = await fn().catch(() => null); if (v) return v; if (Date.now() > ende) throw Error('Zeitüberschreitung: ' + was); await new Promise(r => setTimeout(r, 150)); } };
 (async () => {
-  for (const k of ['projektzentrale', 'labelkit']) if (!fs.existsSync(path.join(NEBEN[k], 'index.html'))){
+  for (const k of ['projektzentrale', 'labelkit', 'aufwandkit', 'buerokit']) if (!fs.existsSync(path.join(NEBEN[k], 'index.html'))){
     assert.ok(!process.env.UEBUNG_PFLICHT, `../${k} fehlt (UEBUNG_PFLICHT=1)`); console.log(`SKIP Übung im Browser: ../${k} fehlt`); return; }
   assert.ok(fs.existsSync(path.join(NEBEN.projektzentrale, 'uebung.js')), 'Projektzentrale ab 1.61.0 (uebung.js) nötig');
   const mitRK = fs.existsSync(path.join(NEBEN.resultkit, 'index.html'));
-  const apps = { aidkit: root, projektzentrale: NEBEN.projektzentrale, labelkit: NEBEN.labelkit, ...(mitRK ? { resultkit: NEBEN.resultkit } : {}) };
+  const apps = { aidkit: root, projektzentrale: NEBEN.projektzentrale, labelkit: NEBEN.labelkit, aufwandkit: NEBEN.aufwandkit, buerokit: NEBEN.buerokit, ...(mitRK ? { resultkit: NEBEN.resultkit } : {}) };
   const server = http.createServer((req, res) => {
     try{
       const teile = decodeURIComponent(new URL(req.url, 'http://x').pathname).split('/').filter(Boolean), app = (teile.shift() || '').toLowerCase();
@@ -49,6 +85,7 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     for (const n of ['put', 'add', 'delete', 'clear']) hake(IDBObjectStore.prototype, n);
     hake(IDBFactory.prototype, 'deleteDatabase'); hake(IDBDatabase.prototype, 'createObjectStore');
   });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: `http://127.0.0.1:${server.address().port}` });   // BüroKit „① Positionen kopieren“
   const errors = [], aidSeiten = [];
   ctx.on('page', p => { p.on('pageerror', e => errors.push(p.url() + ': ' + e.message)); p.on('dialog', d => d.accept()); });
   const page = await ctx.newPage();
@@ -59,29 +96,38 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     await lauf(A, ''); return o; });
   const schreibe = (pfad, inhalt) => opfs(async ([t, inhalt]) => { let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('Mosaik Archivordner');
     for (const x of t.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true }); const w = await (await d.getFileHandle(t.at(-1), { create: true })).createWritable(); await w.write(inhalt); await w.close(); }, [pfad, inhalt]);
+  const schreibeBin = (pfad, buf) => opfs(async ([t, b64]) => { let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('Mosaik Archivordner');
+    for (const x of t.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true }); const w = await (await d.getFileHandle(t.at(-1), { create: true })).createWritable();
+    await w.write(Uint8Array.from(atob(b64), c => c.charCodeAt(0))); await w.close(); }, [pfad, Buffer.from(buf).toString('base64')]);
+  const liste = (...t) => opfs(async t => { let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('Mosaik Archivordner');
+    try{ for (const x of t) d = await d.getDirectoryHandle(x); const o = []; for await (const [n, h] of d.entries()) o.push(n + (h.kind === 'directory' ? '/' : '')); return o.sort(); }catch(e){ return []; } }, t);
   const lies = (...t) => opfs(async t => { let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('Mosaik Archivordner');
     try{ for (const x of t.slice(0, -1)) d = await d.getDirectoryHandle(x); return await (await (await d.getFileHandle(t.at(-1))).getFile()).text(); }catch(e){ return null; } }, t);
   const neueAid = async hash => { const a = await ctx.newPage(); aidSeiten.push(a); await a.goto(url('/aidkit/' + hash)); return a; };
   const stand = a => a.locator('#ueb-projekt').getAttribute('data-stand');
   const zurueck = async (a, soll) => { await a.bringToFront(); await a.evaluate(() => window.dispatchEvent(new Event('focus'))); if (soll) await until(async () => (await stand(a)) === soll, 'Stand ' + soll); await a.waitForTimeout(200); };
+  const standB = a => a.locator('#ueb-beleg-projekt').getAttribute('data-stand');
+  const zurueckB = async (a, soll) => { await a.bringToFront(); await a.evaluate(() => window.dispatchEvent(new Event('focus'))); if (soll) await until(async () => (await standB(a)) === soll, 'Stand ' + soll); await a.waitForTimeout(200); };
+  const gesehenB = a => a.locator('#uebung-beleg [data-ueb-gesehen]').evaluateAll(ps => Object.fromEntries(ps.filter(p => !p.hidden).map(p => [p.dataset.uebGesehen, p.textContent])));
   const gesehen = a => a.locator('#uebung [data-ueb-gesehen]').evaluateAll(ps => Object.fromEntries(ps.filter(p => !p.hidden).map(p => [p.dataset.uebGesehen, p.textContent])));
   try{
     await page.goto(url('/projektzentrale/manifest.webmanifest'));
     if (!(await page.evaluate(async () => { try{ const r = await navigator.storage.getDirectory(); const h = await r.getFileHandle('probe', { create: true }); if (!h.createWritable) return false; await r.removeEntry('probe'); return true; }catch(e){ return false; } }))){
       console.log(`OK (${name}, ohne Ordnerzugriff übersprungen)`); return; }
     // ---- erfundenes Archiv (wie Projektzentrale tests/uebung-browser.cjs) ----
-    await page.evaluate(async R1 => {
+    await page.evaluate(async ([R1, EINST]) => {
       const root = await navigator.storage.getDirectory(); for await (const [k] of root.entries()) await root.removeEntry(k, { recursive: true });
       const A = await root.getDirectoryHandle('Mosaik Archivordner', { create: true });
       const put = async (d, n, t) => { const w = await (await d.getFileHandle(n, { create: true })).createWritable(); await w.write(t); await w.close(); };
       const sub = async (d, ...t) => { for (const x of t) d = await d.getDirectoryHandle(x, { create: true }); return d; };
       await put(A, '_Spektron-Mitarbeiter.json', JSON.stringify({ format: 'spektron-mitarbeiter', version: 1, personen: [{ ordnerKuerzel: 'Ric', appKuerzel: 'Ric', name: 'Rita Beispiel', aktiv: true }] }));
       await put(A, '_Spektron-BerichtKit.json', '{"format":"spektron-berichtkit-einstellungen","version":1,"labor":"Erfundenes Labor"}');
+      await put(A, '_AufwandKit-Einstellungen.json', JSON.stringify(EINST, null, 2));   // 0.47.0: die Projektzentrale kopiert sie in die Runde
       const p = await sub(A, R1); for (const s of ['Fotos', 'Pläne', 'Laboraufträge', 'Laborergebnisse', 'Mitteilungen']) await sub(p, s);
       await put(await sub(p, '_Spektron'), '_Projekt.json', JSON.stringify({ format: 'mosaik-projekt', version: 1, projektnummer: '26.0612', objekt: 'Erfunden', nutzung: 'Wohnen', ortstermin: '2026-11-20' }));
       await new Promise((ok, no) => { const r = indexedDB.open('mosaik-suite', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onerror = () => no(r.error);
         r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite'); t.objectStore('kv').put(A, 'archiv'); t.oncomplete = () => { r.result.close(); ok(); }; }; });
-    }, R1);
+    }, [R1, EINST]);
     const echtVorher = await abbild();
 
     // ---- 1. echtes Archiv: keine Übung ----
@@ -161,6 +207,119 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       await schreibe([...U, '_Spektron', 'ResultKit', '_Ergebnisse.json'], '{"format":"spektron-ergebnisse","version":1}');
     }
 
+    // ---- 4b. Nebentour „Abrechnung mit BelegKit“ (0.47.0): echtes BelegKit und BüroKit, Kernweg bis Schritt 9 ----
+    {
+      const B = [...U, '_Spektron', 'BelegKit'], txt = async l => (await l.innerText()).replace(/\s+/g, ' ').trim();
+      const ab = await neueAid('#uebung-beleg'); await until(async () => (await standB(ab)) === 'ok', 'Nebentour: Übungsprojekt gefunden');
+      assert.match(await ab.locator('#ueb-beleg-projekt-text').innerText(), /^Dein Übungsprojekt: 26\.9901 ÜBUNG Musterstraße Musterstadt Ric · Übungsordner „Übung Ric“/);
+      assert.deepEqual(await ab.locator('#uebung-beleg a[data-ueb-app]').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href') + ' ' + a.target))].sort()),
+        ['../Projektzentrale/#projekt=' + enc + ' projektzentrale', '../aufwandkit/#projekt=' + enc + ' aufwandkit'], 'Nebentour: Knöpfe mit dem Übungsprojekt');
+      assert.deepEqual(await liste(...B), ['Aufwand_MUSTER.json'], 'Projektzentrale 1.62: nur der Probenehmer MUSTER');
+      assert.deepEqual(await gesehenB(ab), { start: 'Im Projekt gesehen ✓ – dein Übungsprojekt ist da · Probenehmer MUSTER ist vorbereitet' }, 'Gegenfall: nur MUSTER – keine eigene Zeitdatei');
+      // Kernweg Schritt 9: Übergabe über den Link der Projektzentrale (wie „Ans Büro übergeben →“ in BerichtKit), erfundene Word-Datei
+      await schreibeBin([...U, 'Mitteilungen', '1._Mitteilung_26.9901.docx'], WORD);
+      const pz = await ctx.newPage(); await pz.goto(url('/projektzentrale/#projekt=' + enc + '&uebergabe=' + encodeURIComponent('Mitteilungen/1._Mitteilung_26.9901.docx')));
+      await pz.locator('[data-ab-los]').waitFor({ timeout: 20000 }); await pz.waitForTimeout(800); await pz.locator('[data-ab-los]').click();
+      await until(async () => { if (await pz.locator('#dYes:visible').count()) await pz.locator('#dYes').click(); return /✓ Ans Büro übergeben – erscheint jetzt in BüroKit/.test(await pz.locator('body').innerText()); }, 'Übergabe');
+      await zurueckB(ab); await until(async () => /Übergabe liegt beim Büro/.test((await gesehenB(ab)).start || ''), 'Nebentour Start: Übergabe gesehen');
+      assert.equal((await gesehenB(ab)).start, 'Im Projekt gesehen ✓ – dein Übungsprojekt ist da · die Übergabe liegt beim Büro · Probenehmer MUSTER ist vorbereitet');
+      // Ein schon offenes BelegKit-Fenster (echtes Projekt): der Knopf „BelegKit öffnen ↗“ lädt es neu, statt nur „#projekt=…“ zu ändern
+      const [aw] = await Promise.all([ctx.waitForEvent('page'), ab.evaluate(u => { window.open(u, 'aufwandkit'); }, url('/aufwandkit/#projekt=' + encodeURIComponent(R1)))]);   // früher aus dem Handbuch geöffnet
+      await aw.waitForLoadState(); await aw.evaluate(() => { window.__alt = 1; });
+      await ab.locator('#uebung-beleg .schritte [data-geh="2"]').click(); await ab.locator('#uebung-beleg .schritt.aktiv a[data-ueb-app="aufwandkit"]').click();
+      await until(async () => aw.url().endsWith('/aufwandkit/index.html#projekt=' + enc) && (await aw.evaluate(() => !window.__alt)), 'BelegKit-Fenster neu geladen mit dem Übungsprojekt');
+      // Station „Zeiten“ (echtes BelegKit, über die Oberfläche)
+      await aw.waitForFunction(() => /26\.9901 ÜBUNG/.test(document.getElementById('projekt').textContent), null, { timeout: 20000 });
+      await aw.locator('button[data-tab="zeiten"]', { hasText: 'Meine Zeiten' }).click(); await aw.locator('#zNeu', { hasText: '+ Ortstermin' }).click();
+      const z0 = aw.locator('#zRows tr').nth(0), pj = JSON.parse(await lies(...U, '_Spektron', '_Projekt.json'));
+      assert.equal(await z0.locator('[data-f="datum"]').inputValue(), pj.ortstermin, '„+ Ortstermin“ nimmt den Ortstermin der Runde');
+      await z0.locator('[data-f="stunden"]').fill('6'); await z0.locator('[data-f="km"]').fill('84'); await z0.locator('[data-f="spesen"]').fill('1'); await z0.locator('[data-f="spesen"]').blur();
+      await aw.locator('#zNeuB', { hasText: '+ Auswertung / Bericht' }).click(); const z1 = aw.locator('#zRows tr').nth(1);
+      await z1.locator('[data-f="stunden"]').fill('3'); await z1.locator('[data-f="stunden"]').blur();
+      await until(async () => /✓ gespeichert in „_Spektron\/BelegKit\/Aufwand_RIC\.json“/.test(await aw.locator('#status').textContent()), 'Zeitdatei gespeichert');
+      const kol = await aw.locator('#kollegen tbody tr').evaluateAll(rs => rs.map(r => r.cells[0].textContent.trim()));
+      assert.deepEqual(kol.sort(), ['MUSTER', 'RIC'], '„Alle Kollegen in diesem Projekt“: du und MUSTER');
+      await until(async () => { await zurueckB(ab); return (await gesehenB(ab)).zeiten; }, 'Station Zeiten gesehen');
+      assert.equal((await gesehenB(ab)).zeiten, 'Im Projekt gesehen ✓ – deine Zeiten in BelegKit (Kürzel RIC)');
+      assert.equal((await gesehenB(ab)).stand1, undefined, 'vor dem Stand: kein Stand gesehen');
+      // Station „Erster Stand“: „abrechnen“ ohne Seiten, „💾 Stand speichern“
+      await aw.bringToFront(); await aw.locator('button[data-tab="proben"]', { hasText: 'Proben' }).click();
+      assert.match(await txt(aw.locator('#seite')), /PAK – Wischproben 5[\s\S]*Chlorid – Wischproben 5[\s\S]*Asbest – Materialproben 1/);
+      await aw.locator('button[data-tab="bericht"]', { hasText: 'Bericht & Fotos' }).click(); await aw.locator('#bRows').waitFor();
+      assert.match(await txt(aw.locator('#bRows tr').first()), /^1\._Mitteilung_26\.9901 1\._Mitteilung_26\.9901\.docx —$/, 'Word aus BerichtKit: kein Seitenvorschlag');
+      assert.equal(await aw.locator('th', { hasText: 'abrechnen' }).count(), 1);
+      await aw.locator('#bRows input[data-ab="0"]').check(); await until(async () => (await liste(...B)).includes('_Abrechnung.json'), '„abrechnen“ gespeichert');
+      await aw.locator('button[data-tab="abrechnung"]', { hasText: 'Abrechnung' }).click();
+      assert.match(await txt(aw.locator('#seite')), /Bericht „1\._Mitteilung_26\.9901“: Seitenzahl noch nicht bestätigt\./);
+      assert.doesNotMatch(await txt(aw.locator('#seite')), /keiner Position zugeordnet/, 'Einstellungen aus der Kopie: Asbest zugeordnet');
+      await aw.locator('#aStand', { hasText: '💾 Stand speichern' }).click();
+      await until(async () => /^✓ Stand gespeichert: „_Spektron\/BelegKit\/26-9901_Aufwand_\d{4}-\d{2}-\d{2}\.json“ .* – das Büro rechnet danach ab$/.test(await aw.locator('#status').textContent()), 'Stand 1');
+      await until(async () => { await zurueckB(ab); return (await gesehenB(ab)).stand1; }, 'Erster Stand gesehen');
+      assert.equal((await gesehenB(ab)).stand1, 'Im Projekt gesehen ✓ – Abrechnungsstand gespeichert');
+      // BüroKit: „Wer bist du?“, „Details“, „Rechnung vorbereiten (Positionen aus BelegKit)“ → grün, aber gelber Kasten zur Seitenzahl
+      const bk = await ctx.newPage(); await bk.goto(url('/buerokit/'));
+      await bk.locator('#dlgIch h3', { hasText: 'Wer bist du?' }).waitFor({ timeout: 20000 });
+      await bk.locator('#ich').selectOption({ label: 'Ric · Rita Beispiel' }); await bk.locator('#formIch button.primary', { hasText: 'Weiter' }).click();
+      await bk.locator('button[data-mehr]', { hasText: 'Details' }).first().click();
+      await bk.locator('summary', { hasText: 'Rechnung vorbereiten (Positionen aus BelegKit)' }).click();
+      const rv = () => txt(bk.locator('details.unter').first());
+      await until(async () => /✓ Die Angaben sind aktuell/.test(await rv()), 'BüroKit: Stand gelesen');
+      assert.match(await rv(), /BelegKit meldete beim Speichern: Bericht „1\._Mitteilung_26\.9901“: Seitenzahl noch nicht bestätigt\./, 'grün und darunter gelb');
+      // Station „Zweiter Stand“: erfundene PDF daneben – ohne neuen Stand noch nicht gesehen
+      await schreibeBin([...U, 'Mitteilungen', '1._Mitteilung_26.9901.pdf'], Buffer.from(PDF, 'latin1'));
+      await zurueckB(ab); assert.equal((await gesehenB(ab)).stand2, undefined, 'Gegenfall: PDF da, aber der neueste Stand ohne Seiten');
+      await aw.bringToFront(); await aw.locator('#bNeu', { hasText: 'Neu einlesen' }).click(); await aw.waitForTimeout(800);
+      await aw.locator('button[data-tab="bericht"]').click();
+      const ue = aw.locator('button[data-uebern]', { hasText: `PDF: ${PDF_SEITEN} Seiten übernehmen` }); await ue.waitFor({ timeout: 15000 }); await ue.click();
+      await until(async () => (await aw.locator('input[data-seiten="0"]').inputValue()) === String(PDF_SEITEN), 'Seiten übernommen');
+      await aw.locator('button[data-tab="abrechnung"]').click(); await aw.locator('.ok', { hasText: '✓ Keine offenen Punkte.' }).waitFor({ timeout: 15000 });
+      assert.match(await txt(aw.locator('#seite')), new RegExp(`${PDF_SEITEN} Berichtsseiten, 8 Fotos`));
+      await aw.locator('#aStand').click();
+      await until(async () => /26-9901_Aufwand_\d{4}-\d{2}-\d{2}_2\.json/.test(await aw.locator('#status').textContent()), 'Stand 2');
+      await until(async () => { await zurueckB(ab); return (await gesehenB(ab)).stand2; }, 'Zweiter Stand gesehen');
+      assert.equal((await gesehenB(ab)).stand2, `Im Projekt gesehen ✓ – PDF neben der Mitteilung, neuester Stand mit ${PDF_SEITEN} Berichtsseiten`);
+      assert.equal((await gesehenB(ab)).stand1, 'Im Projekt gesehen ✓ – 2 Abrechnungsstände gespeichert');
+      // Station „Büro“: neu lesen, Gegengelesen, PDF, Versandt, ①, Kopf, ③
+      await bk.bringToFront(); await bk.locator('[data-abr-neu]', { hasText: 'neu lesen' }).first().click();
+      await until(async () => !/Seitenzahl noch nicht bestätigt/.test(await rv()) && /✓ Die Angaben sind aktuell/.test(await rv()), 'BüroKit: gelber Kasten weg');
+      for (const t of ['Gegengelesen ✓', 'PDF ist gemacht ✓']){ await bk.locator('button', { hasText: t }).first().click(); await bk.locator('button', { hasText: t }).waitFor({ state: 'detached', timeout: 15000 }); }
+      if (!(await bk.locator('button', { hasText: 'Versandt ✓' }).count())) await bk.locator('button', { hasText: 'Jetzt versenden →' }).click();
+      assert.match(await txt(bk.locator('.box', { hasText: '✉ An wen' }).first()), /✉ An wen/);
+      await bk.locator('button', { hasText: 'Versandt ✓' }).first().click(); await bk.locator('button', { hasText: 'Versandt ✓' }).waitFor({ state: 'detached', timeout: 15000 });
+      await until(async () => /Rechnung schreiben/.test(await txt(bk.locator('main'))), 'Karte unter „Rechnung schreiben“');
+      if (!(await bk.locator('button', { hasText: '① Positionen kopieren' }).count())) await bk.locator('button', { hasText: 'Rechnung schreiben →' }).click();
+      await bk.locator('button', { hasText: '① Positionen kopieren' }).first().click();
+      await until(async () => /^Position\tText\tMenge\tEinheit/.test(await bk.evaluate(() => navigator.clipboard.readText())), 'Positionen kopiert');
+      assert.match(await bk.evaluate(() => navigator.clipboard.readText()), /1\.006\tProbenehmer\t5\tStd\.[\s\S]*3\.002\tSchreib-, Versand- und Nebenkosten, Fotos etc\.\t1\tpsch/);
+      await bk.locator('button', { hasText: 'Rechnungskopf kopieren' }).first().click();
+      await until(async () => /ÜBUNG – Muster-Versicherung AG \(erfunden\)[\s\S]*Unser Zeichen: 26\.9901/.test(await bk.evaluate(() => navigator.clipboard.readText())), 'Rechnungskopf kopiert');
+      await zurueckB(ab); assert.equal((await gesehenB(ab)).buero, undefined, 'vor „③“ keine Rechnung gesehen');
+      await bk.bringToFront(); await bk.locator('button', { hasText: '③ Rechnung geschrieben ✓' }).first().click();
+      await until(async () => /Nichts offen – alles erledigt\. 🎉/.test(await txt(bk.locator('main'))), 'BüroKit: alles erledigt');
+      await until(async () => { await zurueckB(ab); return (await gesehenB(ab)).buero; }, 'Station Büro gesehen');
+      assert.deepEqual(await gesehenB(ab), {
+        start: 'Im Projekt gesehen ✓ – dein Übungsprojekt ist da · die Übergabe liegt beim Büro · Probenehmer MUSTER ist vorbereitet',
+        zeiten: 'Im Projekt gesehen ✓ – deine Zeiten in BelegKit (Kürzel RIC)', stand1: 'Im Projekt gesehen ✓ – 2 Abrechnungsstände gespeichert',
+        stand2: `Im Projekt gesehen ✓ – PDF neben der Mitteilung, neuester Stand mit ${PDF_SEITEN} Berichtsseiten`, buero: 'Im Projekt gesehen ✓ – Rechnung geschrieben (im Übungsordner)' });
+      assert.equal(await ab.locator('#uebung-beleg .schritt.aktiv h2').innerText(), '2 · BelegKit: Zeiten und km', 'kein Weiterspringen');
+      assert.equal(await ab.locator('#uebung-beleg input:checked').count(), 0, 'kein automatisches Abhaken');
+      // Gegenfall: „③“ wieder weggenommen (neuerer Vermerk „nein“) → nicht gesehen; wieder gesetzt → gesehen
+      const vs = await liste(...U, '_Spektron', 'Buero', 'vermerke'), rech = [];
+      for (const n of vs){ const j = JSON.parse(await lies(...U, '_Spektron', 'Buero', 'vermerke', n)); if (j.schritt === 'rechnung') rech.push(j); }
+      assert.equal(rech.length, 1, 'genau ein Rechnungs-Vermerk'); assert.equal(rech[0].wert, true);
+      const spaeter = (ms, wert) => ({ ...rech[0], id: 'test-' + ms + '-' + wert, zeit: new Date(Date.parse(rech[0].zeit) + ms).toISOString(), wert });
+      await schreibe([...U, '_Spektron', 'Buero', 'vermerke', 'test-1000-false.json'], JSON.stringify(spaeter(1000, false)));
+      await zurueckB(ab); assert.equal((await gesehenB(ab)).buero, undefined, 'Rechnung zurückgenommen: nicht gesehen');
+      await schreibe([...U, '_Spektron', 'Buero', 'vermerke', 'test-2000-true.json'], JSON.stringify(spaeter(2000, true)));
+      await zurueckB(ab); assert.equal((await gesehenB(ab)).buero, 'Im Projekt gesehen ✓ – Rechnung geschrieben (im Übungsordner)');
+      // Projektzentrale: Kachel „Abrechnung“ abgerechnet
+      await pz.bringToFront(); await pz.reload(); await until(async () => /Abrechnung ✓ Abgerechnet/.test(await txt(pz.locator('body'))), 'Projektzentrale: abgerechnet');
+      // Kernweg-Fenster daneben: seine Haken sind unberührt
+      assert.equal(await popup.evaluate(() => localStorage.getItem('aidkit-uebung-beleg-haken')), null);
+      for (const p of [aw, bk, pz]) await p.close();
+      console.log('OK Nebentour BelegKit: Zeiten, erster Stand (gelb in BüroKit), PDF + zweiter Stand, BüroKit bis „③ Rechnung geschrieben ✓“ – je Station gesehen');
+    }
+
     // ---- 5. „Im Projekt gesehen ✓“ aus Dateien, wie die Apps sie schreiben ----
     const schrittVorher = await popup.locator('#uebung .schritt.aktiv h2').innerText();
     await schreibe([...U, 'Fotos', 'Bilddokumentation_26.9901_ÜBUNG Musterstraße Musterstadt_2026-12-02.pdf'], '%PDF-1.4 erfunden');
@@ -206,6 +365,8 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     await popup.locator('#ueb-bericht-knopf').click(); await until(async () => /Erst in LabelKit/.test(await popup.locator('#ueb-bericht-status').innerText()), 'neue Runde: noch kein Laborauftrag');
     await page.bringToFront(); await page.locator('#uebEnde').click(); await page.locator('#uebungBand').waitFor({ state: 'detached', timeout: 15000 });
     await zurueck(popup, 'echt'); assert.equal(await popup.locator('#uebung a[data-ueb-app="plankit"]').getAttribute('href'), '../Probenplan/');
+    { const nachher = await abbild(); for (const k of Object.keys(nachher)) if (k.startsWith('/_Spektron-Uebung/')) delete nachher[k];
+      assert.deepEqual(nachher, echtVorher, '0.47.0: echtes Archiv byte-gleich bis auf _Spektron-Uebung (nach Kernweg, Nebentour BelegKit und BüroKit)'); }
     assert.equal(await popup.locator('#ueb-bericht-knopf').isDisabled(), true); assert.match(await popup.locator('#ueb-bericht-status').innerText(), /^Erst die Übung in der Projektzentrale starten/);
     const leer = await browser.newContext({ serviceWorkers: 'block' }), l = await leer.newPage(); await l.goto(url('/aidkit/#uebung'));
     await l.waitForFunction(() => document.getElementById('ueb-projekt').dataset.stand === 'keinArchiv');
@@ -215,6 +376,6 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     // ---- durchgehend: AidKit schreibt nie ----
     for (const a of aidSeiten) assert.deepEqual(await a.evaluate(() => window.__schreib), [], 'AidKit-Fenster schreibt nicht: ' + a.url());
     assert.deepEqual(errors, []);
-    console.log(`OK ${name}: Übung erkannt, Knöpfe mit Projekt, Bericht erst nach dem Laborauftrag, zwei Downloads, „Im Projekt gesehen ✓“, Zugriff erlauben, Übung beenden, AidKit schreibt nie`);
+    console.log(`OK ${name}: Übung erkannt, Nebentour BelegKit, Knöpfe mit Projekt, Bericht erst nach dem Laborauftrag, zwei Downloads, „Im Projekt gesehen ✓“, Zugriff erlauben, Übung beenden, AidKit schreibt nie`);
   } finally { await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

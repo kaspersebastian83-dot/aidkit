@@ -330,6 +330,53 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#uebung .schritt:visible').count(), 10, 'Druck: alle zehn Schritte');
     assert.equal(await page.locator('#ueb-projekt').isVisible(), false, 'Druck: ohne Projektzeile'); assert.equal(await page.locator('#ueb-bericht-knopf').isVisible(), false, 'Druck: ohne Knopf');
     await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    // 0.47.0: Nebentour „Abrechnung mit BelegKit“ (#uebung-beleg) – ohne Übung: Kapitel per Adresse, sechs Schritte, eigene Haken (getrennt
+    // von #uebung), eigene Projektzeile, Knöpfe ohne Projekt (BelegKit im Fenster „aufwandkit“); Verweise aus Menü, Start, Kernweg Schritt 10
+    // und BelegKit-Kapitel; 390 px; Druck nur das Kapitel. (Mit Übung und echten Apps: tests/uebung-browser.cjs)
+    await page.goto(base + '#uebung-beleg');
+    assert.equal(await page.locator('#uebung-beleg').isVisible(), true, '#uebung-beleg über die Adresse');
+    assert.equal(await page.title(), 'Abrechnung mit BelegKit: Zeiten, Stand, Rechnung · AidKit · Spektron');
+    assert.equal(await page.locator('nav a[href="#uebung-beleg"]').getAttribute('aria-current'), 'page');
+    assert.deepEqual(await page.locator('nav a').evaluateAll(as => as.map(a => a.getAttribute('href')).slice(2, 4)), ['#uebung', '#uebung-beleg'], 'Menü: unter „Abläufe“ neben „Lernen durch Machen“');
+    assert.deepEqual(await page.locator('#uebung-beleg .schritte button').allInnerTexts().then(t => t.map(x => x.replace(/^\D*\d+\s*·?\s*/, '').replace(/\s*✓$/, '').trim())),
+      ['Start', 'Zeiten', 'Erster Stand', 'Zweiter Stand', 'Büro', 'Geschafft']);
+    await page.waitForFunction(() => document.getElementById('ueb-beleg-projekt').dataset.stand);
+    assert.equal(await page.locator('#ueb-beleg-projekt').getAttribute('data-stand'), 'keinArchiv');
+    assert.match(await page.locator('#ueb-beleg-projekt-text').innerText(), /baut auf dem großen Übungsfall auf[\s\S]*Lernen durch Machen bis Schritt 9/);
+    assert.equal(await page.locator('#ueb-beleg-projekt-text a[href="#uebung"]').count(), 1);
+    assert.deepEqual(await page.locator('#uebung-beleg a.app-oeffnen').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href') + ' ' + a.target))].sort()),
+      ['../Projektzentrale/ projektzentrale', '../aufwandkit/ aufwandkit', '../buerokit/ buerokit'], 'ohne Übung: Knöpfe ohne Projekt');
+    assert.equal(await page.locator('#uebung-beleg a.app-oeffnen', { hasText: 'BelegKit öffnen ↗' }).first().getAttribute('data-ueb-app'), 'aufwandkit');
+    assert.equal(await page.locator('#uebung-beleg input[type=checkbox]').count(), 21, 'Haken im Kapitel');
+    assert.deepEqual(await page.locator('#uebung-beleg input[type=checkbox]').evaluateAll(cs => cs.filter(c => !/^ub\d[a-z]$/.test(c.id)).map(c => c.id)), [], 'Haken ub1a …');
+    assert.equal(await page.locator('[id^="ub"]').evaluateAll(es => es.filter(e => !e.closest('#uebung-beleg')).length), 0, 'Präfix „ub“ nur im neuen Kapitel');
+    await page.locator('#uebung-beleg .schritte [data-geh="3"]').click();
+    assert.match(await page.locator('#uebung-beleg .schritt.aktiv').innerText(), /Grün heißt nur „seit dem Stand nichts geändert“ – was fehlt, steht im gelben Kasten/);
+    for (const cb of await page.locator('#uebung-beleg .schritt.aktiv .check input').all()) await cb.check();
+    assert.match(await page.locator('#uebung-beleg .schritte button').nth(2).innerText(), /✓/);
+    assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('aidkit-uebung-beleg-haken')))).sort(), ['ub3a', 'ub3b', 'ub3c', 'ub3d']);
+    assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('aidkit-uebung-haken')))).sort(), ['ue3a', 'ue3b', 'ue3c', 'ue3d', 'ue3e', 'ue3f'], 'Haken des Kernwegs unberührt');
+    await page.locator('#uebung-beleg .schritte [data-geh="2"]').click();
+    assert.match(await page.locator('#uebung-beleg .schritt.aktiv .ueb-rot').innerText(), /nie in SpesenKit/);
+    await page.locator('#uebung-beleg .schritte [data-geh="5"]').click();
+    assert.match(await page.locator('#uebung-beleg .schritt.aktiv .ueb-rot').innerText(), /nie in MOS'aik einfügen/);
+    await page.goto(base + '#uebung'); await page.locator('#uebung .schritte [data-geh="10"]').click();
+    assert.equal(await page.locator('#uebung .schritt.aktiv a[href="#uebung-beleg"]').count(), 1, 'Kernweg Schritt 10 verweist');
+    assert.doesNotMatch(await page.locator('#uebung').innerText(), /Das kommt später als eigene kleine Übung/);
+    await page.locator('#uebung .schritte [data-geh="9"]').click();
+    assert.match(await page.locator('#uebung .schritt.aktiv').innerText(), /„In Word öffnen“ und „Pfad kopieren“ in BüroKit ins Leere – der Übungsordner liegt tiefer/);
+    await page.goto(base + '#start'); assert.ok(await page.locator('#start a[href="#uebung-beleg"]').count() >= 1, 'Startseite verweist');
+    await page.goto(base + '#app-belegkit'); assert.equal(await page.locator('#app-belegkit .app-kopf a[href="#uebung-beleg"]').count(), 1, 'BelegKit-Kapitel verweist');
+    assert.equal(await page.locator('#app-belegkit input[type=checkbox]').count(), 24, 'BelegKit-Kapitel: keine neuen Haken (wie 0.46.0)');
+    await page.setViewportSize({ width: 390, height: 800 });
+    for (const n of [1, 2, 3, 4, 5, 6]){ await page.goto(base + '#uebung-beleg'); await page.locator(`#uebung-beleg .schritte [data-geh="${n}"]`).click(); await page.waitForTimeout(50);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `BelegKit-Übung Schritt ${n}: kein waagerechtes Scrollen bei 390 px`); }
+    await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(base + '#uebung-beleg');
+    await page.evaluate(() => { document.body.dataset.druck = '1'; document.getElementById('uebung-beleg').classList.add('druckziel'); }); await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('#uebung').isVisible(), false, 'Druck: nur das Kapitel (nicht der Kernweg)');
+    assert.equal(await page.locator('#uebung-beleg .schritt:visible').count(), 6, 'Druck: alle sechs Schritte');
+    assert.equal(await page.locator('#ueb-beleg-projekt').isVisible(), false, 'Druck: ohne Projektzeile');
+    await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     // Rückmeldung: Links auf der Startseite und im Brandschaden-Ablauf, Programm + Version vorbelegt, eigenes Fenster
     await page.goto(base + '#start');
     const rm = await page.locator('a.rueckmeldung').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.target, a.rel]));
@@ -338,6 +385,6 @@ const root = path.join(__dirname, '..');
     for (const [href, target, rel] of rm) { assert.equal(href, `../rueckmeldung/?app=handbuch&version=${ver}`); assert.equal(target, 'rueckmeldung'); assert.equal(rel, 'noopener'); }
 
     assert.deepEqual(errors, []);
-    console.log(`OK ${name}: Kapitel, ID-Baukasten, Prüfung, Raumsuche, Bohrkern-Ablauf, Brandschaden, Lernen durch Machen, Checkliste Ortstermin, Aufbau Gutachten, 390 px`);
+    console.log(`OK ${name}: Kapitel, ID-Baukasten, Prüfung, Raumsuche, Bohrkern-Ablauf, Brandschaden, Lernen durch Machen, Abrechnung mit BelegKit, Checkliste Ortstermin, Aufbau Gutachten, 390 px`);
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
