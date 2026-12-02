@@ -84,6 +84,8 @@ const root = path.join(__dirname, '..');
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Ganz ans Labor.*Teil ans Labor, Rest bleibt.*anderen Projekt.*beim Labor · Probe 14 · Auftrag 2.*wartet.*Zurücknehmen/s);
     assert.match(await page.locator('#app-labelkit [data-schritt="3"]').textContent(), /Aus LagerKit übernehmen.*ursprüngliche Probenahmedatum/s);
     assert.equal(await page.locator('#app-labelkit [data-schritt="3"] input[type=checkbox]').count(), 4, 'LabelKit Schritt 3: keine neuen Haken');
+    assert.match(await page.locator('#app-labelkit [data-schritt="7"] .tipp').filter({ hasText: 'Rolle statt Bogen' }).innerText(), /Rolle 50×30 \(M110\).*Phomemo M110.*50 × 30 mm.*Laptop.*Etiketten-Datei speichern \(für den Laptop\).*Beschreibung.*Laborübergabe/s);
+    assert.equal(await page.locator('#app-labelkit [data-schritt="7"] input[type=checkbox]').count(), 5, 'LabelKit Schritt 7: keine neuen Haken (Rolle)');
     // 0.42.0 (BerichtKit 1.29.0): Tipp „Probe aus dem Lager“ im Kapitel BerichtKit, Satz „Im Bericht …“ in LagerKit Schritt 9 – ohne neue Haken
     assert.match(await page.locator('#app-berichtkit [data-schritt="4"]').textContent(), /Probe aus dem Lager.*als Rückstellprobe aufbewahrt und am 29\.11\.2026 zur Untersuchung an das Labor gegeben.*keine Probenahme/s);
     assert.equal(await page.locator('#app-berichtkit [data-schritt="4"] input[type=checkbox]').count(), 4, 'BerichtKit Schritt 4: keine neuen Haken');
