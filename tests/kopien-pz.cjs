@@ -1,6 +1,7 @@
 // Kopie gegen die Projektzentrale (Audit 2026-11 Lauf 5, E4 #12): rolleAuto in index.html („Rolle prüfen“) ist eine Kopie von
 // Projektzentrale archiv/auswertung.js. AidKit liest nur einen Text und gibt [Rolle, Erklärung] zurück, die Projektzentrale
 // liest Probenbezeichnung + Beschreibung und gibt einen Code zurück. Gleiche Eingabe → gleiche Rolle, als Bezeichnung und als Beschreibung.
+// Ab 0.46.0 außerdem: spektron-ordner.js und uebung.js byte-gleich mit der Projektzentrale (Kapitel „Lernen durch Machen“).
 // Projektzentrale daneben (../projektzentrale); in der CI Pflicht (ROLLE_PFLICHT=1), sonst SKIP. Ohne Browser.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -37,3 +38,10 @@ for (const t of texte){
 }
 for (const x of [null, undefined]){ assert.equal(aid(x), PZ.rolleAuto(x, x)); n++; }
 console.log(`OK Kopie Projektzentrale: rolleAuto gleich (${n} Fälle, ${path.dirname(path.dirname(datei))})`);
+// 0.46.0 (Kapitel „Lernen durch Machen“): Ordnerlogik und Übungs-Erkennung als byte-gleiche Kopien der Projektzentrale – keine eigene
+for (const f of ['spektron-ordner.js', 'uebung.js']){
+  const vorlage = path.join(path.dirname(path.dirname(datei)), f);
+  assert.ok(fs.existsSync(vorlage), 'Projektzentrale: ' + f + ' fehlt');
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', f)).equals(fs.readFileSync(vorlage)), f + ' weicht von der Projektzentrale ab – bitte byte-gleich kopieren');
+  console.log('OK Kopie Projektzentrale: ' + f + ' byte-gleich');
+}

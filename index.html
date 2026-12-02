@@ -164,6 +164,19 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 .fluss button span{font:11.5px var(--mono);color:var(--muted)}
 .fluss .pfeil{align-self:center;color:var(--muted);font-size:16px}
 .wo-tab td:first-child{font-family:var(--mono);white-space:nowrap}
+/* Lernen durch Machen (#uebung): Übungsprojekt oben, „Im Projekt gesehen ✓“ je Schritt, Prüfbericht */
+.ueb-projekt{border-left:4px solid var(--line2);padding:12px 16px}
+.ueb-projekt p{margin:0}
+.ueb-projekt.ist-ok{border-left-color:var(--ok)}
+.ueb-projekt.ist-warn{border-left-color:var(--warn)}
+#ueb-projekt-knopf:not(:empty){margin-top:8px}
+.ueb-ziel{margin:0 0 2px}
+.ueb-gesehen{font-size:13px;color:var(--ok);margin:8px 0 0}
+.tipp.ueb-rot{border-left-color:var(--err);background:#fdecea;color:#8a1f15}
+.tipp.ueb-frei{border-left-color:var(--ok)}
+.ueb-bericht .antwort{font-size:13px;margin:8px 0 0;min-height:0}
+.ueb-bericht .antwort a{white-space:nowrap}
+@media (prefers-color-scheme:dark){ .tipp.ueb-rot{background:rgba(240,122,112,.12);color:var(--err)} }
 @media (max-width:820px){ .schritt-grid{grid-template-columns:1fr} .fluss .pfeil{display:none} .wo-tab td:first-child{white-space:normal} .layout{grid-template-columns:minmax(0,1fr)} th,td{padding:6px 8px} }
 /* Aufbau eines Gutachtens */
 .gu-tab td:first-child{white-space:nowrap}
@@ -213,6 +226,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <a href="#start">Start</a>
   <div class="gruppe">Abläufe</div>
   <a href="#brandschaden">Brandschaden von A bis Z</a>
+  <a href="#uebung">Lernen durch Machen</a>
   <a href="#ortstermin">Checkliste Ortstermin</a>
   <a href="#gutachten-aufbau">Aufbau eines Gutachtens</a>
   <a href="#bohrkern-ablauf">Bohrkerne: Schritt für Schritt</a>
@@ -280,9 +294,10 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </ol></div>
     <div class="karte"><h3>Etwas klemmt?</h3><p>Hilfe: Knopf <b>📘</b> (in BerichtKit und FotoKit unter „Mehr …“; öffnet dieses Handbuch an der passenden Stelle) oder <b>?</b> in der App; F1 in Projektzentrale und FotoKit. Fehler oder Wunsch: <a class="rueckmeldung" href="../rueckmeldung/?app=handbuch" target="rueckmeldung" rel="noopener">💬 Rückmeldung schreiben</a> – kurzes Formular, auf Wunsch mit Screenshot, es geht direkt an den Betreuer. Klappt das nicht: Screenshot und zwei Sätze an sebastian.kasper@dr-schiffers.de.</p></div>
   </div>
-  <p class="wo">Neu im Team? Mit <a href="#brandschaden">Brandschaden von A bis Z</a> anfangen – Schritt 1 richtet den eigenen Rechner ein. Zum ersten Ortstermin die <a href="#ortstermin">Checkliste Ortstermin Brandschaden</a> ausdrucken und mitnehmen, fürs erste Gutachten den <a href="#gutachten-aufbau">Aufbau eines Gutachtens Brandschaden</a> lesen. Jede App hat außerdem ein eigenes Kapitel <b>Schritt für Schritt</b> mit Übungen (Menü links).</p>
+  <p class="wo">Neu im Team? Mit <a href="#brandschaden">Brandschaden von A bis Z</a> anfangen – Schritt 1 richtet den eigenen Rechner ein. Danach einmal selbst durchspielen: <a href="#uebung">Lernen durch Machen: ein Brandschaden zum Üben</a> – ein erfundener Fall in einem eigenen Übungsordner, im Büro kommt nichts davon an. Zum ersten Ortstermin die <a href="#ortstermin">Checkliste Ortstermin Brandschaden</a> ausdrucken und mitnehmen, fürs erste Gutachten den <a href="#gutachten-aufbau">Aufbau eines Gutachtens Brandschaden</a> lesen. Jede App hat außerdem ein eigenes Kapitel <b>Schritt für Schritt</b> mit Übungen (Menü links).</p>
   <h2>Abläufe</h2>
   <p><a href="#brandschaden"><b>Brandschaden von A bis Z</b></a> – der normale Weg durch alle Apps, vom Projekt bis zur Abrechnung</p>
+  <p><a href="#uebung"><b>Lernen durch Machen: ein Brandschaden zum Üben</b></a> – ein erfundener Küchenbrand, einmal selbst durch alle Apps, in 30 bis 40 Minuten</p>
   <p><a href="#ortstermin"><b>Checkliste Ortstermin Brandschaden</b></a> – ein A4-Blatt zum Abhaken: vorher, vor Ort, nachher</p>
   <p><a href="#gutachten-aufbau"><b>Aufbau eines Gutachtens Brandschaden</b></a> – was in welches Kapitel gehört, immer vom Brandbereich weg</p>
   <p><a href="#bohrkern-ablauf">Bohrkerne: Schritt für Schritt</a> – von der Vorbereitung im Büro bis zum Labor</p>
@@ -393,7 +408,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 
 <section id="brandschaden" class="ablauf" data-speicher="aidkit-brandschaden-haken">
   <h1>Brandschaden von A bis Z</h1>
-  <p class="lead">Der normale Weg durch die Spektron-Apps – vom Projekt bis zur Abrechnung. Neun Schritte, jeder mit kurzer Abhakliste. Gespeichert wird immer im Projektordner im Archiv; die Apps laden nichts hoch.</p>
+  <p class="lead">Der normale Weg durch die Spektron-Apps – vom Projekt bis zur Abrechnung. Neun Schritte, jeder mit kurzer Abhakliste. Gespeichert wird immer im Projektordner im Archiv; die Apps laden nichts hoch. Erst einmal ausprobieren, ohne echtes Projekt? <a href="#uebung">Lernen durch Machen: ein Brandschaden zum Üben</a>.</p>
   <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
   <p class="wo" style="margin:0 0 8px">Überblick – tippen springt zum Schritt. Darunter steht, in welchen Ordner die App speichert.</p>
   <div class="fluss kein-druck" role="group" aria-label="Apps und Ordner">
@@ -591,6 +606,213 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   </table></div>
   <p class="wo">Im <b>Archivordner</b> selbst (eine Ebene über den Projekten): <code>_Spektron-Mitarbeiter.json</code> (Mitarbeiterliste), <code>_Spektron-Skalen.json</code> (Bewertungsskalen des Büros), BelegKit-Einstellungen, <code>_Spektron-BerichtKit.json</code> (BerichtKit: Rollen, Frau/Herr, Labor) den Ordner <code>_Spektron-Unterschriften</code> und den Ordner <code>_TeamKit</code> (Beiträge aus TeamKit, je Beitrag eine kleine Datei; Fotos der Kollegen in <code>_TeamKit\Fotos</code>) und den Ordner <code>_LagerKit</code> (LagerKit: Übersicht, Proben ohne Projekt, Regalplätze, Inventuren, feste Entsorgungslisten; die Rückstellproben eines Projekts liegen im Projekt in <code>_Spektron/LagerKit</code>) und den Ordner <code>_LexiKit</code> (LexiKit: Index der Berichte, Themen, Kopier-Zähler, Markierungen). Nicht löschen oder umbenennen.</p>
   <p class="wo">Hilfe: Knopf <b>📘</b> in der App (in BerichtKit und FotoKit unter „Mehr …“; öffnet dieses Handbuch an der passenden Stelle) oder <b>?</b>; F1 in Projektzentrale und FotoKit. Etwas klemmt oder fehlt? <a class="rueckmeldung" href="../rueckmeldung/?app=handbuch" target="rueckmeldung" rel="noopener">💬 Rückmeldung schreiben</a> (in der Projektzentrale unter „⋯ Büro &amp; Apps“); klappt das nicht: Screenshot und kurze Beschreibung an sebastian.kasper@dr-schiffers.de.</p>
+</section>
+
+<section id="uebung" class="ablauf" data-speicher="aidkit-uebung-haken">
+  <h1>Lernen durch Machen: ein Brandschaden zum Üben</h1>
+  <p class="lead">Ein erfundener Küchenbrand, einmal durch alle Apps – vom Projekt bis zur Übergabe ans Büro. Du arbeitest in einem eigenen Übungsordner; im Büro kommt nichts davon an. Rechne mit 30 bis 40 Minuten. Unterbrechen geht jederzeit: Die Haken bleiben in diesem Browser, das Übungsprojekt im Übungsordner.</p>
+  <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
+  <div class="karte ueb-projekt kein-druck" id="ueb-projekt" aria-live="polite"><p id="ueb-projekt-text">Übungsprojekt wird gesucht …</p><div id="ueb-projekt-knopf"></div></div>
+  <ol class="schritte" aria-label="Schritte"></ol>
+
+  <div class="karte schritt" data-schritt="1" data-titel="Start">
+    <div class="schritt-kopf"><h2>1 · Übung starten</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · 1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> ein eigenes Übungsprojekt bekommen – ohne dein echtes Archiv anzufassen.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue1a"><label for="ue1a">In der Projektzentrale oben <b>„⋯ Büro &amp; Apps“</b> › <b>„🎓 Übung: ein Brandschaden zum Üben“</b> (steht auch klein auf „Heute für dich“).</label></li>
+        <li><input type="checkbox" id="ue1b"><label for="ue1b">Rückfrage „Übungsordner anlegen und dorthin wechseln?“ → <b>„Anlegen und wechseln“</b>. Kommt danach „Wer bist du?“: dich wählen → <b>„Weiter“</b>.</label></li>
+        <li><input type="checkbox" id="ue1c"><label for="ue1c">Oben in der Projektzentrale steht jetzt das rote Band <b>„ÜBUNG – du arbeitest im Übungsordner“</b>, rechts oben „Übung &lt;dein Kürzel&gt;“.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Links steht nur noch ein Projekt, „26.99… ÜBUNG Musterstraße Musterstadt &lt;dein Kürzel&gt;“, und dieses Handbuch hat sich bei diesem Kapitel geöffnet – oben steht dein Übungsprojekt.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="start" hidden></p>
+    </div><div>
+      <div class="tipp">Gibt es schon eine Runde, fragt die Projektzentrale „Deine Übung … ist noch da. Dorthin wechseln?“ → <b>„Wechseln“</b>. Dann geht es dort weiter, wo du warst; nichts wird neu angelegt.</div>
+      <div class="tipp">Waren LabelKit, FotoKit &amp; Co. schon offen, kennen sie den Übungsordner erst nach einmal <b>neu laden</b> (F5). Am einfachsten: die Knöpfe hier im Handbuch nehmen.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="2" data-titel="Projektzentrale">
+    <div class="schritt-kopf"><h2>2 · Projektzentrale: Wo stehe ich?</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> Projektdaten und die sechs Kacheln lesen – so sieht jedes Projekt aus.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue2a"><label for="ue2a">Links das Übungsprojekt anklicken und die <b>Projektdaten</b> ansehen: Alle Pflichtangaben sind ausgefüllt, überall steht „ÜBUNG“.</label></li>
+        <li><input type="checkbox" id="ue2b"><label for="ue2b">Die sechs <b>Kacheln</b> lesen: Proben · Fotos · Labor · Plan · Bericht · Abrechnung, darunter „Danach: ans Büro übergeben“.</label></li>
+        <li><input type="checkbox" id="ue2c"><label for="ue2c">Die Kachel <b>„Proben“</b> anklicken – LabelKit öffnet sich mit dem Übungsprojekt.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> LabelKit zeigt oben groß „26.99… · ÜBUNG Musterstraße Musterstadt“.</p>
+    </div><div>
+      <div class="tipp achtung">„Jetzt dran“ sagt hier schon „Gerade beim Labor … Probenplan zeichnen →“ – weil die Proben in der Übung vorbereitet sind. Nicht darauf hören, die Kachel <b>„Proben“</b> nehmen.</div>
+      <div class="tipp">Die Karte „Anlage PN 98 / Brandgeruch“ kommt von den vorbereiteten Brandgeruch-Zeilen. Du darfst sie liegen lassen.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="3" data-titel="LabelKit">
+    <div class="schritt-kopf"><h2>3 · LabelKit: Proben ergänzen, Laborauftrag</h2><span class="ort buero">Büro</span><span class="dauer">LabelKit → „Laboraufträge“ · 6 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> zwei Proben selbst erfassen, Chlorid an denselben Stellen, den Laborauftrag speichern – ohne Etiketten zu drucken.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue3a"><label for="ue3a">Kachel <b>„PAK-Wischproben“</b>: Drei Proben sind schon da – Küche Decke, Küche Wand B und das Gäste-WC als Referenz.</label></li>
+        <li><input type="checkbox" id="ue3b"><label for="ue3b"><b>„+ Probe“</b> → „Raum / Ort“ <code data-ueb-probe="0" data-teil="raumOrt">EG Flur Wand A</code>, „Beaufschlagung“ <code data-ueb-probe="0" data-teil="beaufschlagung">leicht verrußt</code>, „Oberflächenart“ <code data-ueb-probe="0" data-teil="oberflaeche">Ansicht</code>.</label></li>
+        <li><input type="checkbox" id="ue3c"><label for="ue3c">Noch einmal <b>„+ Probe“</b> → <code data-ueb-probe="1" data-teil="raumOrt">EG Wohnzimmer Wand C</code>, <code data-ueb-probe="1" data-teil="beaufschlagung">mit Staub</code>, <code data-ueb-probe="1" data-teil="oberflaeche">Ansicht</code>.</label></li>
+        <li><input type="checkbox" id="ue3d"><label for="ue3d">Kachel <b>„Chlorid-Wischproben“</b> → <b>„Alle PAK-Proben übernehmen“</b>.</label></li>
+        <li><input type="checkbox" id="ue3e"><label for="ue3e">Unten <b>„Weiter zu Etiketten →“</b>. Die Etiketten nur ansehen – <b>nicht</b> „Alle Etiketten drucken →“, sondern klein daneben <b>„Weiter zum Laborauftrag“</b>.</label></li>
+        <li><input type="checkbox" id="ue3f"><label for="ue3f"><b>„Laborauftrag speichern →“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> „✓ Keine kritischen Probleme“, die Kacheln zeigen je 5 PAK- und Chlorid-Wischproben, und unten steht „Weiter: Fotos →“. Die Nummern sind jetzt fest – die Asbestprobe ist P11.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="labelkit" hidden></p>
+    </div><div>
+      <div class="tipp ueb-rot"><b>Die Excel-Dateien aus „Laboraufträge“ nie ins Eurofins-Portal kopieren.</b> Sie tragen kein „ÜBUNG“ – nur die Nummer 26.99… verrät die Übung. Ein echtes Labor würde den Auftrag annehmen.</div>
+      <div class="tipp">Beim ersten Öffnen kommt „Willkommen bei LabelKit“ → <b>„Los geht's →“</b>.</div>
+      <div class="tipp">Bis zum Speichern springen die Nummern: Kommen Proben dazu, nummeriert LabelKit neu (PAK, dann Chlorid, dann Asbest) – die vorbereitete Asbestprobe wandert von P4 auf P11. Erst „Laborauftrag speichern →“ macht sie fest.</div>
+      <a class="app-oeffnen" data-ueb-app="labelkit" href="../labelkit/" target="labelkit" rel="noopener">LabelKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="4" data-titel="FotoKit">
+    <div class="schritt-kopf"><h2>4 · FotoKit: Bilddokumentation</h2><span class="ort buero">Büro</span><span class="dauer">FotoKit → „Fotos“ · 4 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> Fotos beschreiben und die Bilddokumentation als PDF speichern.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue4a"><label for="ue4a">In LabelKit oben rechts <b>„Weiter: Fotos →“</b> – FotoKit zeigt acht Übungsfotos.</label></li>
+        <li><input type="checkbox" id="ue4b"><label for="ue4b">Foto 1 anklicken → <b>„Was ist zu sehen?“</b> <code>Außenansicht mit Hausnummer</code>. Enter springt zum nächsten Foto.</label></li>
+        <li><input type="checkbox" id="ue4c"><label for="ue4c">Drei weitere Fotos ebenso beschreiben – die Aufschrift sagt, was drauf ist. Bei „Küche Decke verrußt“ unter <b>„Gehört zu Probe“</b> P1 wählen.</label></li>
+        <li><input type="checkbox" id="ue4d"><label for="ue4d">Unten rechts <b>„Bilddokumentation erstellen →“</b>, das Deckblatt ansehen (alles vorbelegt) → <b>„PDF erstellen“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In „Fotos“ liegt „Bilddokumentation_26.99…_ÜBUNG Musterstraße Musterstadt_&lt;JJJJ-MM-TT&gt;.pdf“, im Kopfband steht bei Fotos ein ✓.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="fotokit" hidden></p>
+    </div><div>
+      <div class="tipp">Fotos ohne Beschreibung kommen ohne Beschriftung mit. Für die Übung reichen vier.</div>
+      <div class="tipp">Danach zeigt FotoKit oben „Weiter: Labor →“. Erst hier im Handbuch den Prüfbericht holen (nächster Schritt) – sonst hat ResultKit nichts zum Importieren.</div>
+      <a class="app-oeffnen" data-ueb-app="fotokit" href="../Bildumbenenner/" target="bildumbenenner" rel="noopener">FotoKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="5" data-titel="Labor antwortet">
+    <div class="schritt-kopf"><h2>5 · Das Labor hat geantwortet</h2><span class="ort buero">Büro</span><span class="dauer">hier im Handbuch · 1 Minute</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> den Prüfbericht bekommen, ohne zwei Tage aufs Labor zu warten.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue5a"><label for="ue5a">Rechts <b>„Übungs-Prüfbericht herunterladen“</b> – zwei Dateien landen im Download-Ordner: <code>AR-UEBUNG-00…-01.xml</code> und <code>.pdf</code>.</label></li>
+        <li><input type="checkbox" id="ue5b"><label for="ue5b">Das PDF einmal öffnen: Oben auf jeder Seite steht rot „ÜBUNG – erfundener Prüfbericht …“.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Im Download-Ordner liegen zwei Dateien mit gleichem Namen, eine .xml und eine .pdf.</p>
+    </div><div>
+      <div class="ueb-bericht kein-druck">
+        <button type="button" class="primaer" id="ueb-bericht-knopf" disabled>Übungs-Prüfbericht herunterladen</button>
+        <p class="antwort" id="ueb-bericht-status" aria-live="polite"></p>
+      </div>
+      <div class="tipp">Fragt der Browser, ob die Seite mehrere Dateien herunterladen darf: <b>„Zulassen“</b>. Kam nur eine Datei an, stehen unter dem Knopf die beiden einzeln („Einzeln: XML · PDF“).</div>
+      <div class="tipp">Der Bericht entsteht aus deiner LabelKit-Datei – mit genau deinen Probennummern. Eine Probe an einer Stelle, die der Übungsfall nicht kennt, bekommt unauffällige Werte. Im echten Projekt kommen XML und PDF von Eurofins (EOL).</div>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="6" data-titel="ResultKit">
+    <div class="schritt-kopf"><h2>6 · ResultKit: Prüfbericht übernehmen</h2><span class="ort buero">Büro</span><span class="dauer">ResultKit → „Laborergebnisse“ · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> den Bericht importieren, die Übersicht lesen und die Ergebnisse übernehmen.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue6a"><label for="ue6a">In FotoKit oben rechts <b>„Weiter: Labor →“</b> – oder hier „ResultKit öffnen ↗“.</label></li>
+        <li><input type="checkbox" id="ue6b"><label for="ue6b">Unten <b>„📥 Berichte importieren“</b>, im Dateidialog <b>beide</b> Dateien zugleich wählen (Strg gedrückt halten) → <b>„Ablegen“</b>.</label></li>
+        <li><input type="checkbox" id="ue6c"><label for="ue6c">Oben steht „Keine Hinweise. Jetzt übernehmen?“. Die Tabelle lesen: Küche über dem Referenzwert, Flur bei PAK auch, bei Chlorid „im Bereich“, Wohnzimmer und Referenz unauffällig, Asbest „Kein Asbest nachgewiesen“.</label></li>
+        <li><input type="checkbox" id="ue6d"><label for="ue6d">Unten rechts <b>„Ergebnisse übernehmen →“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> „Übernommen am … ✓“ und „11 von 11 Proben mit Ergebnis“.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="resultkit" hidden></p>
+    </div><div>
+      <div class="tipp">Bewertet wird wie immer nach VdS 2357: PAK in Wohnräumen ab 10 µg/m² „Referenzwert erreicht/überschritten“, Chlorid von 5 bis 10 µg/cm² „im Bereich“, darüber „oberhalb“.</div>
+      <div class="tipp">Nach dem Import nennen die Apps den Bericht „Eurofins“ – ResultKit trägt das bei jeder XML ein; so steht es auch in der PlanKit-Anlage. Im Brandbericht steht das Labor aus den Büro-Einstellungen. Die Datei selbst kommt vom „Übungslabor (erfunden)“ – darum nichts davon weitergeben.</div>
+      <a class="app-oeffnen" data-ueb-app="resultkit" href="../resultkit/" target="resultkit" rel="noopener">ResultKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="7" data-titel="PlanKit">
+    <div class="schritt-kopf"><h2>7 · PlanKit: Ergebniskarte</h2><span class="ort buero">Büro</span><span class="dauer">PlanKit → „Mitteilungen“ · 5 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> die Proben auf den Grundriss setzen, die Ergebnisfarben sehen und die Anlage speichern.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue7a"><label for="ue7a">In ResultKit oben rechts <b>„Weiter: Plan →“</b>. Auf der Startkarte <b>„Grundriss EG ÜBUNG.svg“</b> wählen.</label></li>
+        <li><input type="checkbox" id="ue7b"><label for="ue7b">Schritt <b>„Proben setzen“</b> → <b>„Proben aus LabelKit übernehmen …“</b> → im Dialog „Prüfbericht AR-UEBUNG-00…-01“ → <b>„Übernehmen“</b>.</label></li>
+        <li><input type="checkbox" id="ue7c"><label for="ue7c">Je Probe einmal in den passenden Raum tippen („Als Nächstes setzen: …“), bis alle 11 platziert sind.</label></li>
+        <li><input type="checkbox" id="ue7d"><label for="ue7d">Schritt <b>„Plan ausgeben“</b>: „Darstellung“ <b>„Ergebniskarte“</b>, „Bezeichnung der Anlage“ <code>Anlage 3</code> → <b>„Anlage Probenahme speichern →“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> farbige Punkte nach der Bewertung (die Küche rot) und „11 von 11 platziert“; die Anlage liegt in „Mitteilungen“.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="plankit" hidden></p>
+    </div><div>
+      <div class="tipp">PAK und Chlorid liegen an derselben Stelle: <b>neben</b> den gesetzten Punkt tippen, nicht darauf – ein Tipp auf einen gesetzten Punkt öffnet diese Probe.</div>
+      <div class="tipp">„Anlage“ allein gilt als leer – die Bezeichnung braucht eine Nummer.</div>
+      <a class="app-oeffnen" data-ueb-app="plankit" href="../Probenplan/" target="plankit" rel="noopener">PlanKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="8" data-titel="BerichtKit">
+    <div class="schritt-kopf"><h2>8 · BerichtKit: Brandbericht</h2><span class="ort buero">Büro</span><span class="dauer">BerichtKit → „Mitteilungen“ · 6 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> sehen, was BerichtKit schon geschrieben hat – und was offen bleibt.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue8a"><label for="ue8a">In PlanKit oben rechts <b>„Weiter: … →“</b> zum Bericht. Oben „Brandbericht“ und „Sanierungsvorschlag“ so lassen.</label></li>
+        <li><input type="checkbox" id="ue8b"><label for="ue8b"><b>„… Stellen noch offen“</b> anklicken – es springt zur nächsten gelben Stelle. Zwei ausfüllen: die Anwesenden (z. B. <code>Herr Muster (Eigentümer, erfunden)</code>) und das Schadenbild in einem Satz.</label></li>
+        <li><input type="checkbox" id="ue8c"><label for="ue8c">Den Rest gelb lassen → <b>„Brandbericht als Word speichern →“</b> → <b>„Trotzdem speichern“</b>.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> „✓ Gespeichert: Mitteilungen/1._Mitteilung_26.99….docx“, rechts die Vorschau mit den Werten aus ResultKit.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="berichtkit" hidden></p>
+    </div><div>
+      <div class="tipp">Die gelben Stellen sind die gutachterlichen Teile – im echten Bericht schreibst du sie selbst. Was wohin gehört: <a href="#gutachten-aufbau">Aufbau eines Gutachtens Brandschaden</a>.</div>
+      <div class="tipp">In der Word-Datei steht „ÜBUNG“ in jeder Kopfzeile (Versicherungsnehmer und Risiko). Unterschrieben ist sie nie.</div>
+      <a class="app-oeffnen" data-ueb-app="berichtkit" href="../berichtkit/" target="berichtkit" rel="noopener">BerichtKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="9" data-titel="Übergabe">
+    <div class="schritt-kopf"><h2>9 · Übergabe ans Büro</h2><span class="ort buero">Büro</span><span class="dauer">Projektzentrale · BüroKit · 3 Minuten</span></div>
+    <div class="schritt-grid"><div>
+      <p class="ueb-ziel"><b>Ziel:</b> den echten Übergabe-Schritt einmal machen und sehen, was das Büro bekommt.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue9a"><label for="ue9a">In BerichtKit <b>„Ans Büro übergeben →“</b> – die Projektzentrale öffnet „Gutachten ans Büro übergeben“.</label></li>
+        <li><input type="checkbox" id="ue9b"><label for="ue9b">Word-Datei, Empfänger und Anlagen ansehen (sind vorausgefüllt, mit „ÜBUNG – Muster-Versicherung AG“).</label></li>
+        <li><input type="checkbox" id="ue9c"><label for="ue9c"><b>„Ans Büro übergeben“</b> → <b>„Trotzdem übergeben“</b> (die gelben Stellen im Bericht sind ja noch offen).</label></li>
+        <li><input type="checkbox" id="ue9d"><label for="ue9d"><b>„BüroKit öffnen ↗“</b>. Fragt BüroKit „Wer bist du?“: dich selbst wählen.</label></li>
+      </ul>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> „✓ Ans Büro übergeben – erscheint jetzt in BüroKit“, und in BüroKit die Karte „26.99… · ÜBUNG Musterstraße Musterstadt“. So sieht es die Bürokraft – nur kommt diese hier nie im Büro an, weil sie im Übungsordner liegt.</p>
+      <p class="ueb-gesehen kein-druck" data-ueb-gesehen="buero" hidden></p>
+    </div><div>
+      <div class="tipp ueb-frei"><b>Freiwillig: LektorKit.</b> Vor dem Übergeben unter der Word-Datei <b>„Vorher gegenlesen (LektorKit) ↗“</b> – LektorKit prüft Werte, Proben und Daten im Bericht gegen die Projektdaten. Mehr: <a href="#app-lektorkit">LektorKit Schritt für Schritt</a>.</div>
+      <div class="tipp">„Wer bist du?“ ist in BüroKit für Sachverständige ungewohnt – BüroKit ist sonst die Liste des Büros.</div>
+      <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+      <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="karte schritt" data-schritt="10" data-titel="Geschafft">
+    <div class="schritt-kopf"><h2>10 · Das hast du gerade gemacht</h2><span class="ort buero">Büro</span><span class="dauer">2 Minuten</span></div>
+    <p class="wo" style="margin:4px 0 8px">Der Weg der Daten – tippen springt zum Schritt. Darunter steht, wo die App gespeichert hat.</p>
+    <div class="fluss kein-druck" role="group" aria-label="Weg der Daten in der Übung">
+      <button type="button" data-geh="2"><b>Projekt&shy;zentrale</b><span>_Projekt<wbr>.json</span></button><span class="pfeil" aria-hidden="true">→</span>
+      <button type="button" data-geh="3"><b>LabelKit</b><span>Labor&shy;aufträge</span></button><span class="pfeil" aria-hidden="true">→</span>
+      <button type="button" data-geh="4"><b>FotoKit</b><span>Fotos</span></button><span class="pfeil" aria-hidden="true">→</span>
+      <button type="button" data-geh="6"><b>ResultKit</b><span>Labor&shy;ergebnisse</span></button><span class="pfeil" aria-hidden="true">→</span>
+      <button type="button" data-geh="7"><b>PlanKit</b><span>Pläne · Mittei&shy;lungen</span></button><span class="pfeil" aria-hidden="true">→</span>
+      <button type="button" data-geh="8"><b>BerichtKit</b><span>Mittei&shy;lungen</span></button><span class="pfeil" aria-hidden="true">→</span>
+      <button type="button" data-geh="9"><b>Büro</b><span>_Spektron<wbr>/Buero</span></button>
+    </div>
+    <div class="schritt-grid"><div>
+      <p>Jede App hat gelesen, was die vorige gespeichert hat – Projektdaten einmal eingetragen, Probennummern aus LabelKit bis in den Bericht, Werte aus ResultKit in Plan und Bericht. Genau so läuft ein echter Brandschaden: <a href="#brandschaden">Brandschaden von A bis Z</a>.</p>
+      <p><b>Warum „Abrechnung“ offen bleibt:</b> Zeiten und Abrechnungsstand trägst du in BelegKit ein, und zwar erst, wenn das Büro die PDF erstellt hat. Das kommt später als eigene kleine Übung.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="ue10a"><label for="ue10a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts.</label></li>
+        <li><input type="checkbox" id="ue10b"><label for="ue10b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Noch einmal von vorn? Im roten Band <b>„Übung zurücksetzen“</b>: Die Projektzentrale räumt deine Übungsrunde weg und legt eine neue mit der nächsten Nummer an. Hier im Handbuch dann <b>„Haken zurücksetzen“</b>.</div>
+      <div class="tipp">Später weitermachen? Derselbe Eintrag „🎓 Übung: ein Brandschaden zum Üben“ bringt dich zurück in deine Runde.</div>
+      <a class="app-oeffnen" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
+    </div></div>
+  </div>
+
+  <div class="nav-schritte"><button type="button" class="schritt-zurueck">← Zurück</button><button type="button" class="schritt-weiter primaer">Weiter →</button></div>
 </section>
 
 <section id="ortstermin">
@@ -986,7 +1208,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 
 <section id="app-projektzentrale" class="ablauf" data-speicher="aidkit-app-projektzentrale-haken">
   <h1>Projektzentrale</h1>
-  <div class="app-kopf"><span class="zweck">Der Einstieg für jedes Projekt: sehen, was heute dran ist, die Apps im richtigen Ordner öffnen und das Gutachten ans Büro übergeben.</span><a class="app-oeffnen" style="margin:0" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a></div>
+  <div class="app-kopf"><span class="zweck">Der Einstieg für jedes Projekt: sehen, was heute dran ist, die Apps im richtigen Ordner öffnen und das Gutachten ans Büro übergeben. Zum Üben: „⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“ legt einen erfundenen Fall an – Anleitung in <a href="#uebung">Lernen durch Machen</a>.</span><a class="app-oeffnen" style="margin:0" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a></div>
   <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
   <ol class="schritte" aria-label="Schritte"></ol>
 
@@ -2665,9 +2887,12 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 </main>
 </div>
 <script src="konventionen.js"></script>
+<script src="spektron-ordner.js"></script>
+<script src="uebung.js"></script>
+<script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.45.0';
+const VERSION = '0.46.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3006,6 +3231,160 @@ $('pruefen').addEventListener('input', () => {
   out.innerHTML = (p.ok ? `<p class="ok" style="margin:8px 0 0">✓ ${esc(p.gesprochen)}</p>` : `<ul class="err">${p.fehler.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`)
     + (p.hinweise.length ? `<ul class="warn">${p.hinweise.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : '');
 });
+/* Lernen durch Machen (#uebung) – NUR LESEN. Den Übungsordner legt die Projektzentrale an (U2); das Handbuch sucht darin das
+   Übungsprojekt, baut die App-Knöpfe mit „#projekt=<Ordnername>“, zeigt je Schritt ruhig „Im Projekt gesehen ✓“ (aus denselben
+   Dateien wie das Kopfband) und erzeugt den Übungs-Prüfbericht als Download. Archiv-Griff: IndexedDB „mosaik-suite“/„kv“/„archiv“
+   (und „archiv-echt“ während der Übung). Erkennen: Uebung.erkennen (Kopie aus der Projektzentrale), Runde = „26.99NN ÜBUNG …“ mit
+   uebung: true in _Projekt.json, die höchste gilt. Ordner über SpektronOrdner (byte-gleiche Kopie, nie mit „anlegen“).
+   AidKit schreibt nie: kein createWritable, kein create:true, kein removeEntry, IndexedDB nur lesen (eine fehlende Datenbank wird nicht angelegt). */
+const UEBUNG_PROBEN = [   // Station 3: die zwei Proben, die der Kollege selbst erfasst – nach der Wischproben-Regel gebaut (tests/konventionen.cjs)
+  { geschoss: 'EG', raum: 'Flur', bauteil: 'Wand A', beaufschlagung: 'leicht verrußt', oberflaeche: 'Ansicht' },
+  { geschoss: 'EG', raum: 'Wohnzimmer', bauteil: 'Wand C', beaufschlagung: 'mit Staub', oberflaeche: 'Ansicht' },
+];
+document.querySelectorAll('[data-ueb-probe]').forEach(el => { el.textContent = K.wischLabelKit(UEBUNG_PROBEN[+el.dataset.uebProbe])[el.dataset.teil]; });
+const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], baut: false };
+document.querySelectorAll('#uebung [data-ueb-app]').forEach(a => { a.dataset.basis = a.getAttribute('href'); });
+/** App-Knöpfe im Kapitel: wie projektNavigation in der Projektzentrale. Zeigt das Fenster der App schon dieselbe Adresse (nur ein anderes
+    „#projekt=…“), wäre ein schlichter Link nur ein Sprung im Dokument – die App bliebe beim alten (vielleicht echten) Projekt.
+    Dann über „…/index.html“ bzw. zurück auf „…/“ öffnen, damit das Fenster neu lädt. */
+function uebNavigation(href, target){
+  const ziel = new URL(href, location.href), fenster = target ? window.open('', target) : window;
+  if (!fenster) return false;
+  let bisher; try{ bisher = new URL(fenster.location.href); }catch(e){}
+  if (bisher && ziel.origin === bisher.origin && ziel.pathname === bisher.pathname && ziel.search === bisher.search){
+    if (ziel.protocol === 'file:') ziel.search = ziel.search.endsWith('&') ? ziel.search.slice(0, -1) : ziel.search + '&';
+    else ziel.pathname = ziel.pathname.endsWith('/index.html') ? ziel.pathname.slice(0, -10) : ziel.pathname + (ziel.pathname.endsWith('/') ? 'index.html' : '/index.html');
+  }
+  fenster.location.assign(ziel.href); if (target) fenster.focus();
+  return true;
+}
+document.querySelectorAll('#uebung a.app-oeffnen').forEach(a => a.addEventListener('click', e => {
+  if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // Strg-Klick usw.: wie ein normaler Link
+  if (uebNavigation(a.href, a.target)) e.preventDefault();
+}));
+/** Wert aus „mosaik-suite“/„kv“ lesen. Gibt es die Datenbank nicht, wird sie NICHT angelegt (Anlegen abbrechen) – sonst fände die
+    Projektzentrale später eine Datenbank ohne „kv“. */
+function uebKv(schluessel){
+  return new Promise(ok => {
+    let r; try{ r = indexedDB.open('mosaik-suite'); }catch(e){ return ok(null); }
+    r.onupgradeneeded = () => { try{ r.transaction.abort(); }catch(e){} };
+    r.onerror = () => ok(null); r.onblocked = () => ok(null);
+    r.onsuccess = () => { const db = r.result;
+      try{ if (!db.objectStoreNames.contains('kv')){ db.close(); return ok(null); }
+        const q = db.transaction('kv', 'readonly').objectStore('kv').get(schluessel);
+        q.onsuccess = () => { db.close(); ok(q.result === undefined ? null : q.result); }; q.onerror = () => { db.close(); ok(null); };
+      }catch(e){ db.close(); ok(null); } };
+  });
+}
+const uebNr = name => (/^(\d{2}\.\d{2,6})/.exec(String(name).normalize('NFC')) || [])[1] || '';
+async function uebDateien(dir){ const o = []; if (dir && dir.values) for await (const h of dir.values()) if (h.kind === 'file') o.push(h.name); return o; }
+async function uebPj(proj){
+  try{ const o = await SpektronOrdner.ort(proj, 'projekt'); return JSON.parse(await (await (await (o.dir || proj).getFileHandle('_Projekt.json')).getFile()).text()); }catch(e){ return null; }
+}
+/** → { stand: 'keinArchiv'|'recht'|'echt'|'ohneRunde'|'ok'|'fehler', archiv, ordner, runde, proj } */
+async function uebSuchen(){
+  const archiv = await uebKv('archiv');
+  if (!archiv || archiv.kind !== 'directory') return { stand: 'keinArchiv' };
+  try{
+    if (archiv.queryPermission && (await archiv.queryPermission({ mode: 'read' })) !== 'granted') return { stand: 'recht', archiv };
+    const echt = await uebKv('archiv-echt'); let pfad = null;
+    if (echt && echt.resolve) try{ pfad = await echt.resolve(archiv); }catch(e){ pfad = null; }
+    const kinder = []; for await (const h of archiv.values()) if (h.kind === 'directory') kinder.push(h.name);
+    const e = Uebung.erkennen({ pfad, name: archiv.name, kinder });
+    if (!e) return { stand: 'echt', archiv };
+    const runden = kinder.filter(n => Uebung.RUNDE_RE.test(n.normalize('NFC'))).sort((a, b) => b.normalize('NFC').localeCompare(a.normalize('NFC')));
+    for (const n of runden){ const proj = await archiv.getDirectoryHandle(n), pj = await uebPj(proj); if (pj && pj.uebung === true) return { stand: 'ok', archiv, ordner: archiv.name, runde: n, proj }; }
+    return { stand: 'ohneRunde', archiv, ordner: archiv.name };
+  }catch(e){ return { stand: 'fehler', archiv, grund: e && e.message || String(e) }; }
+}
+/** Je Schritt: was im Projekt schon zu sehen ist (dieselben Dateien wie das Kopfband; nur lesen). */
+async function uebGesehen(proj, runde){
+  const nr = uebNr(runde), g = { start: 'dein Übungsprojekt ist da' }, S = SpektronOrdner;
+  const sicher = async f => { try{ return await f(); }catch(e){ return null; } };
+  await sicher(async () => {
+    const w = await S.labelkitWahl((await S.ort(proj, 'labelkit')).dir, runde);
+    const n = w.datei ? UebungBericht.probenAusLabelKit(JSON.parse(w.datei.text)).proben.length : 0;
+    const xls = (await uebDateien(await S.unter(proj, ['Laboraufträge'], false))).some(x => x.normalize('NFC').startsWith(nr + '_') && /_Laborübergabe\.xls$/i.test(x.normalize('NFC')));
+    if (n && xls) g.labelkit = `Laborauftrag gespeichert, ${n} Proben beim Labor`;
+  });
+  await sicher(async () => { if ((await uebDateien(await S.unter(proj, ['Fotos'], false))).some(x => x.normalize('NFC').startsWith('Bilddokumentation_' + nr) && /\.pdf$/i.test(x))) g.fotokit = 'Bilddokumentation in „Fotos“'; });
+  await sicher(async () => { if ((await uebDateien((await S.ort(proj, 'resultkit')).dir)).includes('_Ergebnisse.json')) g.resultkit = 'Ergebnisse übernommen'; });
+  await sicher(async () => { if ((await uebDateien((await S.ort(proj, 'plankit')).dir)).some(x => S.planHaupt(x, 'file', { nr }))) g.plankit = 'Probenplan gespeichert'; });
+  await sicher(async () => { if ((await uebDateien(await S.unter(proj, ['Mitteilungen'], false))).some(x => /^\d+[._\s]*Mitteilung(?![a-zäöüß]).*\.docx$/i.test(x.normalize('NFC')))) g.berichtkit = 'Word-Datei in „Mitteilungen“'; });
+  await sicher(async () => {
+    const a = await S.unter((await S.ort(proj, 'buero')).dir, ['aufgaben'], false);
+    for (const x of await uebDateien(a)) if (/\.json$/i.test(x)){ const j = JSON.parse(await (await (await a.getFileHandle(x)).getFile()).text()); if (j && j.format === 'spektron-buerokit' && j.typ === 'aufgabe'){ g.buero = 'Übergabe liegt beim Büro (im Übungsordner)'; break; } }
+  });
+  return g;
+}
+function uebZeigen(e, gesehen){
+  const box = $('ueb-projekt'), text = $('ueb-projekt-text'), knopf = $('ueb-projekt-knopf'), bk = $('ueb-bericht-knopf');
+  const STARTE = 'Starte die Übung in der Projektzentrale: „⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“ (Schritt 1).';
+  const T = {
+    keinArchiv: `Noch kein Übungsprojekt in diesem Browser. ${STARTE} Danach steht hier dein Übungsprojekt, und die Knöpfe öffnen die Apps gleich damit.`,
+    recht: `Das Handbuch darf den Ordner „${esc(e.archiv && e.archiv.name || '')}“ gerade nicht lesen – das ist nach jedem Browserneustart einmal so. Mit „Zugriff erlauben“ findet es dein Übungsprojekt; es liest nur.`,
+    echt: `Du arbeitest gerade in deinem echten Archivordner. ${STARTE} Bis dahin öffnen die Knöpfe die Apps ohne Projekt.`,
+    ohneRunde: `Du bist im Übungsordner „${esc(e.ordner || '')}“, aber dort liegt keine Übungsrunde. In der Projektzentrale im roten Band „Übung zurücksetzen“ legt eine neue an.`,
+    fehler: `Das Übungsprojekt ließ sich nicht lesen (${esc(e.grund || '')}). ${STARTE}`,
+    ok: `Dein Übungsprojekt: <b>${esc(e.runde || '')}</b> · Übungsordner „${esc(e.ordner || '')}“. Die App-Knöpfe unten öffnen es direkt. Das Handbuch liest nur – es ändert nichts in deinen Ordnern.`,
+  };
+  text.innerHTML = T[e.stand] || T.keinArchiv;
+  box.classList.toggle('ist-ok', e.stand === 'ok'); box.classList.toggle('ist-warn', e.stand !== 'ok');
+  box.dataset.stand = e.stand;
+  knopf.innerHTML = e.stand === 'recht' ? '<button type="button" class="primaer" id="ueb-zugriff">Zugriff erlauben</button>' : '';
+  if (e.stand === 'recht') $('ueb-zugriff').onclick = async () => {
+    let r = ''; try{ r = await e.archiv.requestPermission({ mode: 'read' }); }catch(x){}
+    if (r !== 'granted'){ text.innerHTML = T.recht + ' <b>Der Browser hat den Zugriff nicht erlaubt.</b> Dann die Übung über die Projektzentrale öffnen (dort „Zugriff erlauben“) und dieses Handbuch von dort neu öffnen.'; return; }
+    uebAktualisieren(); };
+  UEB.runde = e.stand === 'ok' ? e.runde : null; UEB.nr = UEB.runde ? uebNr(UEB.runde) : '';
+  document.querySelectorAll('#uebung [data-ueb-app]').forEach(a => { a.setAttribute('href', UEB.runde ? a.dataset.basis + '#projekt=' + encodeURIComponent(UEB.runde) : a.dataset.basis); });
+  document.querySelectorAll('#uebung [data-ueb-gesehen]').forEach(p => { const t = gesehen && gesehen[p.dataset.uebGesehen]; p.hidden = !t; p.textContent = t ? 'Im Projekt gesehen ✓ – ' + t : ''; });
+  bk.disabled = !UEB.runde || UEB.baut;
+  const st = $('ueb-bericht-status');
+  if (st.dataset.fertig && st.dataset.fertig !== UEB.runde){ delete st.dataset.fertig; UEB.blobs.splice(0).forEach(u => URL.revokeObjectURL(u)); }   // andere Runde oder keine Übung mehr: alte Zeile und Links weg
+  if (UEB.baut || st.dataset.fertig) return;
+  st.textContent = UEB.runde ? 'Der Bericht entsteht aus der LabelKit-Datei von ' + UEB.runde + '.' : 'Erst die Übung in der Projektzentrale starten (Schritt 1) – dann baut das Handbuch den Bericht aus deinem Übungsprojekt.';
+}
+/** Neu lesen – beim Öffnen des Kapitels und beim Zurückkommen ins Fenster. Läuft schon ein Lesen, danach noch einmal. */
+async function uebAktualisieren(){
+  if (!$('uebung').classList.contains('aktiv')) return;
+  if (UEB.lauf){ UEB.nochmal = true; return; }
+  UEB.lauf = (async () => {
+    do { UEB.nochmal = false; const e = await uebSuchen(); uebZeigen(e, e.stand === 'ok' ? await uebGesehen(e.proj, e.runde) : null); } while (UEB.nochmal);
+  })();
+  try{ await UEB.lauf; } finally { UEB.lauf = null; }
+}
+function uebHeute(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function uebDownload(daten, name, typ){
+  const url = URL.createObjectURL(new Blob([daten], { type: typ })); UEB.blobs.push(url);
+  const a = document.createElement('a'); a.href = url; a.download = name; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+  return url;
+}
+$('ueb-bericht-knopf').onclick = async () => {
+  const out = $('ueb-bericht-status'), knopf = $('ueb-bericht-knopf');
+  if (UEB.baut) return;
+  UEB.baut = true; knopf.disabled = true; out.textContent = 'Bericht wird gebaut …'; delete out.dataset.fertig;
+  try{
+    const e = await uebSuchen();
+    if (e.stand !== 'ok'){ out.textContent = 'Kein Übungsprojekt gefunden – erst die Übung in der Projektzentrale starten (Schritt 1).'; return; }
+    const w = await SpektronOrdner.labelkitWahl((await SpektronOrdner.ort(e.proj, 'labelkit')).dir, e.runde);
+    const b = w.datei ? UebungBericht.bericht(w.datei.text, { projektName: e.runde, heute: uebHeute() }) : { ok: false, grund: UebungBericht.FEHLT_AUFTRAG };
+    if (!b.ok){ out.textContent = b.grund; return; }
+    UEB.blobs.splice(0).forEach(u => URL.revokeObjectURL(u));
+    const x = uebDownload(b.xml, b.name + '.xml', 'application/xml'), p = uebDownload(b.pdf, b.name + '.pdf', 'application/pdf');
+    const zusatz = [b.unbekannt.length ? `${b.unbekannt.join(', ')}: Stelle kennt der Übungsfall nicht – unauffällige Werte.` : '',
+      b.nichtBeimLabor.length ? `P${b.nichtBeimLabor.join(', P')} noch nicht beim Labor – nicht im Bericht.` : '',
+      b.sonstige.length ? `Sonstige Proben (P${b.sonstige.join(', P')}) bekommen im Übungsbericht keinen Wert.` : ''].filter(Boolean);
+    out.innerHTML = `✓ Heruntergeladen: ${esc(b.name)}.xml und .pdf – ${b.proben} Proben. Einzeln: <a href="${x}" download="${esc(b.name)}.xml">XML</a> · <a href="${p}" download="${esc(b.name)}.pdf">PDF</a>`
+      + zusatz.map(z => '<br>' + esc(z)).join('');
+    out.dataset.fertig = e.runde;
+  }catch(x){ out.textContent = 'Der Bericht ließ sich nicht bauen: ' + (x && x.message || x); }
+  finally { UEB.baut = false; knopf.disabled = !UEB.runde; }
+};
+window.addEventListener('hashchange', uebAktualisieren);
+window.addEventListener('focus', uebAktualisieren);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') uebAktualisieren(); });
+uebAktualisieren();
 </script>
 </body>
 </html>
