@@ -55,7 +55,11 @@ jobs:
           version: 10
       - name: ResultKit bauen (für den Import des Übungs-Prüfberichts)
         run: pnpm --dir ../resultkit install --frozen-lockfile && pnpm --dir ../resultkit run build
-      - name: Lernen durch Machen mit Projektzentrale, LabelKit und ResultKit
+      - name: BelegKit und BüroKit daneben holen (Nebentour „Abrechnung mit BelegKit“)
+        run: |
+          git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/aufwandkit.git ../aufwandkit 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/aufwandkit.git ../aufwandkit
+          git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/buerokit.git ../buerokit 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/buerokit.git ../buerokit
+      - name: Lernen durch Machen und Nebentour BelegKit mit Projektzentrale, LabelKit, ResultKit, BelegKit und BüroKit
         run: node tests/uebung-browser.cjs chromium
         env:
           UEBUNG_PFLICHT: '1'
