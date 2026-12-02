@@ -43,6 +43,10 @@ jobs:
         env:
           BESCHREIBUNG_PFLICHT: '1'
           LABELKIT_PFLICHT: '1'
+      - name: Laborauftrag je Probe wie LabelKit (Nachauftrag, Liste neu aufgebaut)
+        run: node tests/auftrag-labelkit.cjs
+        env:
+          LABELKIT_PFLICHT: '1'
       - name: Install Playwright (pinned, not part of the repository)
         run: |
           npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1

@@ -140,10 +140,14 @@ ok('Kernweg nach dem Nachauftrag: weiter nur Auftrag 1 (-01, 11 Proben), Bericht
 ok('Bericht 2 ohne Nachauftrag: kein Bericht, Satz „Erst in LabelKit den Nachauftrag speichern …“', () => {
   const r = U.bericht(fixture, { projektName: PN, auftrag: 2 }); assert.equal(r.ok, false); assert.equal(r.grund, U.FEHLT_NACHAUFTRAG);
   assert.match(U.FEHLT_NACHAUFTRAG, /^Erst in LabelKit den Nachauftrag speichern \(„Laborauftrag speichern →“ mit „Nachauftrag: nur die … neuen“\)/);
-  // Merkmal „a2“ ohne passenden Eintrag (LabelKits Regel): gilt nicht – gehört zu Auftrag 1, Bericht 2 hat nichts
-  const d = JSON.parse(nach); d.weitereAuftraege = [];
-  assert.equal(U.bericht(d, { projektName: PN, auftrag: 2 }).grund, U.FEHLT_NACHAUFTRAG);
-  assert.equal(U.bericht(d, { projektName: PN, auftrag: 1 }).proben, 17, 'ungültiges Merkmal: zählt zu Auftrag 1');
+  // Liste fehlt (älteres LabelKit-Fenster hat gespeichert): wie LabelKit aus den Merkmalen neu aufgebaut – Bericht 2 bleibt bei P12–P17
+  const d = JSON.parse(nach); delete d.weitereAuftraege; delete d.auftrag1;
+  assert.deepEqual(nrn(U.bericht(d, { projektName: PN, heute: '2026-12-02', auftrag: 2 }).xml), [12, 13, 14, 15, 16, 17], 'Liste fehlt: aufgebaut');
+  assert.equal(U.bericht(d, { projektName: PN, auftrag: 1 }).proben, 11, 'Liste fehlt: Kernweg weiter 11');
+  // Liste da, aber leer: Merkmal „a2“ gilt nicht (Nummer nicht in der Liste) – zählt zu Auftrag 1, Bericht 2 hat nichts
+  const f = JSON.parse(nach); f.weitereAuftraege[0].proben = [];
+  assert.equal(U.bericht(f, { projektName: PN, auftrag: 2 }).grund, U.FEHLT_NACHAUFTRAG);
+  assert.equal(U.bericht(f, { projektName: PN, auftrag: 1 }).proben, 17, 'ungültiges Merkmal: zählt zu Auftrag 1');
   const e = JSON.parse(nach); delete e.proben.find(p => p._nr === 12).nrFest;   // ohne feste Nummer: nicht beim Labor
   const r2 = U.bericht(e, { projektName: PN, auftrag: 2 }); assert.equal(r2.proben, 5); assert.deepEqual(r2.nichtBeimLabor, [12]);
   assert.equal(U.auftragVon(JSON.parse(nach), { auftrag: 'a2', _nr: 99, nrFest: { anlass: 'Abschluss' } }), 0, 'Nummer nicht im Auftrag');

@@ -44,11 +44,26 @@ const plusTag = iso => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.
 
 /** Laborauftrag einer Probe nach der Regel von LabelKit (ab 5.5.0, Nachauftrag): Merkmal „aN“ an der Probe gilt nur mit fester Nummer UND
     wenn die Nummer in der Liste dieses Auftrags steht (auftrag1.proben bzw. weitereAuftraege[].proben). → N oder 0 (kein gültiges Merkmal). */
-function auftragVon(daten, p){
-  const m = /^a(\d+)$/.exec(String(p && p.auftrag || '')); if (!m || !p.nrFest) return 0;
-  const n = Number(m[1]), nr = nrVon(p);
-  const e = n === 1 ? daten.auftrag1 : (Array.isArray(daten.weitereAuftraege) ? daten.weitereAuftraege : []).find(a => a && a.id === 'a' + n);
-  return e && Array.isArray(e.proben) && e.proben.map(Number).includes(nr) ? n : 0;
+/** Laboraufträge wie LabelKit sie nach dem Laden kennt (5.5.0, Block „NACHAUFTRAG“: auftraegeAnwenden + auftraegePruefen): auftrag1 und
+    weitereAuftraege aus der Datei; fehlt ein Eintrag (ein älteres LabelKit-Fenster hat gespeichert), aus den Merkmalen der Proben mit fester
+    Nummer neu aufgebaut. Ergebnis: Kennung („a1“, „a2“ …) → Probennummern oder null (keine Liste). Verglichen in tests/auftrag-labelkit.cjs. */
+const auftragNr = id => { const m = /^a(\d+)$/.exec(String(id || '')); return m ? Number(m[1]) : 0; };
+const nrIstFest = p => !!(p && (p.nrFest || p.storniert));
+function auftragsListen(daten){
+  const d = daten && typeof daten === 'object' ? daten : {};
+  let weitere = Array.isArray(d.weitereAuftraege) ? d.weitereAuftraege.filter(a => a && auftragNr(a.id)).map(a => ({ id: a.id, proben: Array.isArray(a.proben) ? a.proben.map(Number) : [] })) : null;
+  let a1 = d.auftrag1 && typeof d.auftrag1 === 'object' ? { proben: Array.isArray(d.auftrag1.proben) ? d.auftrag1.proben.map(Number) : null } : null;
+  const alle = LISTEN.flatMap(([k]) => Array.isArray(d[k]) ? d[k] : []).filter(p => p && typeof p === 'object');
+  const je = new Map(); for (const p of alle) if (auftragNr(p.auftrag) && nrIstFest(p)){ if (!je.has(p.auftrag)) je.set(p.auftrag, []); je.get(p.auftrag).push(Number(p._nr)); }
+  if (je.has('a1') && !a1) a1 = { proben: je.get('a1').sort((x, y) => x - y) };
+  for (const [id, nrs] of je){ if (id === 'a1' || (weitere || []).some(a => a.id === id)) continue; (weitere = weitere || []).push({ id, proben: nrs.sort((x, y) => x - y) }); }
+  return id => { if (id === 'a1') return a1 && a1.proben ? a1.proben : null; const e = (weitere || []).find(a => a.id === id); return e ? e.proben : null; };
+}
+/** Auftragsnummer einer Probe nach LabelKits Regel (auftragMerkmalGilt): Merkmal „aN“, feste Nummer, Nummer in der Liste von Auftrag N – sonst 0. */
+function auftragVon(daten, p, liste){
+  if (!p || !auftragNr(p.auftrag) || !nrIstFest(p)) return 0;
+  const l = (liste || auftragsListen(daten))(p.auftrag);
+  return l && l.includes(Number(p._nr)) ? auftragNr(p.auftrag) : 0;
 }
 /** Proben, die beim Labor sind: aktiv (nicht storniert), mit Nummer, Nummer durch eine Übergabe fest. Sonstige Proben bekommen keinen Wert.
     auftrag (ab 0.49.0, Nebentour „Zweiter Ortstermin“): 1 = nur Auftrag 1 (Proben ohne gültiges Merkmal oder mit „a1“) – nach einem Nachauftrag
@@ -56,12 +71,12 @@ function auftragVon(daten, p){
 function probenAusLabelKit(daten, auftrag){
   const aus = { proben: [], sonstige: [], nichtBeimLabor: [] };
   if (!daten || typeof daten !== 'object') return aus;
-  const gesehen = new Set();
+  const gesehen = new Set(), listen = auftrag ? auftragsListen(daten) : null;
   for (const [liste, typ] of LISTEN) for (const p of Array.isArray(daten[liste]) ? daten[liste] : []){
     if (!p || typeof p !== 'object' || p.storniert) continue;
     const nr = nrVon(p); if (!nr || gesehen.has(nr)) continue;
     if (!beimLabor(p)){ aus.nichtBeimLabor.push(nr); continue; }
-    if (auftrag){ const a = auftragVon(daten, p); if (auftrag === 1 ? a > 1 : a !== auftrag){ (aus.andererAuftrag = aus.andererAuftrag || []).push(nr); continue; } }
+    if (auftrag){ const a = auftragVon(daten, p, listen); if (auftrag === 1 ? a > 1 : a !== auftrag){ (aus.andererAuftrag = aus.andererAuftrag || []).push(nr); continue; } }
     gesehen.add(nr);
     if (typ === 'Sonstige'){ aus.sonstige.push(nr); continue; }
     aus.proben.push({ nr, typ, ref: 'Probe ' + nr, desc: description(p).slice(0, 500), art: p.matrix === 'Wischprobe' ? 'Wischprobe' : 'Material', datum: isoDatum(p.datum), raum: str(p.z2) });
@@ -208,7 +223,7 @@ function bericht(labelkit, optionen){
     unbekannt: a.proben.filter(p => [UNAUFFAELLIG, UNAUFFAELLIG_FREIMESSUNG].includes(stelle(p.raum, p.freimessung))).map(p => p.ref), sonstige: a.sonstige, nichtBeimLabor: a.nichtBeimLabor };
 }
 
-const api = Object.freeze({ LABOR, KENNZEILE, FEHLT_AUFTRAG, FEHLT_NACHAUFTRAG, UEBERGABE_ANLAESSE, STELLEN, UNAUFFAELLIG, STELLEN_FREIMESSUNG, auftragVon, description, str, isoDatum, probenAusLabelKit, stelle, werte, projektNr, laborNr, winAnsi, seitenBauen, bericht });
+const api = Object.freeze({ LABOR, KENNZEILE, FEHLT_AUFTRAG, FEHLT_NACHAUFTRAG, UEBERGABE_ANLAESSE, STELLEN, UNAUFFAELLIG, STELLEN_FREIMESSUNG, auftragVon, auftragsListen, description, str, isoDatum, probenAusLabelKit, stelle, werte, projektNr, laborNr, winAnsi, seitenBauen, bericht });
 root.UebungBericht = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1099,7 +1099,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <p class="ueb-ziel"><b>Ziel:</b> selbst festlegen, was zur 2. Mitteilung gehört – nichts wird still zugeordnet.</p>
       <ul class="check">
         <li><input type="checkbox" id="uz8a"><label for="uz8a"><b>„Mehr zum Projekt …“</b> › <b>„Weitere Mitteilung beginnen …“</b>. Es kommt die Rückfrage „2. Mitteilung beginnen“ mit je einer Zeile für die Ortstermine und die Laboraufträge.</label></li>
-        <li><input type="checkbox" id="uz8b"><label for="uz8b">Genau drei Haken ändern: bei <b>Termin 2</b> den Haken bei der 1. Mitteilung <b>weg</b> und bei der 2. Mitteilung <b>an</b>; bei <b>Auftrag 2</b> den Haken bei der 2. Mitteilung <b>an</b>.</label></li>
+        <li><input type="checkbox" id="uz8b"><label for="uz8b">Genau drei Haken ändern: bei <b>Termin 2</b> den Haken bei der 1. Mitteilung <b>weg</b> und bei der 2. Mitteilung <b>an</b>; bei <b>Auftrag 2</b> den Haken bei der 2. Mitteilung <b>an</b>. Den Haken bei der 1. Mitteilung gleich hier wegnehmen – danach ist ihre Spalte gesperrt, weil sie schon beim Büro ist.</label></li>
         <li><input type="checkbox" id="uz8c"><label for="uz8c">„Anlass (optional)“ <code>Freimessung</code> → <b>„Anlegen“</b>.</label></li>
       </ul>
       <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Oben „1. Mitteilung beim Büro · 2. Mitteilung in Arbeit“ und „Bezug der 2. Mitteilung: Termin … (Freimessung) · Auftrag 2 …“; „Jetzt dran“ sagt <b>„Brandbericht schreiben →“</b>.</p>
@@ -1137,14 +1137,14 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <p class="ueb-ziel"><b>Ziel:</b> die 2. Mitteilung übergeben und sehen, wie das Büro die Rechnung macht – meist eine für beide Mitteilungen.</p>
       <ul class="check">
         <li><input type="checkbox" id="uz10a"><label for="uz10a">In BerichtKit <b>„Ans Büro übergeben →“</b> → in der Projektzentrale die Anlagen ansehen (Prüfbericht 2, Bilddokumentation Termin 2, Probenplan Termin 2) → übergeben → <b>„Trotzdem übergeben“</b> → <b>„BüroKit öffnen ↗“</b>.</label></li>
-        <li><input type="checkbox" id="uz10b"><label for="uz10b"><b>Wenn du die kleine Übung „Abrechnung mit BelegKit“ nicht gemacht hast (Weg A):</b> an der Karte der 1. Mitteilung <b>„Später – mit der nächsten Mitteilung“</b> (der Browser fragt nach → „OK“). An der 2. steht „Diese Rechnung gilt auch für: 1. Mitteilung …“ → <b>„③ Rechnung geschrieben ✓“</b> (der Browser fragt wegen fehlender BelegKit-Angaben → „OK“) → <b>„Ja, auch für die 1. Mitteilung“</b>.</label></li>
+        <li><input type="checkbox" id="uz10b"><label for="uz10b"><b>Wenn du die kleine Übung „Abrechnung mit BelegKit“ nicht gemacht hast (Weg A):</b> an der Karte der 1. Mitteilung zuerst <b>„Gegengelesen ✓“</b>, <b>„PDF ist gemacht ✓“</b> und <b>„Versandt ✓“</b> (im großen Übungsfall noch offen) – dann steht sie unter „Rechnung schreiben“ → <b>„Rechnung schreiben →“</b> → unter „③ Rechnung geschrieben ✓“ <b>„Später – mit der nächsten Mitteilung“</b> (der Browser fragt nach → „OK“); sie wartet jetzt unter „Rechnung später“. An der 2. ebenso die drei Haken; dort steht „Diese Rechnung gilt auch für: 1. Mitteilung …“ → <b>„③ Rechnung geschrieben ✓“</b> (der Browser fragt wegen fehlender BelegKit-Angaben → „OK“) → <b>„Ja, auch für die 1. Mitteilung“</b>.</label></li>
         <li><input type="checkbox" id="uz10c"><label for="uz10c"><b>Wenn du sie gemacht hast (Weg B, die 1. ist schon abgerechnet):</b> in BelegKit den zweiten Ortstermin eintragen und <b>„💾 Stand speichern“</b>; in BüroKit an der 2. <b>„Nur das Neue seit dieser Rechnung“</b> → <b>„① Neue Positionen kopieren“</b> (nur ansehen) → <b>„③ Rechnung geschrieben ✓“</b>.</label></li>
       </ul>
       <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> BüroKit zeigt „Nichts offen – alles erledigt. 🎉“; in der Projektzentrale „Alles erledigt“ – „Versandt und abgerechnet.“</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="buero" hidden></p>
     </div><div>
       <div class="tipp ueb-rot"><b>Die Kopien aus BelegKit und BüroKit nie in MOS'aik einfügen.</b></div>
-      <div class="tipp">Gegenlesen, PDF und Versand der 2. Mitteilung gehen wie im großen Übungsfall – in BüroKit <b>„Gegengelesen ✓“</b>, <b>„PDF ist gemacht ✓“</b>, <b>„Versandt ✓“</b>. „Versandt ✓“ verschickt nichts, es ist nur ein Haken.</div>
+      <div class="tipp">Gegenlesen, PDF und Versand gehen an jeder Karte gleich – <b>„Gegengelesen ✓“</b>, <b>„PDF ist gemacht ✓“</b>, <b>„Versandt ✓“</b> (steht da „Jetzt versenden →“, erst darauf). „Versandt ✓“ verschickt nichts, es ist nur ein Haken.</div>
       <div class="tipp">Die 1. Mitteilung ist schon beim Büro – sie bleibt unverändert. Merksatz: Meist eine Rechnung für beide Mitteilungen („später“) – oder nur das Neue nachberechnen.</div>
       <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
       <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
@@ -3758,13 +3758,16 @@ async function ztGesehen(proj, runde){
   const sicher = async f => { try{ return await f(); }catch(e){ return null; } };
   const pj = await uebPj(proj), t2 = ztTermin2(pj);
   // Büro: Gutachten-Aufgaben und der neueste Rechnungs-Vermerk je Aufgabe
-  const buero = await sicher(async () => (await S.ort(proj, 'buero')).dir), aufgaben = [], rechnung = new Map();
+  // wie BüroKit (buero-aufgaben.js, zustand): je Aufgabe und Schritt zählt der neueste Vermerk; „geloescht“ nimmt die Aufgabe aus der Liste
+  const buero = await sicher(async () => (await S.ort(proj, 'buero')).dir), alleAufgaben = [], rechnung = new Map(), geloescht = new Map();
   await sicher(async () => { const a = await S.unter(buero, ['aufgaben'], false);
-    for (const x of await uebDateien(a)) if (/\.json$/i.test(x)) await sicher(async () => { const j = await uebJson(a, x); if (j && j.format === 'spektron-buerokit' && j.typ === 'aufgabe') aufgaben.push(j); }); });
+    for (const x of await uebDateien(a)) if (/\.json$/i.test(x)) await sicher(async () => { const j = await uebJson(a, x); if (j && j.format === 'spektron-buerokit' && j.typ === 'aufgabe' && j.art === 'gutachten') alleAufgaben.push(j); }); });
   await sicher(async () => { const v = await S.unter(buero, ['vermerke'], false);
     for (const x of await uebDateien(v)) if (/\.json$/i.test(x)) await sicher(async () => {
-      const j = await uebJson(v, x); if (!j || j.format !== 'spektron-buerokit' || j.typ !== 'vermerk' || j.schritt !== 'rechnung' || typeof j.zeit !== 'string') return;
-      const alt = rechnung.get(j.aufgabe); if (!alt || alt.zeit.localeCompare(j.zeit) < 0 || (alt.zeit === j.zeit && String(alt.id).localeCompare(String(j.id)) < 0)) rechnung.set(j.aufgabe, j); }); });
+      const j = await uebJson(v, x); if (!j || j.format !== 'spektron-buerokit' || j.typ !== 'vermerk' || typeof j.zeit !== 'string') return;
+      const m = j.schritt === 'rechnung' ? rechnung : j.schritt === 'geloescht' ? geloescht : null; if (!m) return;
+      const alt = m.get(j.aufgabe); if (!alt || alt.zeit.localeCompare(j.zeit) < 0 || (alt.zeit === j.zeit && String(alt.id).localeCompare(String(j.id)) < 0)) m.set(j.aufgabe, j); }); });
+  const aufgaben = alleAufgaben.filter(j => !(geloescht.get(j.id) || {}).wert);
   const zweite = aufgaben.filter(j => ZT_WORD2_RE.test(ztBasis(j.word)));
   if (aufgaben.some(j => !ZT_WORD2_RE.test(ztBasis(j.word)))) start.push('die 1. Mitteilung liegt beim Büro');
   g.start = start.join(' · ');
@@ -3780,7 +3783,8 @@ async function ztGesehen(proj, runde){
   let a2 = null;
   await sicher(async () => {
     const w = await S.labelkitWahl((await S.ort(proj, 'labelkit')).dir, runde), d = w.datei ? JSON.parse(w.datei.text) : null;
-    a2 = d && Array.isArray(d.weitereAuftraege) ? d.weitereAuftraege.find(a => a && a.id === 'a2' && Array.isArray(a.proben) && a.proben.length) : null;
+    // Regel wie LabelKit (auch wenn ein älteres Fenster die Liste nicht mitgespeichert hat): UebungBericht.auftragsListen
+    const l = d ? UebungBericht.auftragsListen(d)('a2') : null; a2 = l && l.length ? { proben: l } : null;
     const xls = (await uebDateien(await S.unter(proj, ['Laboraufträge'], false))).some(x => x.normalize('NFC').startsWith(nr + '_') && /_Auftrag-2_Laborübergabe\.xls$/i.test(x.normalize('NFC')));
     if (a2 && xls) g.nachauftrag = `Nachauftrag gespeichert, ${a2.proben.length} neue Proben beim Labor (Auftrag 2)`;
   });
@@ -3796,19 +3800,28 @@ async function ztGesehen(proj, runde){
   // PlanKit: Probenplan-PDF mit dem Datum von Termin 2 im Namen
   if (t2) await sicher(async () => {
     const soll = ztDe(t2.datum), plaene = await uebDateien(await S.unter(proj, ['Pläne'], false));
-    if (plaene.some(x => { const m = /^Probenplan .* - Termin (\d{2}\.\d{2}\.\d{4})\b.*\.pdf$/i.exec(x.normalize('NFC')); return m && m[1] === soll; })) g.plan = `Probenplan für den Termin am ${soll}`;
+    if (plaene.some(x => { const n = x.normalize('NFC'), m = /^Probenplan .* - Termin (\d{2}\.\d{2}\.\d{4})\b.*\.pdf$/i.exec(n); return m && m[1] === soll && !/ - Ergebniskarte\b/i.test(n); })) g.plan = `Probenplan für den Termin am ${soll}`;
   });
   // Projektzentrale: 2. Mitteilung mit Termin 2 und Auftrag 2 – sonst gelb
   if (t2) {
     const l = pj && Array.isArray(pj.weitereMitteilungen) ? pj.weitereMitteilungen.filter(Boolean) : [], m2 = l.find(m => Number(m.nr) === 2), m1 = l.find(m => Number(m.nr) === 1);
     if (m2){
       const hat = (m, k, id) => !!m && Array.isArray(m[k]) && m[k].includes(id), fehler = [];
+      // die 1. ist schon übergeben (Aufgabe beim Büro): ihre Spalte ist in der Projektzentrale gesperrt – „ändern“ hilft dort nicht mehr
+      const m1Fest = aufgaben.some(j => !ZT_WORD2_RE.test(ztBasis(j.word)));
       if (hat(m1, 'termine', t2.id)) fehler.push('Termin 2 steht noch bei der 1. Mitteilung');
       if (!hat(m2, 'termine', t2.id)) fehler.push('Termin 2 fehlt bei der 2. Mitteilung');
       if (a2 && !hat(m2, 'auftraege', 'a2')) fehler.push('Auftrag 2 fehlt bei der 2. Mitteilung');
       if (a2 && hat(m1, 'auftraege', 'a2')) fehler.push('Auftrag 2 steht noch bei der 1. Mitteilung');
-      if (fehler.length) g.warn.mitteilung = '⚠ ' + fehler.join(' · ') + ' – in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.';
-      else g.mitteilung = 'die 2. Mitteilung hat Termin 2' + (a2 ? ' und Auftrag 2' : '');
+      // 0.49.0 (Codex): ohne gespeicherten Nachauftrag ist die 2. Mitteilung nicht fertig – Termin 2 allein reicht nicht
+      if (m1Fest && hat(m1, 'termine', t2.id)){
+        const rest = fehler.filter(f => f !== 'Termin 2 steht noch bei der 1. Mitteilung').concat(a2 ? [] : ['Auftrag 2 gibt es noch nicht']);
+        g.warn.mitteilung = '⚠ Termin 2 steht auch bei der 1. Mitteilung – die ist schon beim Büro und lässt sich nicht mehr ändern. In der Übung einfach weitermachen; im echten Projekt beim Anlegen den Haken bei der 1. Mitteilung wegnehmen.'
+          + (rest.length ? ' Außerdem: ' + rest.join(' · ') + (a2 ? ' – in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.' : ' – erst in LabelKit den Nachauftrag speichern (Schritt 4), dann in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.') : '');
+      }
+      else if (!a2) g.warn.mitteilung = '⚠ ' + fehler.concat('Auftrag 2 gibt es noch nicht').join(' · ') + ' – erst in LabelKit den Nachauftrag speichern (Schritt 4), dann in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.';
+      else if (fehler.length) g.warn.mitteilung = '⚠ ' + fehler.join(' · ') + ' – in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.';
+      else g.mitteilung = 'die 2. Mitteilung hat Termin 2 und Auftrag 2';
     }
   }
   // BerichtKit: Word-Datei der 2. Mitteilung

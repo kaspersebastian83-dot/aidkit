@@ -18,7 +18,7 @@
 //      echtes FotoKit (../bildumbenenner: „Ja“ je Ordner, Bilddoku Termin 2), echter LabelKit-Nachauftrag, „Übungs-Prüfbericht 2“ (-02, nur die
 //      6 neuen) → echtes ResultKit „6 von 6 ✓“, „Weitere Mitteilung beginnen …“ (Auftrag 2 vergessen → gelbe Zeile, „ändern“ → gesehen),
 //      Übergabe der 2. Mitteilung, BelegKit zweiter Stand, BüroKit „Nur das Neue seit dieser Rechnung“ → „③“. Plan- und Word-Datei so benannt,
-//      wie PlanKit und BerichtKit sie schreiben (erfunden). Kernweg-Bericht danach weiter nur Auftrag 1. Weg A („Später“) nicht live.
+//      wie PlanKit und BerichtKit sie schreiben (erfunden). Kernweg-Bericht danach weiter nur Auftrag 1. 6a: Weg A („Später“) live in der neuen Runde.
 // Ohne Projektzentrale, LabelKit, BelegKit oder BüroKit daneben: übersprungen (in der CI liegen alle daneben, UEBUNG_PFLICHT=1).
 const assert = require('node:assert/strict'), fs = require('node:fs'), http = require('node:http'), path = require('node:path');
 const playwright = require('playwright');
@@ -354,7 +354,7 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       assert.deepEqual(await gesehenZ(az), { start: 'Im Projekt gesehen ✓ – dein Übungsprojekt ist da · die 1. Mitteilung liegt beim Büro' }, 'vor Termin 2 nur der Start');
       // Gegenfall: ohne Nachauftrag kein Bericht 2
       await az.locator('#uebung-termin2 .schritte [data-geh="5"]').click(); await az.locator('#ueb-bericht2-knopf').click();
-      await until(async () => /Nachauftrag/.test(await az.locator('#ueb-bericht2-status').innerText()), 'Bericht 2 ohne Nachauftrag');
+      await until(async () => /^Erst in LabelKit den Nachauftrag/.test(await az.locator('#ueb-bericht2-status').innerText()), 'Bericht 2 ohne Nachauftrag');
       assert.equal(await az.locator('#ueb-bericht2-status').innerText(), 'Erst in LabelKit den Nachauftrag speichern („Laborauftrag speichern →“ mit „Nachauftrag: nur die … neuen“) – dann gibt es etwas, worauf das Labor antworten kann.');
       // Schritt 2 · Termin (echte Projektzentrale)
       const pt = await ctx.newPage(); await pt.goto(url('/projektzentrale/#projekt=' + enc)); await pt.locator('#pjBox').waitFor({ timeout: 20000 });
@@ -422,6 +422,9 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
         await rk.close();
       }
       // Schritt 7 · Plan: Datei, wie PlanKit 2.7 sie für Termin 2 nennt
+      // Gegenfall (Review): eine Ergebniskarte allein ist kein Probenplan
+      await schreibeBin([...U, 'Pläne', `Probenplan ${RUNDE} - Termin ${DE} - Ergebniskarte.pdf`], Buffer.from(PDF, 'latin1'));
+      await zurueckZ(az); assert.equal((await gesehenZ(az)).plan, undefined, 'nur Ergebniskarte: Plan nicht gesehen');
       await schreibeBin([...U, 'Pläne', `Probenplan ${RUNDE} - Termin ${DE}.pdf`], Buffer.from(PDF, 'latin1'));
       assert.equal(await bisGesehen(az, 'plan'), `Im Projekt gesehen ✓ – Probenplan für den Termin am ${DE}`);
       // Schritt 8 · „Weitere Mitteilung beginnen …“ – zuerst ohne Auftrag 2 (gelb), dann mit „ändern“ richtig
@@ -443,6 +446,16 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       await pt.locator('#dialog [data-mtb-auftrag="a2"][data-mtb-spalte="m2"]').check(); await pt.locator('#dialog #dYes').click();
       assert.equal(await bisGesehen(az, 'mitteilung'), 'Im Projekt gesehen ✓ – die 2. Mitteilung hat Termin 2 und Auftrag 2');
       assert.equal(await warnZ(az), '', 'richtig zugeordnet: keine gelbe Zeile');
+      // Gegenfall (Codex): ohne gespeicherten Nachauftrag ist die 2. Mitteilung nicht „gesehen“ – LabelKit-Datei kurz wie vor „Laborauftrag speichern →“
+      // (P12–P17 ohne Auftragsmerkmal und ohne feste Nummer, keine Liste von Auftrag 2), dann byte-gleich zurück
+      const lkAlt = await lies(...U, '_Spektron', 'LabelKit', '26.9901_Daten.json'), lkOhne = JSON.parse(lkAlt); delete lkOhne.weitereAuftraege;
+      for (const l of ['proben', 'chloridProben']) for (const q of lkOhne[l]) if (q._nr >= 12){ delete q.auftrag; delete q.nrFest; }
+      await schreibe([...U, '_Spektron', 'LabelKit', '26.9901_Daten.json'], JSON.stringify(lkOhne));
+      await until(async () => { await zurueckZ(az); return /Auftrag 2 gibt es noch nicht/.test(await warnZ(az)); }, 'gelbe Zeile: Auftrag 2 gibt es noch nicht');
+      assert.equal(await warnZ(az), '⚠ Auftrag 2 gibt es noch nicht – erst in LabelKit den Nachauftrag speichern (Schritt 4), dann in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.');
+      assert.equal((await gesehenZ(az)).mitteilung, undefined, 'ohne Nachauftrag: 2. Mitteilung nicht gesehen');
+      await schreibe([...U, '_Spektron', 'LabelKit', '26.9901_Daten.json'], lkAlt);
+      assert.equal(await bisGesehen(az, 'mitteilung'), 'Im Projekt gesehen ✓ – die 2. Mitteilung hat Termin 2 und Auftrag 2'); assert.equal(await warnZ(az), '');
       await until(async () => /Bezug der 2\. Mitteilung: Termin .*\(Freimessung\) · Auftrag 2/.test(await txt(pt.locator('#mtZeile'))), 'Projektzentrale: Bezug der 2. Mitteilung');
       // Schritt 9 · Bericht: Word-Datei, wie BerichtKit sie für die 2. Mitteilung nennt
       await schreibeBin([...U, 'Mitteilungen', '2._Mitteilung_26.9901.docx'], WORD);
@@ -470,7 +483,8 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       if (!(await k2('main').first().locator('button', { hasText: 'Versandt ✓' }).count())) await k2('main').first().locator('button', { hasText: 'Jetzt versenden →' }).click();
       await k2('main').first().locator('button', { hasText: 'Versandt ✓' }).click();
       await k2('section.rechnung').waitFor({ timeout: 15000 });
-      if (!(await k2('section.rechnung').locator('[data-abr-kopie]').count())) await k2('section.rechnung').locator('button', { hasText: 'Rechnung schreiben →' }).click();
+      await until(async () => { if (await k2('section.rechnung').locator('[data-abr-kopie]').count()) return true;
+        const w = k2('section.rechnung').locator('button', { hasText: 'Rechnung schreiben →' }); if (await w.count()) await w.first().click(); await bk.waitForTimeout(500); return false; }, 'Weg B: Rechnung geöffnet');
       assert.deepEqual(await k2('section.rechnung').locator('[data-umschalt] button').allInnerTexts(), ['Nur das Neue seit dieser Rechnung', 'Alles']);
       assert.equal(await k2('section.rechnung').locator('[data-vergleich="neu"]').getAttribute('aria-pressed'), 'true', 'Weg B: „Nur das Neue“ vorgewählt');
       assert.equal(await k2('section.rechnung').locator('[data-abr-kopie]').innerText(), '① Neue Positionen kopieren');
@@ -478,7 +492,15 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       await k2('section.rechnung').locator('button', { hasText: '③ Rechnung geschrieben ✓' }).click();
       await until(async () => /Nichts offen – alles erledigt\. 🎉/.test(await txt(bk.locator('main'))), 'BüroKit: alles erledigt (Weg B)');
       assert.equal(await bisGesehen(az, 'buero', /Rechnung/), 'Im Projekt gesehen ✓ – die 2. Mitteilung liegt beim Büro · Rechnung geschrieben (im Übungsordner)');
-      // Weg A (BüroKit „Später – mit der nächsten Mitteilung“) läuft hier nicht live: die 1. Mitteilung ist in 4b schon abgerechnet. Offen.
+      // Gegenfall (Review): Aufgabe in BüroKit aus der Liste genommen (Vermerk „geloescht“, wie BüroKit ihn schreibt) → nicht gesehen; zurück → gesehen
+      { const aufg = []; for (const n of await liste(...U, '_Spektron', 'Buero', 'aufgaben')){ const j = JSON.parse(await lies(...U, '_Spektron', 'Buero', 'aufgaben', n)); if (/^2\._Mitteilung/.test(String(j.word).split('/').pop())) aufg.push(j); }
+        assert.equal(aufg.length, 1, 'eine Aufgabe für die 2. Mitteilung');
+        const vm0 = { format: 'spektron-buerokit', version: 1, typ: 'vermerk', aufgabe: aufg[0].id, schritt: 'geloescht', von: 'RIC' }, t0 = Date.now() + 60000;
+        await schreibe([...U, '_Spektron', 'Buero', 'vermerke', 'test-geloescht-1.json'], JSON.stringify({ ...vm0, id: 'test-geloescht-1', zeit: new Date(t0).toISOString(), wert: true }));
+        await until(async () => { await zurueckZ(az); return (await gesehenZ(az)).buero === undefined; }, 'Aufgabe entfernt: Büro nicht gesehen');
+        await schreibe([...U, '_Spektron', 'Buero', 'vermerke', 'test-geloescht-2.json'], JSON.stringify({ ...vm0, id: 'test-geloescht-2', zeit: new Date(t0 + 1000).toISOString(), wert: false }));
+        assert.equal(await bisGesehen(az, 'buero', /Rechnung/), 'Im Projekt gesehen ✓ – die 2. Mitteilung liegt beim Büro · Rechnung geschrieben (im Übungsordner)'); }
+      // Weg A (BüroKit „Später – mit der nächsten Mitteilung“): live in 6a (hier ist die 1. Mitteilung in 4b schon abgerechnet)
       assert.equal(await az.locator('#uebung-termin2 .schritt.aktiv h2').innerText(), '5 · Das Labor hat geantwortet (Bericht 2)', 'kein Weiterspringen');
       assert.equal(await az.locator('#uebung-termin2 input:checked').count(), 0, 'kein automatisches Abhaken');
       for (const p of [pt, pu, lz, aw, bk]) await p.close();
@@ -538,6 +560,62 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     assert.equal(await popup.locator('#ueb-bericht-status').innerText(), 'Der Bericht entsteht aus der LabelKit-Datei von ' + R2 + '.', 'Download-Zeile der alten Runde weg');
     assert.deepEqual(await gesehen(popup), { start: 'Im Projekt gesehen ✓ – dein Übungsprojekt ist da' }, 'neue Runde: nur der Start');
     await popup.locator('#ueb-bericht-knopf').click(); await until(async () => /Erst in LabelKit/.test(await popup.locator('#ueb-bericht-status').innerText()), 'neue Runde: noch kein Laborauftrag');
+    // ---- 6a. Weg A live (Kapitel „Zweiter Ortstermin“, Schritt 10) in der neuen Runde – die 1. Mitteilung ist hier noch nicht abgerechnet:
+    //      1. übergeben, Termin 2, „Weitere Mitteilung beginnen …“, 2. übergeben; BüroKit: an der 1. „Gegengelesen ✓“, „PDF ist gemacht ✓“, „Versandt ✓“,
+    //      „Später – mit der nächsten Mitteilung“; an der 2. dasselbe, „③ Rechnung geschrieben ✓“ → „Ja, auch für die 1. Mitteilung“ → alles erledigt ----
+    {
+      const txt = async l => (await l.innerText()).replace(/\s+/g, ' ').trim(), U2 = ['_Spektron-Uebung', 'Übung Ric', R2], enc2 = encodeURIComponent(R2);
+      const heute = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+      const uebergeben = async word => { await schreibeBin([...U2, 'Mitteilungen', word], WORD);
+        const pu = await ctx.newPage(); await pu.goto(url('/projektzentrale/#projekt=' + enc2 + '&uebergabe=' + encodeURIComponent('Mitteilungen/' + word)));
+        await pu.locator('[data-ab-los]').waitFor({ timeout: 20000 }); await pu.waitForTimeout(800); await pu.locator('[data-ab-los]').click();
+        await until(async () => { if (await pu.locator('#dYes:visible').count()) await pu.locator('#dYes').click(); return /✓ Ans Büro übergeben – erscheint jetzt in BüroKit/.test(await pu.locator('body').innerText()); }, 'Übergabe ' + word);
+        await pu.close(); };
+      await uebergeben('1._Mitteilung_26.9902.docx');
+      const pt = await ctx.newPage(); await pt.goto(url('/projektzentrale/#projekt=' + enc2)); await pt.locator('#pjBox').waitFor({ timeout: 20000 });
+      if (!await pt.locator('#pjBox').evaluate(d => d.open)) await pt.locator('#pjBox > summary').click();
+      await pt.locator('#otNeu', { hasText: '+ Weiterer Ortstermin' }).click(); await pt.locator('#pj_ot_t2_datum').waitFor();
+      await pt.locator('#pj_ot_t2_bezeichnung').fill('Freimessung'); await pt.locator('#pj_ot_t2_datum').fill(heute); await pt.locator('#pj_ot_t2_datum').blur(); await pt.waitForTimeout(1500);
+      await pt.goto('about:blank'); await pt.goto(url('/projektzentrale/#projekt=' + enc2)); await pt.locator('#pjBox').waitFor({ timeout: 20000 });
+      if (!await pt.locator('#mtBeginnen').isVisible()) await pt.locator('summary', { hasText: 'Mehr zum Projekt …' }).first().click();
+      await until(async () => { if (await pt.locator('#dialog table.mtb').first().isVisible()) return true;
+        await pt.locator('#mtBeginnen', { hasText: 'Weitere Mitteilung beginnen …' }).click(); await pt.waitForTimeout(700); return pt.locator('#dialog table.mtb').first().isVisible(); }, 'Weg A: Rückfrage offen');
+      // Gegenfall: Haken bei der 1. Mitteilung vergessen – ihre Spalte ist danach gesperrt (schon beim Büro) → eigene gelbe Zeile, kein „ändern“
+      await pt.locator('#dialog [data-mtb-termin="t2"][data-mtb-spalte="nr1"]').check(); await pt.locator('#dialog [data-mtb-termin="t2"][data-mtb-spalte="neu"]').check();
+      await pt.locator('#mtbAnlass').fill('Freimessung'); await pt.locator('#dialog #dYes', { hasText: 'Anlegen' }).click();
+      await until(async () => (JSON.parse(await lies(...U2, '_Spektron', '_Projekt.json')).weitereMitteilungen || []).length === 2, 'Weg A: 2. Mitteilung angelegt');
+      await pt.locator('#mtZeile .mt-bezug button', { hasText: 'ändern' }).click(); await pt.locator('#dialog [data-mtb-termin="t2"][data-mtb-spalte="m1"]').waitFor();
+      assert.equal(await pt.locator('#dialog [data-mtb-termin="t2"][data-mtb-spalte="m1"]').isDisabled(), true, 'Spalte der 1. Mitteilung gesperrt');
+      await pt.locator('#dialog button', { hasText: 'Abbrechen' }).first().click(); await pt.close();
+      const az2 = await neueAid('#uebung-termin2'); await until(async () => /26\.9902/.test(await az2.locator('#ueb-termin2-projekt-text').innerText()), 'Zweiter Ortstermin: neue Runde');
+      const warn2 = () => az2.locator('#uebung-termin2 [data-ueb-warn="mitteilung"]').evaluate(p => p.hidden ? '' : p.textContent);
+      await until(async () => { await az2.evaluate(() => window.dispatchEvent(new Event('focus'))); return /die ist schon beim Büro/.test(await warn2()); }, 'gelbe Zeile: 1. Mitteilung gesperrt');
+      assert.equal(await warn2(), '⚠ Termin 2 steht auch bei der 1. Mitteilung – die ist schon beim Büro und lässt sich nicht mehr ändern. In der Übung einfach weitermachen; im echten Projekt beim Anlegen den Haken bei der 1. Mitteilung wegnehmen. Außerdem: Auftrag 2 gibt es noch nicht – erst in LabelKit den Nachauftrag speichern (Schritt 4), dann in der Projektzentrale neben „Bezug der 2. Mitteilung“ „ändern“.');
+      await uebergeben('2._Mitteilung_26.9902.docx');
+      const bk = await ctx.newPage(); await bk.goto(url('/buerokit/')); await bk.waitForTimeout(1500);
+      if (await bk.locator('#dlgIch h3', { hasText: 'Wer bist du?' }).isVisible()){ await bk.locator('#ich').selectOption({ label: 'Ric · Rita Beispiel' }); await bk.locator('#formIch button.primary', { hasText: 'Weiter' }).click(); }
+      const k = (gruppe, nr) => bk.locator(`${gruppe} .karte`).filter({ has: bk.locator('.titel, .nr', { hasText: `${nr}._Mitteilung_26.9902` }) }).first();
+      const versenden = async nr => { await k('main', nr).waitFor({ timeout: 20000 });
+        for (const t of ['Gegengelesen ✓', 'PDF ist gemacht ✓']){ await k('main', nr).locator('button', { hasText: t }).click(); await k('main', nr).locator('button', { hasText: t }).waitFor({ state: 'detached', timeout: 15000 }); }
+        if (!(await k('main', nr).locator('button', { hasText: 'Versandt ✓' }).count())) await k('main', nr).locator('button', { hasText: 'Jetzt versenden →' }).click();
+        await k('main', nr).locator('button', { hasText: 'Versandt ✓' }).click(); await k('section.rechnung', nr).waitFor({ timeout: 15000 });
+        await until(async () => { if (await k('section.rechnung', nr).locator('button', { hasText: '③ Rechnung geschrieben ✓' }).count()) return true;
+          const w = k('section.rechnung', nr).locator('button', { hasText: 'Rechnung schreiben →' }); if (await w.count()) await w.first().click(); await bk.waitForTimeout(500); return false; }, 'Weg A: Rechnung geöffnet ' + nr); };
+      await versenden(1);
+      await k('section.rechnung', 1).locator('button[data-akt="spaeter"]', { hasText: 'Später – mit der nächsten Mitteilung' }).click();
+      await until(async () => /Rechnung später \(1\)/i.test(await txt(bk.locator('main'))), 'Weg A: die 1. wartet unter „Rechnung später“');
+      await versenden(2);
+      assert.match(await txt(k('section.rechnung', 2).locator('[data-gilt-auch]')), /Diese Rechnung gilt auch für: 1\. Mitteilung/, 'Weg A: „gilt auch für“ an der 2.');
+      await k('section.rechnung', 2).locator('button', { hasText: '③ Rechnung geschrieben ✓' }).click();
+      await bk.locator('#dlgMit .knoepfe button', { hasText: 'Ja, auch für die 1. Mitteilung' }).click();
+      await until(async () => /Nichts offen – alles erledigt\. 🎉/.test(await txt(bk.locator('main'))), 'BüroKit: alles erledigt (Weg A)');
+      await az2.bringToFront(); await until(async () => { await az2.evaluate(() => window.dispatchEvent(new Event('focus'))); const g = await az2.locator('#uebung-termin2 [data-ueb-gesehen="buero"]').evaluate(p => p.hidden ? '' : p.textContent); return /Rechnung/.test(g); }, 'Weg A: Büro gesehen');
+      assert.equal(await az2.locator('#uebung-termin2 [data-ueb-gesehen="buero"]').textContent(), 'Im Projekt gesehen ✓ – die 2. Mitteilung liegt beim Büro · Rechnung geschrieben (im Übungsordner)');
+      const pz2 = await ctx.newPage(); await pz2.goto(url('/projektzentrale/#projekt=' + enc2));
+      await until(async () => /Alles erledigt/.test(await txt(pz2.locator('body'))), 'Projektzentrale: Alles erledigt (Weg A)');
+      for (const x of [bk, pz2]) await x.close();
+      console.log('OK Nebentour Zweiter Ortstermin, Weg A live: 1. „Später – mit der nächsten Mitteilung“, 2. „③“ + „Ja, auch für die 1. Mitteilung“ → alles erledigt, gesehen');
+    }
     await page.bringToFront(); await page.locator('#uebEnde').click(); await page.locator('#uebungBand').waitFor({ state: 'detached', timeout: 15000 });
     await zurueck(popup, 'echt'); assert.equal(await popup.locator('#uebung a[data-ueb-app="plankit"]').getAttribute('href'), '../Probenplan/');
     { const nachher = await abbild(); for (const k of Object.keys(nachher)) if (k.startsWith('/_Spektron-Uebung/')) delete nachher[k];
