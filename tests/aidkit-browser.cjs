@@ -364,7 +364,7 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#uebung .schritt.aktiv a[href="#uebung-beleg"]').count(), 1, 'Kernweg Schritt 10 verweist');
     assert.doesNotMatch(await page.locator('#uebung').innerText(), /Das kommt später als eigene kleine Übung/);
     await page.locator('#uebung .schritte [data-geh="9"]').click();
-    assert.match(await page.locator('#uebung .schritt.aktiv').innerText(), /„In Word öffnen“ und „Pfad kopieren“ in BüroKit ins Leere – der Übungsordner liegt tiefer/);
+    assert.match(await page.locator('#uebung .schritt.aktiv').innerText(), /„In Word öffnen“, „Word-Pfad kopieren“ und „Projektordner-Pfad kopieren“ in BüroKit ins Leere – der Übungsordner liegt tiefer/);
     await page.goto(base + '#start'); assert.ok(await page.locator('#start a[href="#uebung-beleg"]').count() >= 1, 'Startseite verweist');
     await page.goto(base + '#app-belegkit'); assert.equal(await page.locator('#app-belegkit .app-kopf a[href="#uebung-beleg"]').count(), 1, 'BelegKit-Kapitel verweist');
     assert.equal(await page.locator('#app-belegkit input[type=checkbox]').count(), 24, 'BelegKit-Kapitel: keine neuen Haken (wie 0.46.0)');

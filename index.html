@@ -169,7 +169,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 .ueb-projekt p{margin:0}
 .ueb-projekt.ist-ok{border-left-color:var(--ok)}
 .ueb-projekt.ist-warn{border-left-color:var(--warn)}
-#ueb-projekt-knopf:not(:empty){margin-top:8px}
+#ueb-projekt-knopf:not(:empty),#ueb-beleg-projekt-knopf:not(:empty){margin-top:8px}
 .ueb-ziel{margin:0 0 2px}
 .ub-merk{margin:4px 0 12px;padding-left:22px}
 .ub-merk li{margin:0 0 4px}
@@ -785,7 +785,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div><div>
       <div class="tipp ueb-frei"><b>Freiwillig: LektorKit.</b> Vor dem Übergeben unter der Word-Datei <b>„Vorher gegenlesen (LektorKit) ↗“</b> – LektorKit prüft Werte, Proben und Daten im Bericht gegen die Projektdaten. Mehr: <a href="#app-lektorkit">LektorKit Schritt für Schritt</a>.</div>
       <div class="tipp">„Wer bist du?“ ist in BüroKit für Sachverständige ungewohnt – BüroKit ist sonst die Liste des Büros.</div>
-      <div class="tipp">In der Übung führen „In Word öffnen“ und „Pfad kopieren“ in BüroKit ins Leere – der Übungsordner liegt tiefer.</div>
+      <div class="tipp">In der Übung führen „In Word öffnen“, „Word-Pfad kopieren“ und „Projektordner-Pfad kopieren“ in BüroKit ins Leere – der Übungsordner liegt tiefer.</div>
       <a class="app-oeffnen" data-ueb-app="projektzentrale" href="../Projektzentrale/" target="projektzentrale" rel="noopener">Projektzentrale öffnen ↗</a>
       <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
     </div></div>
@@ -882,7 +882,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="stand1" hidden></p>
     </div><div>
       <div class="tipp achtung"><b>Grün heißt nur „seit dem Stand nichts geändert“ – was fehlt, steht im gelben Kasten.</b> Genau darum ist dieser Stand noch zu früh: Die Seitenzahl steht erst fest, wenn das Büro die PDF gemacht hat.</div>
-      <div class="tipp">In der Projektzentrale zeigt die Kachel „Abrechnung“ jetzt „✓ Abrechnungsstand vom …“.</div>
+      <div class="tipp">In der Projektzentrale zeigt die Kachel „Abrechnung“ jetzt „Abrechnungsstand vom …“.</div>
       <div class="tipp">Die Einstellungen in BelegKit (Positionen, Preise) in der Übung nicht ändern. Es ist eine Kopie der Büro-Einstellungen – die nächste Runde holt sie neu.</div>
       <a class="app-oeffnen" data-ueb-app="aufwandkit" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
       <a class="app-oeffnen" href="../buerokit/" target="buerokit" rel="noopener">BüroKit öffnen ↗</a>
@@ -899,10 +899,11 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="ub4c"><label for="ub4c">In BelegKit oben <b>„Neu einlesen“</b> → Reiter <b>„Bericht &amp; Fotos“</b> → <b>„PDF: n Seiten übernehmen“</b>.</label></li>
         <li><input type="checkbox" id="ub4d"><label for="ub4d">Reiter <b>„Abrechnung“</b> → <b>„💾 Stand speichern“</b>.</label></li>
       </ul>
-      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In der Abrechnung „✓ Keine offenen Punkte.“, bei 3.002 „n Berichtsseiten, 8 Fotos“. Gespeichert als „…_Aufwand_&lt;Datum&gt;_2.json“ – der erste Stand bleibt liegen, das Büro nimmt immer den neuesten.</p>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In der Abrechnung „✓ Keine offenen Punkte.“, bei 3.002 „n Berichtsseiten, 8 Fotos“. Gespeichert als neuer Stand (am selben Tag „…_Aufwand_&lt;Datum&gt;_2.json“) – der erste Stand bleibt liegen, das Büro nimmt immer den neuesten.</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="stand2" hidden></p>
     </div><div>
       <div class="tipp achtung">Die Word-Datei <b>über den Explorer</b> öffnen, nicht über „In Word öffnen“ in BüroKit – der Pfad dort passt im Übungsordner nicht.</div>
+      <div class="tipp achtung">Steht nach der PDF noch ein gelber Hinweis zu <b>Asbest</b> („keiner Position zugeordnet“) oder zu den <b>Sätzen für 3.002</b>: Das liegt an den Büro-Einstellungen, nicht an dir. In der Übung nichts zuordnen und nichts in den Einstellungen ändern – einfach „💾 Stand speichern“ und weiter.</div>
       <div class="tipp">Im echten Büro macht die Bürokraft die PDF. Hier spielst du sie selbst. Die Seitenzahl kommt aus der PDF, nicht aus Word – Word speichert sie nicht zuverlässig.</div>
       <a class="app-oeffnen" data-ueb-app="aufwandkit" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
     </div></div>
@@ -918,7 +919,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="ub5c"><label for="ub5c">Die Karte steht jetzt unter „Rechnung schreiben“ (falls zugeklappt „Rechnung schreiben →“). <b>„① Positionen kopieren“</b> und <b>„Rechnungskopf kopieren“</b> – nur ansehen oder in einen Editor einfügen.</label></li>
         <li><input type="checkbox" id="ub5d"><label for="ub5d"><b>„③ Rechnung geschrieben ✓“</b>.</label></li>
       </ul>
-      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> BüroKit zeigt „Nichts offen – alles erledigt. 🎉“. In der Projektzentrale steht an der Kachel „Abrechnung“ „✓ Abgerechnet &lt;Datum&gt; (&lt;Kürzel&gt;)“, oben „Alles erledigt · Versandt und abgerechnet.“</p>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> BüroKit zeigt „Nichts offen – alles erledigt. 🎉“. In der Projektzentrale steht an der Kachel „Abrechnung ✓“ „Abgerechnet &lt;Datum&gt; (&lt;Kürzel&gt;)“, oben bei „Jetzt dran“ „Alles erledigt“ – „Versandt und abgerechnet.“</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="buero" hidden></p>
     </div><div>
       <div class="tipp ueb-rot"><b>Die Kopien aus BelegKit und BüroKit nie in MOS'aik einfügen.</b> Die Positionen tragen kein „ÜBUNG“ – nur der Rechnungskopf (ÜBUNG-00…, 26.99…) verrät die Übung.</div>
@@ -3380,7 +3381,7 @@ const UEBUNG_PROBEN = [   // Station 3: die zwei Proben, die der Kollege selbst 
   { geschoss: 'EG', raum: 'Wohnzimmer', bauteil: 'Wand C', beaufschlagung: 'mit Staub', oberflaeche: 'Ansicht' },
 ];
 document.querySelectorAll('[data-ueb-probe]').forEach(el => { el.textContent = K.wischLabelKit(UEBUNG_PROBEN[+el.dataset.uebProbe])[el.dataset.teil]; });
-const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], baut: false };
+const UEB = { lauf: null, nochmal: false, runde: null, nr: '', blobs: [], baut: false, gelesen: 0 };
 const UEB_KAPITEL = ['uebung', 'uebung-beleg'];   // Kapitel mit Übungs-Technik (Kernweg und Nebentour)
 const uebAlle = sel => document.querySelectorAll(UEB_KAPITEL.map(k => '#' + k + ' ' + sel).join(', '));
 uebAlle('[data-ueb-app]').forEach(a => { a.dataset.basis = a.getAttribute('href'); });
@@ -3516,6 +3517,7 @@ const UEB_STARTE = 'Starte die Übung in der Projektzentrale: „⋯ Büro &amp;
 const KAP = {
   uebung: { box: 'ueb-projekt', text: 'ueb-projekt-text', knopf: 'ueb-projekt-knopf', zugriff: 'ueb-zugriff', gesehen: uebGesehen, starte: UEB_STARTE },
   'uebung-beleg': { box: 'ueb-beleg-projekt', text: 'ueb-beleg-projekt-text', knopf: 'ueb-beleg-projekt-knopf', zugriff: 'ueb-beleg-zugriff', gesehen: ubGesehen,
+    nachReset: ' Danach den großen Übungsfall bis Schritt 9 – dann geht es hier weiter.',
     starte: 'Diese kleine Übung baut auf dem großen Übungsfall auf: Starte die Übung in der Projektzentrale („⋯ Büro &amp; Apps“ › „🎓 Übung: ein Brandschaden zum Üben“) und gehe <a href="#uebung">Lernen durch Machen</a> bis Schritt 9.' },
 };
 function uebZeigen(e, gesehen, kap = 'uebung'){
@@ -3525,13 +3527,13 @@ function uebZeigen(e, gesehen, kap = 'uebung'){
     keinArchiv: `Noch kein Übungsprojekt in diesem Browser. ${STARTE} Danach steht hier dein Übungsprojekt, und die Knöpfe öffnen die Apps gleich damit.`,
     recht: `Das Handbuch darf den Ordner „${esc(e.archiv && e.archiv.name || '')}“ gerade nicht lesen – das ist nach jedem Browserneustart einmal so. Mit „Zugriff erlauben“ findet es dein Übungsprojekt; es liest nur.`,
     echt: `Du arbeitest gerade in deinem echten Archivordner. ${STARTE} Bis dahin öffnen die Knöpfe die Apps ohne Projekt.`,
-    ohneRunde: `Du bist im Übungsordner „${esc(e.ordner || '')}“, aber dort liegt keine Übungsrunde. In der Projektzentrale im roten Band „Übung zurücksetzen“ legt eine neue an.`,
+    ohneRunde: `Du bist im Übungsordner „${esc(e.ordner || '')}“, aber dort liegt keine Übungsrunde. In der Projektzentrale im roten Band „Übung zurücksetzen“ legt eine neue an.${K.nachReset || ''}`,
     fehler: `Das Übungsprojekt ließ sich nicht lesen (${esc(e.grund || '')}). ${STARTE}`,
     ok: `Dein Übungsprojekt: <b>${esc(e.runde || '')}</b> · Übungsordner „${esc(e.ordner || '')}“. Die App-Knöpfe unten öffnen es direkt. Das Handbuch liest nur – es ändert nichts in deinen Ordnern.`,
   };
   text.innerHTML = T[e.stand] || T.keinArchiv;
   box.classList.toggle('ist-ok', e.stand === 'ok'); box.classList.toggle('ist-warn', e.stand !== 'ok');
-  box.dataset.stand = e.stand;
+  box.dataset.stand = e.stand; box.dataset.gelesen = String(++UEB.gelesen);   // für Tests: ein Lesen ist fertig (nur im Bildschirm, nie in Dateien)
   knopf.innerHTML = e.stand === 'recht' ? `<button type="button" class="primaer" id="${K.zugriff}">Zugriff erlauben</button>` : '';
   if (e.stand === 'recht') $(K.zugriff).onclick = async () => {
     let r = ''; try{ r = await e.archiv.requestPermission({ mode: 'read' }); }catch(x){}

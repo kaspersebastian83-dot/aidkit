@@ -107,7 +107,12 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
   const stand = a => a.locator('#ueb-projekt').getAttribute('data-stand');
   const zurueck = async (a, soll) => { await a.bringToFront(); await a.evaluate(() => window.dispatchEvent(new Event('focus'))); if (soll) await until(async () => (await stand(a)) === soll, 'Stand ' + soll); await a.waitForTimeout(200); };
   const standB = a => a.locator('#ueb-beleg-projekt').getAttribute('data-stand');
-  const zurueckB = async (a, soll) => { await a.bringToFront(); await a.evaluate(() => window.dispatchEvent(new Event('focus'))); if (soll) await until(async () => (await standB(a)) === soll, 'Stand ' + soll); await a.waitForTimeout(200); };
+  // Zurück ins Handbuch-Fenster und warten, bis ein Lesen fertig ist, das NACH dem Zurückkommen begonnen hat: zweimal „focus“, je bis der
+  // Lesezähler steigt (läuft beim ersten Mal schon ein Lesen, zählt das zweite Mal für das neue).
+  const gelesenB = a => a.locator('#ueb-beleg-projekt').getAttribute('data-gelesen').then(Number);
+  const zurueckB = async (a, soll) => { await a.bringToFront();
+    for (let i = 0; i < 2; i++){ const vor = await gelesenB(a); await a.evaluate(() => window.dispatchEvent(new Event('focus'))); await until(async () => (await gelesenB(a)) > vor, 'Handbuch hat neu gelesen'); }
+    if (soll) assert.equal(await standB(a), soll); };
   const gesehenB = a => a.locator('#uebung-beleg [data-ueb-gesehen]').evaluateAll(ps => Object.fromEntries(ps.filter(p => !p.hidden).map(p => [p.dataset.uebGesehen, p.textContent])));
   const gesehen = a => a.locator('#uebung [data-ueb-gesehen]').evaluateAll(ps => Object.fromEntries(ps.filter(p => !p.hidden).map(p => [p.dataset.uebGesehen, p.textContent])));
   try{
@@ -350,6 +355,15 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
     await a2.locator('#ueb-zugriff').click(); await until(async () => /Der Browser hat den Zugriff nicht erlaubt/.test(await a2.locator('#ueb-projekt-text').innerText()), 'verweigert: Hinweis');
     await a2.locator('#ueb-zugriff', { hasText: 'Zugriff erlauben' }).click(); await until(async () => (await stand(a2)) === 'ok', 'nach „Zugriff erlauben“');
     assert.deepEqual(await a2.evaluate(() => window.__angefragt), ['read', 'read'], 'nur Lesen angefragt');
+    // 0.47.0: dasselbe im Kapitel „Abrechnung mit BelegKit“ (eigener Knopf, eigene Projekt-Zeile)
+    const a3 = await ctx.newPage(); aidSeiten.push(a3);
+    await a3.addInitScript(() => { const P = FileSystemHandle.prototype, q = P.queryPermission; let frei = false; window.__angefragt = [];
+      P.queryPermission = function(o){ return frei ? q.call(this, o) : Promise.resolve('prompt'); };
+      P.requestPermission = function(o){ window.__angefragt.push(o && o.mode); frei = true; return Promise.resolve('granted'); }; });
+    await a3.goto(url('/aidkit/#uebung-beleg')); await until(async () => (await standB(a3)) === 'recht', 'Nebentour: Zugriff fehlt');
+    assert.match(await a3.locator('#ueb-beleg-projekt-text').innerText(), /Das Handbuch darf den Ordner „Übung Ric“ gerade nicht lesen/);
+    await a3.locator('#ueb-beleg-projekt-knopf #ueb-beleg-zugriff', { hasText: 'Zugriff erlauben' }).click(); await until(async () => (await standB(a3)) === 'ok', 'Nebentour: nach „Zugriff erlauben“');
+    assert.deepEqual(await a3.evaluate(() => window.__angefragt), ['read'], 'Nebentour: nur Lesen angefragt');
 
     // ---- 6. Übung zurücksetzen → neue Runde; Übung beenden; Browser ohne Archivordner ----
     assert.doesNotMatch(await popup.locator('#ueb-bericht-status').innerText(), /Heruntergeladen/, 'Runde ohne Kennzeichen: alte Download-Zeile weg');
