@@ -3795,7 +3795,8 @@ async function ztGesehen(proj, runde){
     const a2l = new Set((e.auftrag && Array.isArray(e.auftrag.proben) ? e.auftrag.proben : []).filter(p => p && p.auftrag === 'a2').map(p => String(p.label).toUpperCase()));
     for (const b of Array.isArray(e.berichte) ? e.berichte : []) for (const p of Array.isArray(b && b.proben) ? b.proben : [])
       if (p && a2l.has(String(p.label).toUpperCase()) && Array.isArray(p.werte) && p.werte.length) mit.add(String(p.label).toUpperCase());
-    if (mit.size) g.resultkit = `Ergebnisse von Auftrag 2 übernommen (${mit.size} Proben)`;
+    // 0.49.0 (Codex): erst, wenn jede Probe von Auftrag 2 einen Wert hat (wie „Auftrag 2: 6 von 6 ✓“ in ResultKit) – auch gegen LabelKits Liste
+    if (a2l.size && mit.size === a2l.size && (!a2 || a2.proben.every(n => a2l.has('P' + n) || a2l.has(String(n))))) g.resultkit = `Ergebnisse von Auftrag 2 übernommen (${mit.size} Proben)`;
   });
   // PlanKit: Probenplan-PDF mit dem Datum von Termin 2 im Namen
   if (t2) await sicher(async () => {

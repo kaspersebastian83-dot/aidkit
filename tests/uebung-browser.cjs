@@ -419,6 +419,14 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
         await rk.locator('#rk-haupt', { hasText: /^Ergebnisse übernehmen →$/ }).click();
         await until(async () => /Auftrag 1 \([^)]*\): 11 von 11 ✓ · Auftrag 2 \([^)]*\): 6 von 6 ✓/.test(await txt(rk.locator('#jetzt'))), 'ResultKit: beide Aufträge vollständig');
         assert.equal(await bisGesehen(az, 'resultkit'), 'Im Projekt gesehen ✓ – Ergebnisse von Auftrag 2 übernommen (6 Proben)');
+        // Gegenfall (Codex): ein Ergebnis von Auftrag 2 fehlt → nicht gesehen; Datei byte-gleich zurück → gesehen
+        { let E = [...U, '_Spektron', 'ResultKit']; if (!(await liste(...E)).includes('_Ergebnisse.json')) E = [...U, 'Laborergebnisse'];
+          const alt = await lies(...E, '_Ergebnisse.json'), e = JSON.parse(alt); let weg = 0;
+          for (const b of e.berichte) for (const q of b.proben) if (q.label === 'P17' && Array.isArray(q.werte) && q.werte.length){ q.werte = []; weg++; }
+          assert.ok(weg >= 1, 'P17 hatte Werte'); await schreibe([...E, '_Ergebnisse.json'], JSON.stringify(e));
+          await until(async () => { await zurueckZ(az); return (await gesehenZ(az)).resultkit === undefined; }, '5 von 6: ResultKit nicht gesehen');
+          await schreibe([...E, '_Ergebnisse.json'], alt);
+          assert.equal(await bisGesehen(az, 'resultkit'), 'Im Projekt gesehen ✓ – Ergebnisse von Auftrag 2 übernommen (6 Proben)'); }
         await rk.close();
       }
       // Schritt 7 · Plan: Datei, wie PlanKit 2.7 sie für Termin 2 nennt
