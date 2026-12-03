@@ -94,9 +94,10 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#app-labelkit [data-schritt="7"] input[type=checkbox]').count(), 5, 'LabelKit Schritt 7: keine neuen Haken (Rolle)');
     // 0.49.2 (PlanKit 2.8.0): Tipp „Plan schon gezeichnet, Ergebnisse kommen später“ in PlanKit Schritt 5, ohne neue Haken;
     // Station 6 der Nebentour „Zweiter Ortstermin“ bleibt (neue Proben → dort weiter „Neuerer Laborstand …“ / „Proben übernehmen …“)
-    assert.match(await page.locator('#app-plankit [data-schritt="5"] #pk-ergebnisse-spaeter').textContent(), /Plan schon gezeichnet, Ergebnisse kommen später.*ab PlanKit 2\.8\.0.*„Ergebnisse sind da – 3 gesetzte Punkte können jetzt eingefärbt werden\.“.*„Ergebnisse an die Punkte übernehmen →“.*„Werte an 3 Punkte übernehmen“.*Punkte bleiben, wo sie sind.*in ③ neu ausgeben/s);
+    assert.match(await page.locator('#app-plankit [data-schritt="5"] #pk-ergebnisse-spaeter').textContent(), /Plan schon gezeichnet, Ergebnisse kommen später.*ab PlanKit 2\.8\.0.*„Ergebnisse sind da – 3 gesetzte Punkte können jetzt eingefärbt werden\.“.*„Ergebnisse an die Punkte übernehmen →“.*„Werte an 3 Punkte übernehmen“.*Punkte bleiben, wo sie sind.*Ergebniskarte.*Anlage Probenahme ohne die Werte.*ab PlanKit 2\.9\.0/s);
+    assert.ok(!/gespeicherter Plan zeigt noch den Stand ohne Ergebnisse/.test(await page.locator('#app-plankit [data-schritt="5"] #pk-ergebnisse-spaeter').textContent()), '0.49.3: alter Satz entfällt');
     assert.equal(await page.locator('#app-plankit [data-schritt="5"] input[type=checkbox]').count(), 4, 'PlanKit Schritt 5: keine neuen Haken');
-    assert.match(await page.locator('label[for="b7b"]').textContent(), /Ergebnisse an die Punkte übernehmen →.*Werte an … Punkte übernehmen.*Alle Konflikte: Aktualisieren.*in ③ neu ausgeben/s);
+    assert.match(await page.locator('label[for="b7b"]').textContent(), /Ergebnisse an die Punkte übernehmen →.*Werte an … Punkte übernehmen.*Alle Konflikte: Aktualisieren.*Ergebniskarte ausgeben.*Anlage Probenahme ohne Werte meldet PlanKit in ③/s);
     assert.match(await page.locator('label[for="uz7a"]').textContent(), /Neuerer Laborstand in ResultKit.*„Proben übernehmen …“/s);
     // 0.42.0 (BerichtKit 1.29.0): Tipp „Probe aus dem Lager“ im Kapitel BerichtKit, Satz „Im Bericht …“ in LagerKit Schritt 9 – ohne neue Haken
     assert.match(await page.locator('#app-berichtkit [data-schritt="4"]').textContent(), /Probe aus dem Lager.*als Rückstellprobe aufbewahrt und am 29\.11\.2026 zur Untersuchung an das Labor gegeben.*keine Probenahme/s);
