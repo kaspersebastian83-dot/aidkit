@@ -2102,6 +2102,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <div class="tipp achtung">Entzerren entfernt Maßstab und Nordrichtung – danach neu setzen.</div>
       <div class="tipp"><b>Name eines Plans</b> (ab PlanKit 2.7.0): „Termin 20.08.2026“, „alle Termine“ und alles mit „Ergebniskarte“ geht nicht – BerichtKit und die Projektzentrale würden darin einen Ortstermin bzw. eine Ergebniskarte lesen. Ein älterer Plan mit so einem Namen steht gelb mit „bitte umbenennen“; PlanKit benennt nie selbst um. „Termine“, „2. Termin“ oder „Terminal“ sind erlaubt.</div>
       <div class="tipp"><b>Räume nachzeichnen</b> (Schritt ①, bei Bild- und PDF-Plänen): Räume, Wände, Türen und Fenster über den Plan legen – erst ausrichten, dann nachzeichnen (danach sind Ausrichten und Entzerren gesperrt). Zum Schluss <b>„Nachzeichnung prüfen“</b> mit Kürzel: Erst eine geprüfte Nachzeichnung zeigt <a href="#app-glaskit">GlasKit</a> mit Wänden; ungeprüft bleibt das Geschoss dort flach.</div>
+      <div class="tipp" id="pk-objekt"><b>Geräte und Einbauten einzeichnen</b> (ab PlanKit 2.10.0): In der Skizze und beim Nachzeichnen gibt es das Werkzeug <b>„◫ Objekt“</b> – ein <b>Rechteck</b> oder <b>Rund</b> aufziehen und benennen, z. B. „Notstromaggregat 1“, „Schaltschrank 2“, „Tank“. Ein Kanal oder eine Kabeltrasse ist ein langes, schmales Rechteck. Die Namensliste am Namensfeld schlägt schon benutzte Namen zuerst vor. Unter „↖ Auswählen“: verschieben, Größe am Griff unten rechts, Duplizieren, Löschen. In der <b>Skizze</b> stehen Objekte im Plan und in jeder Ausgabe; beim <b>Nachzeichnen</b> nur am Bildschirm (in ② „Nachgezeichnete Räume zeigen“). Eine Probe auf einem Objekt bekommt ihren Raum wie bisher – nichts vom Objekt. Pläne mit Objekten öffnen nur mit PlanKit 2.10.0 oder neuer: Wer „Bitte PlanKit aktualisieren“ sieht, lädt PlanKit einmal neu.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="4" data-titel="Maßstab">
@@ -3255,7 +3256,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.49.3';
+const VERSION = '0.50.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
