@@ -84,7 +84,13 @@ const root = path.join(__dirname, '..');
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Ganz ans Labor.*Teil ans Labor, Rest bleibt.*anderen Projekt.*beim Labor · Probe 14 · Auftrag 2.*wartet.*Zurücknehmen/s);
     assert.match(await page.locator('#app-labelkit [data-schritt="3"]').textContent(), /Aus LagerKit übernehmen.*ursprüngliche Probenahmedatum/s);
     assert.equal(await page.locator('#app-labelkit [data-schritt="3"] input[type=checkbox]').count(), 4, 'LabelKit Schritt 3: keine neuen Haken');
-    assert.match(await page.locator('#app-labelkit [data-schritt="7"] .tipp').filter({ hasText: 'Rolle statt Bogen' }).innerText(), /Rolle 50×30 \(M110\).*Phomemo M110.*50 × 30 mm.*Laptop.*Etiketten-Datei speichern \(für den Laptop\).*Beschreibung.*Laborübergabe/s);
+    assert.match(await page.locator('#app-labelkit [data-schritt="7"] .tipp').filter({ hasText: 'Rolle statt Bogen' }).innerText(), /Rolle 50×30 \(M110\).*Laptop.*Etiketten-Datei speichern \(für den Laptop\).*Beschreibung.*Laborübergabe/s);
+    // 0.49.1 (LabelKit 5.7.2): nur, was am echten M110 erprobt ist – Papierformat wörtlich, Querformat, PDF-Weg, Vorschau, Prüf-Etikett
+    const rolleDruck = page.locator('#app-labelkit [data-schritt="7"] .tipp').filter({ hasText: 'Auf die Rolle drucken' });
+    assert.match(await rolleDruck.innerText(), /Als PDF speichern.*Phomemo M110.*„50 x 30mm“.*Querformat.*„An Druckbereich anpassen“.*Seiten pro Blatt 1.*Vorschau.*hoch oder abgeschnitten.*noch nicht erprobt.*Prüf-Etikett/s);
+    for (const tipp of await page.locator('#app-labelkit [data-schritt="7"] .tipp').filter({ hasText: /Rolle/ }).allInnerTexts())
+      assert.ok(!/100\s*%|Ränder|Kopf- und Fußzeilen/.test(tipp), 'Rolle: Direktdruck-Einstellungen erst nach dem Versuch am Drucker');
+    assert.equal(await rolleDruck.locator('a').getAttribute('href'), '../labelkit/docs/rolle-testetiketten/Pruefetikett_Rolle_50x30.html');
     assert.equal(await page.locator('#app-labelkit [data-schritt="7"] input[type=checkbox]').count(), 5, 'LabelKit Schritt 7: keine neuen Haken (Rolle)');
     // 0.42.0 (BerichtKit 1.29.0): Tipp „Probe aus dem Lager“ im Kapitel BerichtKit, Satz „Im Bericht …“ in LagerKit Schritt 9 – ohne neue Haken
     assert.match(await page.locator('#app-berichtkit [data-schritt="4"]').textContent(), /Probe aus dem Lager.*als Rückstellprobe aufbewahrt und am 29\.11\.2026 zur Untersuchung an das Labor gegeben.*keine Probenahme/s);
