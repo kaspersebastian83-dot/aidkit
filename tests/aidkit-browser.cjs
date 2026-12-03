@@ -92,6 +92,8 @@ const root = path.join(__dirname, '..');
       assert.ok(!/100\s*%|Ränder|Kopf- und Fußzeilen/.test(tipp), 'Rolle: Direktdruck-Einstellungen erst nach dem Versuch am Drucker');
     assert.equal(await rolleDruck.locator('a').getAttribute('href'), '../labelkit/docs/rolle-testetiketten/Pruefetikett_Rolle_50x30.html');
     assert.equal(await page.locator('#app-labelkit [data-schritt="7"] input[type=checkbox]').count(), 5, 'LabelKit Schritt 7: keine neuen Haken (Rolle)');
+    // 0.50.1 (FotoKit 2.7.2): Satz zur Rückfrage bei nahem Termin im Punkt „Mehrere Ortstermine“, ohne neuen Haken
+    assert.match(await page.locator('label[for="fk2e"]').textContent(), /Mehrere Ortstermine.*fragt FotoKit ab 2\.7\.2 zuerst „Termin 2 war am 27\.11\.2026 – gehören die Fotos dazu\?“.*„Ja, Termin 2“.*„Neuen Termin … anlegen“.*legt „Anlegen“ ihn in den Projektdaten an/s);
     // 0.50.0 (PlanKit 2.10.0): Tipp „Geräte und Einbauten einzeichnen“ in PlanKit Schritt 3, ohne neue Haken
     assert.match(await page.locator('#app-plankit [data-schritt="3"] #pk-objekt').textContent(), /Geräte und Einbauten einzeichnen.*ab PlanKit 2\.10\.0.*„◫ Objekt“.*Rechteck.*Rund.*Kabeltrasse.*Namensliste.*Griff unten rechts.*Duplizieren.*Skizze.*jeder Ausgabe.*Nachzeichnen.*nur am Bildschirm.*nichts vom Objekt.*PlanKit 2\.10\.0.*neu/s);
     assert.equal(await page.locator('#app-plankit [data-schritt="3"] input[type=checkbox]').count(), 4, 'PlanKit Schritt 3: keine neuen Haken');

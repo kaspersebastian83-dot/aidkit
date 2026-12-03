@@ -1842,7 +1842,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="fk2b"><label for="fk2b">Prüfen, dass oben im dunklen <b>Kopfband</b> Projektnummer und Ort groß stehen – daneben die sechs Schritte, „Fotos“ ist weiß umrandet.</label></li>
         <li><input type="checkbox" id="fk2c"><label for="fk2c">Steht über den Fotos „Projekt unbekannt“ (nur der Ordner „Fotos“ gewählt): <b>„Projekt zuordnen …“</b>.</label></li>
         <li><input type="checkbox" id="fk2d"><label for="fk2d">Fotos von Kollegen in <b>Unterordnern</b> von „Fotos“ (z. B. „Bilder Stefan“, „fotos ka 20.08“) zeigt FotoKit von selbst – sie bleiben dort liegen und behalten ihren Namen; über den Kacheln jedes Ordners steht eine Zeile mit seinem Namen. „Fotos übernehmen“ gibt es nicht mehr. Neue Fotos später – auch nach einer schon erstellten Bilddokumentation – einfach in den Ordner „Fotos“ kopieren: Beim Zurückkommen ins Fenster meldet FotoKit <b>„n neue Fotos“</b> mit <b>„Jetzt einlesen“</b> (sonst „Mehr …“ › „Fotos neu einlesen“). Alles Eingetragene bleibt, die neuen Fotos kommen ans Ende.</label></li>
-        <li><input type="checkbox" id="fk2e"><label for="fk2e"><b>Mehrere Ortstermine</b> (in der Projektzentrale „+ Weiterer Ortstermin“): FotoKit fragt je Ordner einmal, zu welchem Termin er gehört, z. B. <b>„Ortstermin am 20.08.2026 (Nachbeprobung)? Ja“</b> – Vorschlag aus dem Datum im Ordnernamen, sonst dem Aufnahmedatum. Sonst <b>„anderer …“</b> wählen. Passt das Datum zu keinem Termin, legt <b>„Anlegen“</b> ihn in den Projektdaten an. Gelb gestrichelte Kacheln haben noch keinen Termin.</label></li>
+        <li><input type="checkbox" id="fk2e"><label for="fk2e"><b>Mehrere Ortstermine</b> (in der Projektzentrale „+ Weiterer Ortstermin“): FotoKit fragt je Ordner einmal, zu welchem Termin er gehört, z. B. <b>„Ortstermin am 20.08.2026 (Nachbeprobung)? Ja“</b> – Vorschlag aus dem Datum im Ordnernamen, sonst dem Aufnahmedatum. Sonst <b>„anderer …“</b> wählen. Liegt ein Termin nur wenige Tage neben dem Datum (z. B. Ordner „fotos Ka 28.11“, Termin 2 am 27.11.), fragt FotoKit ab 2.7.2 zuerst <b>„Termin 2 war am 27.11.2026 – gehören die Fotos dazu?“</b> – meist stimmt <b>„Ja, Termin 2“</b>; nur bei einem wirklich neuen Besuch „Neuen Termin … anlegen“. Passt das Datum zu keinem Termin, legt <b>„Anlegen“</b> ihn in den Projektdaten an. Gelb gestrichelte Kacheln haben noch keinen Termin.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Den Ordner kann man auch einfach hineinziehen.</div>
@@ -3256,7 +3256,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.50.0';
+const VERSION = '0.50.1';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
