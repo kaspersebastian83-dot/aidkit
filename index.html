@@ -2735,7 +2735,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="lg2a"><label for="lg2a">Im Projekt <b>„Aus Laborproben übernehmen …“</b>: die LabelKit-Proben anhaken, von denen ein Rest im Büro bleibt → „Als Rückstellprobe übernehmen“. Daraus wird z. B. <b>„R2 · Rest von Probe 4“</b>; Was und Raum/Ort kommen aus LabelKit und werden nur dort geändert.</label></li>
         <li><input type="checkbox" id="lg2b"><label for="lg2b">Ohne Laborprobe: <b>„+ Rückstellprobe“</b> (in der Übersicht „+ Rückstellprobe … (Projekt wählen)“).</label></li>
-        <li><input type="checkbox" id="lg2c"><label for="lg2c"><b>Gelb = Pflicht:</b> Was, Raum/Ort, Probenahme (vorbelegt mit dem Ortstermin), Regalplatz. Raum/Ort wie immer von groß nach klein (<a href="#wischprobe">Probenbezeichnung</a>).</label></li>
+        <li><input type="checkbox" id="lg2c"><label for="lg2c"><b>Gelb = Pflicht:</b> Was, Raum/Ort, Probenahme (vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute, ab LagerKit 0.3.1; oben stehen dann alle Termine), Regalplatz. Raum/Ort wie immer von groß nach klein (<a href="#wischprobe">Probenbezeichnung</a>).</label></li>
         <li><input type="checkbox" id="lg2d"><label for="lg2d">Unten bei der gewählten Probe: Oberfläche/Attribute, Behälter, <b>„Notiz / warum aufbewahrt“</b> und der Haken <b>„Asbest / schadstoffhaltig (Verdacht)“</b>. „Asbest nachgewiesen“ holt LagerKit selbst aus ResultKit.</label></li>
       </ul>
     </div><div>
@@ -2836,7 +2836,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><b>Zurücknehmen …</b> (mit Name und Grund) geht nur, solange LabelKit noch nicht übernommen hat – danach nur über Stornieren der Probe in LabelKit. Wurde sie dort storniert, fragt LagerKit: „liegt die Probe wieder im Regal?“.</li>
       </ul>
     </div><div>
-      <div class="tipp">Gelbe Zeilen sagen, wo ein Mensch schauen muss: „seit … nicht in LabelKit übernommen“ (nach 7 Tagen), „Stand unbekannt“, „zweimal übernommen“, „noch nicht im Projekt … angekommen – noch einmal“ und „Rest wartet seit über 6 Monaten“ (verlängern, sperren – oder, wenn der Auftrag nicht mehr kommt, in LabelKit stornieren).</div>
+      <div class="tipp">Gelbe Zeilen sagen, wo ein Mensch schauen muss: „seit … nicht in LabelKit übernommen“ (nach 7 Tagen), „Stand unbekannt“, „zweimal übernommen“, „noch nicht im Projekt … angekommen – noch einmal“, „Rest wartet seit über 6 Monaten“ (verlängern, sperren – oder, wenn der Auftrag nicht mehr kommt, in LabelKit stornieren) und ab LagerKit 0.3.1 <b>„seit … in LabelKit übernommen, aber noch kein Laborauftrag“</b> (nach 14 Tagen – in LabelKit den Nachauftrag anlegen oder die Probe dort stornieren). Steht <b>„in LabelKit · Probe 1 – Laborauftrag gespeichert?“</b>, kann LagerKit nicht sehen, ob die Probe schon mit dem ersten Laborauftrag hinausging – in LabelKit nachsehen.</div>
       <div class="tipp">Bei der Inventur steht eine ganz ans Labor gegebene Probe, die doch im Regal liegt, unter <b>„beim Labor – liegt aber hier“</b> mit „Übergabe prüfen …“ – nichts ändert sich von selbst. Nach dem Update <b>LagerKit und LabelKit überall neu laden</b> (Strg+F5): Ein altes LagerKit-Fenster kann ein Projekt mit Übergabe nur noch ansehen.</div>
     </div></div>
   </div>
@@ -3256,7 +3256,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.50.1';
+const VERSION = '0.50.2';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

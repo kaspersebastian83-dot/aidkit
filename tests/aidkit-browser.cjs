@@ -108,6 +108,9 @@ const root = path.join(__dirname, '..');
     assert.match(await page.locator('#app-berichtkit [data-schritt="4"]').textContent(), /Probe aus dem Lager.*als Rückstellprobe aufbewahrt und am 29\.11\.2026 zur Untersuchung an das Labor gegeben.*keine Probenahme/s);
     assert.equal(await page.locator('#app-berichtkit [data-schritt="4"] input[type=checkbox]').count(), 4, 'BerichtKit Schritt 4: keine neuen Haken');
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Im Bericht.*ursprünglichen Datum.*als Rückstellprobe aufbewahrt/s);
+    // 0.50.2 (LagerKit 0.3.1): Probenahme bei mehreren Terminen (Schritt 2) und die 14-Tage-Zeile samt Frage (Schritt 9), ohne neue Haken
+    assert.match(await page.locator('label[for="lg2c"]').textContent(), /vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute, ab LagerKit 0\.3\.1/);
+    assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /seit … in LabelKit übernommen, aber noch kein Laborauftrag.*nach 14 Tagen.*Laborauftrag gespeichert\?/s);
     assert.equal(await page.locator('nav a[href="#app-lagerkit"]').getAttribute('aria-current'), 'page');
     await page.locator('#app-lagerkit .schritte [data-geh="5"]').click();
     const lgq = page.locator('[data-quiz="lg-scan"]'); await lgq.locator('[data-a="1"]').click(); assert.match(await lgq.locator('.antwort').innerText(), /Richtig\. Ohne „Proben hier einräumen“/);
