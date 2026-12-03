@@ -92,6 +92,12 @@ const root = path.join(__dirname, '..');
       assert.ok(!/100\s*%|Ränder|Kopf- und Fußzeilen/.test(tipp), 'Rolle: Direktdruck-Einstellungen erst nach dem Versuch am Drucker');
     assert.equal(await rolleDruck.locator('a').getAttribute('href'), '../labelkit/docs/rolle-testetiketten/Pruefetikett_Rolle_50x30.html');
     assert.equal(await page.locator('#app-labelkit [data-schritt="7"] input[type=checkbox]').count(), 5, 'LabelKit Schritt 7: keine neuen Haken (Rolle)');
+    // 0.49.2 (PlanKit 2.8.0): Tipp „Plan schon gezeichnet, Ergebnisse kommen später“ in PlanKit Schritt 5, ohne neue Haken;
+    // Station 6 der Nebentour „Zweiter Ortstermin“ bleibt (neue Proben → dort weiter „Neuerer Laborstand …“ / „Proben übernehmen …“)
+    assert.match(await page.locator('#app-plankit [data-schritt="5"] #pk-ergebnisse-spaeter').textContent(), /Plan schon gezeichnet, Ergebnisse kommen später.*ab PlanKit 2\.8\.0.*„Ergebnisse sind da – 3 gesetzte Punkte können jetzt eingefärbt werden\.“.*„Ergebnisse an die Punkte übernehmen →“.*„Werte an 3 Punkte übernehmen“.*Punkte bleiben, wo sie sind.*in ③ neu ausgeben/s);
+    assert.equal(await page.locator('#app-plankit [data-schritt="5"] input[type=checkbox]').count(), 4, 'PlanKit Schritt 5: keine neuen Haken');
+    assert.match(await page.locator('label[for="b7b"]').textContent(), /Ergebnisse an die Punkte übernehmen →.*Werte an … Punkte übernehmen.*Alle Konflikte: Aktualisieren.*in ③ neu ausgeben/s);
+    assert.match(await page.locator('label[for="uz7a"]').textContent(), /Neuerer Laborstand in ResultKit.*„Proben übernehmen …“/s);
     // 0.42.0 (BerichtKit 1.29.0): Tipp „Probe aus dem Lager“ im Kapitel BerichtKit, Satz „Im Bericht …“ in LagerKit Schritt 9 – ohne neue Haken
     assert.match(await page.locator('#app-berichtkit [data-schritt="4"]').textContent(), /Probe aus dem Lager.*als Rückstellprobe aufbewahrt und am 29\.11\.2026 zur Untersuchung an das Labor gegeben.*keine Probenahme/s);
     assert.equal(await page.locator('#app-berichtkit [data-schritt="4"] input[type=checkbox]').count(), 4, 'BerichtKit Schritt 4: keine neuen Haken');
