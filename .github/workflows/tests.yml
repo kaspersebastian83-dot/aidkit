@@ -43,6 +43,10 @@ jobs:
         env:
           BESCHREIBUNG_PFLICHT: '1'
           LABELKIT_PFLICHT: '1'
+      - name: Laborauftrag je Probe wie LabelKit (Nachauftrag, Liste neu aufgebaut)
+        run: node tests/auftrag-labelkit.cjs
+        env:
+          LABELKIT_PFLICHT: '1'
       - name: Install Playwright (pinned, not part of the repository)
         run: |
           npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1
@@ -59,8 +63,11 @@ jobs:
         run: |
           git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/aufwandkit.git ../aufwandkit 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/aufwandkit.git ../aufwandkit
           git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/buerokit.git ../buerokit 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/buerokit.git ../buerokit
-      - name: Lernen durch Machen und Nebentour BelegKit mit Projektzentrale, LabelKit, ResultKit, BelegKit und BüroKit
+      - name: FotoKit daneben holen (Nebentour „Zweiter Ortstermin“)
+        run: git clone --quiet --depth 1 --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" https://github.com/kaspersebastian83-dot/Bildumbenenner.git ../bildumbenenner 2>/dev/null || git clone --quiet --depth 1 https://github.com/kaspersebastian83-dot/Bildumbenenner.git ../bildumbenenner
+      - name: Lernen durch Machen, Nebentouren BelegKit und Zweiter Ortstermin mit Projektzentrale, LabelKit, ResultKit, FotoKit, BelegKit und BüroKit
         run: node tests/uebung-browser.cjs chromium
         env:
           UEBUNG_PFLICHT: '1'
           RESULTKIT_PFLICHT: '1'
+          FOTOKIT_PFLICHT: '1'

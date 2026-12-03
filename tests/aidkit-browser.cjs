@@ -379,6 +379,48 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#uebung-beleg .schritt:visible').count(), 6, 'Druck: alle sechs Schritte');
     assert.equal(await page.locator('#ueb-beleg-projekt').isVisible(), false, 'Druck: ohne Projektzeile');
     await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    // 0.49.0: Nebentour „Zweiter Ortstermin“ (#uebung-termin2) – ohne Übung: Kapitel per Adresse, elf Schritte, eigene Haken (uz…, getrennt
+    // von #uebung und #uebung-beleg), Projektzeile, Knöpfe ohne Projekt, Bericht-2-Knopf ohne Übung, Verweise aus Menü, Start, Kernweg Schritt 10
+    // und BelegKit-Übung Schritt 6; 390 px; Druck nur das Kapitel. (Mit Übung und echten Apps: tests/uebung-browser.cjs, Abschnitt 4c)
+    await page.goto(base + '#uebung-termin2');
+    assert.equal(await page.locator('#uebung-termin2').isVisible(), true, '#uebung-termin2 über die Adresse');
+    assert.equal(await page.title(), 'Zweiter Ortstermin: Nachauftrag und 2. Mitteilung · AidKit · Spektron');
+    assert.equal(await page.locator('nav a[href="#uebung-termin2"]').getAttribute('aria-current'), 'page');
+    assert.deepEqual(await page.locator('nav a').evaluateAll(as => as.map(a => a.getAttribute('href')).slice(2, 5)), ['#uebung', '#uebung-beleg', '#uebung-termin2'], 'Menü: unter „Abläufe“');
+    assert.deepEqual(await page.locator('#uebung-termin2 .schritte button').allInnerTexts().then(t => t.map(x => x.replace(/^\D*\d+\s*·?\s*/, '').replace(/\s*✓$/, '').trim())),
+      ['Start', 'Termin', 'Fotos', 'Nachauftrag', 'Labor', 'ResultKit', 'Plan', '2. Mitteilung', 'Bericht', 'Büro', 'Geschafft']);
+    await page.waitForFunction(() => document.getElementById('ueb-termin2-projekt').dataset.stand);
+    assert.equal(await page.locator('#ueb-termin2-projekt').getAttribute('data-stand'), 'keinArchiv');
+    assert.equal(await page.locator('#ueb-termin2-projekt-text a[href="#uebung"]').count(), 1, 'ohne Übung: Verweis auf den großen Übungsfall');
+    assert.deepEqual(await page.locator('#uebung-termin2 a.app-oeffnen').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href') + ' ' + a.target))].sort()),
+      ['../Bildumbenenner/ bildumbenenner', '../Probenplan/ plankit', '../Projektzentrale/ projektzentrale', '../aufwandkit/ aufwandkit', '../berichtkit/ berichtkit', '../buerokit/ buerokit', '../labelkit/ labelkit', '../resultkit/ resultkit'], 'ohne Übung: Knöpfe ohne Projekt');
+    assert.equal(await page.locator('#uebung-termin2 input[type=checkbox]').count(), 30, 'Haken im Kapitel');
+    assert.deepEqual(await page.locator('#uebung-termin2 input[type=checkbox]').evaluateAll(cs => cs.filter(c => !/^uz\d+[a-z]$/.test(c.id)).map(c => c.id)), [], 'Haken uz1a …');
+    assert.equal(await page.locator('[id^="uz"]').evaluateAll(es => es.filter(e => !e.closest('#uebung-termin2')).length), 0, 'Präfix „uz“ nur im neuen Kapitel');
+    assert.equal(await page.locator('#uebung-termin2 [data-ueb-warn]:visible').count(), 0, 'ohne Übung keine gelbe Zeile');
+    await page.locator('#uebung-termin2 .schritte [data-geh="5"]').click();
+    assert.equal(await page.locator('#ueb-bericht2-knopf', { hasText: 'Übungs-Prüfbericht 2 herunterladen' }).isDisabled(), true, 'ohne Übung kein Bericht 2');
+    await page.locator('#uebung-termin2 .schritte [data-geh="4"]').click();
+    for (const cb of await page.locator('#uebung-termin2 .schritt.aktiv .check input').all()) await cb.check();
+    assert.match(await page.locator('#uebung-termin2 .schritte button').nth(3).innerText(), /✓/);
+    assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('aidkit-uebung-termin2-haken')))).sort(), ['uz4a', 'uz4b', 'uz4c', 'uz4d']);
+    assert.deepEqual(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('aidkit-uebung-beleg-haken')))).sort(), ['ub3a', 'ub3b', 'ub3c', 'ub3d'], 'Haken der BelegKit-Übung unberührt');
+    const rot = await page.locator('#uebung-termin2 .ueb-rot').allInnerTexts();
+    assert.ok(rot.some(t => /nie ins Eurofins-Portal/.test(t)) && rot.some(t => /nie in MOS'aik einfügen/.test(t)), 'rote Kästen: Eurofins-Portal und MOS\'aik');
+    await page.goto(base + '#uebung'); await page.locator('#uebung .schritte [data-geh="10"]').click();
+    assert.equal(await page.locator('#uebung .schritt.aktiv a[href="#uebung-termin2"]').count(), 1, 'Kernweg Schritt 10 verweist');
+    await page.goto(base + '#uebung-beleg'); await page.locator('#uebung-beleg .schritte [data-geh="6"]').click();
+    assert.equal(await page.locator('#uebung-beleg .schritt.aktiv a[href="#uebung-termin2"]').count(), 1, 'BelegKit-Übung Schritt 6 verweist');
+    await page.goto(base + '#start'); assert.ok(await page.locator('#start a[href="#uebung-termin2"]').count() >= 1, 'Startseite verweist');
+    await page.setViewportSize({ width: 390, height: 800 });
+    for (let n = 1; n <= 11; n++){ await page.goto(base + '#uebung-termin2'); await page.locator(`#uebung-termin2 .schritte [data-geh="${n}"]`).click(); await page.waitForTimeout(50);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Zweiter Ortstermin Schritt ${n}: kein waagerechtes Scrollen bei 390 px`); }
+    await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(base + '#uebung-termin2');
+    await page.evaluate(() => { document.body.dataset.druck = '1'; document.getElementById('uebung-termin2').classList.add('druckziel'); }); await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('#uebung').isVisible(), false, 'Druck: nur das Kapitel');
+    assert.equal(await page.locator('#uebung-termin2 .schritt:visible').count(), 11, 'Druck: alle elf Schritte');
+    assert.equal(await page.locator('#ueb-termin2-projekt').isVisible(), false, 'Druck: ohne Projektzeile');
+    await page.emulateMedia({ media: 'screen' }); await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     // Rückmeldung: Links auf der Startseite und im Brandschaden-Ablauf, Programm + Version vorbelegt, eigenes Fenster
     await page.goto(base + '#start');
     const rm = await page.locator('a.rueckmeldung').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.target, a.rel]));
@@ -387,6 +429,6 @@ const root = path.join(__dirname, '..');
     for (const [href, target, rel] of rm) { assert.equal(href, `../rueckmeldung/?app=handbuch&version=${ver}`); assert.equal(target, 'rueckmeldung'); assert.equal(rel, 'noopener'); }
 
     assert.deepEqual(errors, []);
-    console.log(`OK ${name}: Kapitel, ID-Baukasten, Prüfung, Raumsuche, Bohrkern-Ablauf, Brandschaden, Lernen durch Machen, Abrechnung mit BelegKit, Checkliste Ortstermin, Aufbau Gutachten, 390 px`);
+    console.log(`OK ${name}: Kapitel, ID-Baukasten, Prüfung, Raumsuche, Bohrkern-Ablauf, Brandschaden, Lernen durch Machen, Abrechnung mit BelegKit, Zweiter Ortstermin, Checkliste Ortstermin, Aufbau Gutachten, 390 px`);
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

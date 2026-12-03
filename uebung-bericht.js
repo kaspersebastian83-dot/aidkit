@@ -19,6 +19,7 @@ const PAK = 'Summe 16 EPA-PAK exkl. BG', BAP = 'Benzo[a]pyren', CL = 'Chlorid', 
 const UEBERGABE_ANLAESSE = new Set(['Kopieren', 'Laborübergabe', 'Laborübergabe (Drucken)', 'Abschluss', 'Bestand', 'Nachauftrag']);
 const LISTEN = [['proben', 'PAK'], ['chloridProben', 'Chlorid'], ['asbestProben', 'Asbest'], ['sonstigeProben', 'Sonstige']];
 const FEHLT_AUFTRAG = 'Erst in LabelKit „Laborauftrag speichern →“ – dann gibt es etwas, worauf das Labor antworten kann.';
+const FEHLT_NACHAUFTRAG = 'Erst in LabelKit den Nachauftrag speichern („Laborauftrag speichern →“ mit „Nachauftrag: nur die … neuen“) – dann gibt es etwas, worauf das Labor antworten kann.';
 
 /* ===== Kopie aus ResultKit src/labelkit.ts (str, description) – nur ohne Typangaben. Gleich halten; Test vergleicht beide. ===== */
 const str=(v)=>v===undefined||v===null?'':String(v).replace(/\s+/g,' ').trim();
@@ -41,15 +42,41 @@ function isoDatum(v){
 const deDatum = iso => iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '';
 const plusTag = iso => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 
-/** Proben, die beim Labor sind: aktiv (nicht storniert), mit Nummer, Nummer durch eine Übergabe fest. Sonstige Proben bekommen keinen Wert. */
-function probenAusLabelKit(daten){
+/** Laborauftrag einer Probe nach der Regel von LabelKit (ab 5.5.0, Nachauftrag): Merkmal „aN“ an der Probe gilt nur mit fester Nummer UND
+    wenn die Nummer in der Liste dieses Auftrags steht (auftrag1.proben bzw. weitereAuftraege[].proben). → N oder 0 (kein gültiges Merkmal). */
+/** Laboraufträge wie LabelKit sie nach dem Laden kennt (5.5.0, Block „NACHAUFTRAG“: auftraegeAnwenden + auftraegePruefen): auftrag1 und
+    weitereAuftraege aus der Datei; fehlt ein Eintrag (ein älteres LabelKit-Fenster hat gespeichert), aus den Merkmalen der Proben mit fester
+    Nummer neu aufgebaut. Ergebnis: Kennung („a1“, „a2“ …) → Probennummern oder null (keine Liste). Verglichen in tests/auftrag-labelkit.cjs. */
+const auftragNr = id => { const m = /^a(\d+)$/.exec(String(id || '')); return m ? Number(m[1]) : 0; };
+const nrIstFest = p => !!(p && (p.nrFest || p.storniert));
+function auftragsListen(daten){
+  const d = daten && typeof daten === 'object' ? daten : {};
+  let weitere = Array.isArray(d.weitereAuftraege) ? d.weitereAuftraege.filter(a => a && auftragNr(a.id)).map(a => ({ id: a.id, proben: Array.isArray(a.proben) ? a.proben.map(Number) : [] })) : null;
+  let a1 = d.auftrag1 && typeof d.auftrag1 === 'object' ? { proben: Array.isArray(d.auftrag1.proben) ? d.auftrag1.proben.map(Number) : null } : null;
+  const alle = LISTEN.flatMap(([k]) => Array.isArray(d[k]) ? d[k] : []).filter(p => p && typeof p === 'object');
+  const je = new Map(); for (const p of alle) if (auftragNr(p.auftrag) && nrIstFest(p)){ if (!je.has(p.auftrag)) je.set(p.auftrag, []); je.get(p.auftrag).push(Number(p._nr)); }
+  if (je.has('a1') && !a1) a1 = { proben: je.get('a1').sort((x, y) => x - y) };
+  for (const [id, nrs] of je){ if (id === 'a1' || (weitere || []).some(a => a.id === id)) continue; (weitere = weitere || []).push({ id, proben: nrs.sort((x, y) => x - y) }); }
+  return id => { if (id === 'a1') return a1 && a1.proben ? a1.proben : null; const e = (weitere || []).find(a => a.id === id); return e ? e.proben : null; };
+}
+/** Auftragsnummer einer Probe nach LabelKits Regel (auftragMerkmalGilt): Merkmal „aN“, feste Nummer, Nummer in der Liste von Auftrag N – sonst 0. */
+function auftragVon(daten, p, liste){
+  if (!p || !auftragNr(p.auftrag) || !nrIstFest(p)) return 0;
+  const l = (liste || auftragsListen(daten))(p.auftrag);
+  return l && l.includes(Number(p._nr)) ? auftragNr(p.auftrag) : 0;
+}
+/** Proben, die beim Labor sind: aktiv (nicht storniert), mit Nummer, Nummer durch eine Übergabe fest. Sonstige Proben bekommen keinen Wert.
+    auftrag (ab 0.49.0, Nebentour „Zweiter Ortstermin“): 1 = nur Auftrag 1 (Proben ohne gültiges Merkmal oder mit „a1“) – nach einem Nachauftrag
+    also wieder genau die Proben des ersten Laborauftrags; 2, 3 … = nur die Proben mit gültigem Merkmal dieses Auftrags; ohne = alle (wie 0.48). */
+function probenAusLabelKit(daten, auftrag){
   const aus = { proben: [], sonstige: [], nichtBeimLabor: [] };
   if (!daten || typeof daten !== 'object') return aus;
-  const gesehen = new Set();
+  const gesehen = new Set(), listen = auftrag ? auftragsListen(daten) : null;
   for (const [liste, typ] of LISTEN) for (const p of Array.isArray(daten[liste]) ? daten[liste] : []){
     if (!p || typeof p !== 'object' || p.storniert) continue;
     const nr = nrVon(p); if (!nr || gesehen.has(nr)) continue;
     if (!beimLabor(p)){ aus.nichtBeimLabor.push(nr); continue; }
+    if (auftrag){ const a = auftragVon(daten, p, listen); if (auftrag === 1 ? a > 1 : a !== auftrag){ (aus.andererAuftrag = aus.andererAuftrag || []).push(nr); continue; } }
     gesehen.add(nr);
     if (typ === 'Sonstige'){ aus.sonstige.push(nr); continue; }
     aus.proben.push({ nr, typ, ref: 'Probe ' + nr, desc: description(p).slice(0, 500), art: p.matrix === 'Wischprobe' ? 'Wischprobe' : 'Material', datum: isoDatum(p.datum), raum: str(p.z2) });
@@ -67,10 +94,17 @@ const STELLEN = [
   { id: 'wohnzimmer', name: 'Wohnzimmer', passt: r => /wohnzimmer/i.test(r), pak: ['3,1', '< 0,5'], cl: '1,4' },
 ];
 const UNAUFFAELLIG = { id: 'unbekannt', name: 'andere Stelle (unauffällig)', pak: ['3,1', '< 0,5'], cl: '1,4' };
-function stelle(raum){ return STELLEN.find(s => s.passt(nfc(raum))) || UNAUFFAELLIG; }
+/** Bericht 2 – Freimessung nach der Sanierung (Plan „spektron-tour-ortstermin2-plan.md“, Abschnitt 2): alle Werte unter Referenzwert bzw. unterhalb. */
+const STELLEN_FREIMESSUNG = [
+  { id: 'kueche-decke', name: 'Küche Decke (gereinigt)', passt: r => /küche/i.test(r) && /decke/i.test(r), pak: ['2,4', '< 0,5'], cl: '1,1' },
+  { id: 'kueche', name: 'Küche (gereinigt)', passt: r => /küche/i.test(r), pak: ['1,8', '< 0,5'], cl: '0,8' },
+  { id: 'flur', name: 'Flur (gereinigt)', passt: r => /flur/i.test(r), pak: ['< 0,5', '< 0,5'], cl: '0,6' },
+];
+const UNAUFFAELLIG_FREIMESSUNG = { id: 'unbekannt', name: 'andere Stelle (unauffällig)', pak: ['< 0,5', '< 0,5'], cl: '0,6' };
+function stelle(raum, freimessung){ return (freimessung ? STELLEN_FREIMESSUNG : STELLEN).find(s => s.passt(nfc(raum))) || (freimessung ? UNAUFFAELLIG_FREIMESSUNG : UNAUFFAELLIG); }
 /** Messwerte einer Probe: [{p, r, u, loq, gruppe}] */
 function werte(probe){
-  const s = stelle(probe.raum);
+  const s = stelle(probe.raum, probe.freimessung);
   if (probe.typ === 'PAK') return [{ p: PAK, r: s.pak[0], u: U_PAK, loq: '0,5' }, { p: BAP, r: s.pak[1], u: U_PAK, loq: '0,5' }];
   if (probe.typ === 'Chlorid') return [{ p: CL, r: s.cl, u: U_CL, loq: '0,1' }];
   if (probe.typ === 'Asbest') return [{ p: 'Asbestart', r: 'Kein Asbest nachgewiesen', u: '', gruppe: 'Asbest nach VDI 3866 Blatt 5 Anhang B [NWG 0,001 %]' }];
@@ -122,7 +156,7 @@ function seitenBauen(b){
   text(s, LABOR, 30, 70, 16, 'fett'); text(s, 'Prüfbericht', 30, 92, 12);
   [['Prüfberichtsnummer', b.code], ['Ihre Auftragsreferenz', b.referenz], ['Anzahl Proben', String(b.proben.length)], ['Probenart', [...new Set(b.proben.map(p => p.art))].join(', ')],
     ['Probenahmezeitraum', b.zeitraum], ['Datum', deDatum(b.heute)]].forEach(([k, v], i) => { text(s, k, 30, 130 + i * 22); text(s, v, 240, 130 + i * 22); });
-  ['Dieser Bericht ist erfunden. Er gehört zur Übung „Lernen durch Machen“ im Spektron-Handbuch', 'und dient nur dazu, den Import in ResultKit zu üben. Die Werte sind ausgedacht;',
+  [`Dieser Bericht ist erfunden. Er gehört zur Übung „${b.uebung || 'Lernen durch Machen'}“ im Spektron-Handbuch`, 'und dient nur dazu, den Import in ResultKit zu üben. Die Werte sind ausgedacht;',
     'kein Labor hat die Proben untersucht. Nicht an Kunden, Labor oder Büro weitergeben.'].forEach((z, i) => text(s, z, 30, 300 + i * 14, 9));
   // Ergebnistabelle: je Seite vier Proben nebeneinander (Probenreferenz, Datum, Labor-Nr., darunter die Werte)
   for (let start = 0; start < b.proben.length; start += 4){
@@ -169,7 +203,7 @@ function bauePdf(b){
   return { bytes, seiten: seiten.length, fehlt };
 }
 
-/** Prüfbericht aus der LabelKit-Datei (Text oder Objekt). heute = „JJJJ-MM-TT“.
+/** Prüfbericht aus der LabelKit-Datei (Text oder Objekt). heute = „JJJJ-MM-TT“; auftrag = 1, 2 … (ab 0.49.0; ohne = alle Proben wie bis 0.48).
     → { ok:false, grund } oder { ok:true, name, code, referenz, xml, pdf (Uint8Array), seiten, proben, unbekannt:[„Probe n“], sonstige:[n], nichtBeimLabor:[n] } */
 function bericht(labelkit, optionen){
   const o = optionen || {};
@@ -177,17 +211,19 @@ function bericht(labelkit, optionen){
   if (typeof labelkit === 'string'){ try{ daten = JSON.parse(labelkit); }catch(e){ return { ok: false, grund: 'Die LabelKit-Datei des Übungsprojekts ist nicht lesbar.' }; } }
   const nr = projektNr(daten, o.projektName);
   if (!nr) return { ok: false, grund: 'Das ist kein Übungsprojekt (Projektnummer 26.99…).' };
-  const a = probenAusLabelKit(daten);
-  if (!a.proben.length) return { ok: false, grund: FEHLT_AUFTRAG, sonstige: a.sonstige, nichtBeimLabor: a.nichtBeimLabor };
-  const nn = nr.slice(-2), code = `AR-UEBUNG-00${nn}-01`, heute = /^\d{4}-\d{2}-\d{2}$/.test(o.heute || '') ? o.heute : new Date().toISOString().slice(0, 10);
+  const auftrag = Number.isSafeInteger(o.auftrag) && o.auftrag > 0 ? o.auftrag : 0, a = probenAusLabelKit(daten, auftrag);
+  if (auftrag > 1) a.proben.forEach(p => { p.freimessung = true; });
+  if (!a.proben.length) return { ok: false, grund: auftrag > 1 ? FEHLT_NACHAUFTRAG : FEHLT_AUFTRAG, sonstige: a.sonstige, nichtBeimLabor: a.nichtBeimLabor };
+  const nn = nr.slice(-2), code = `AR-UEBUNG-00${nn}-${String(auftrag || 1).padStart(2, '0')}`, heute = /^\d{4}-\d{2}-\d{2}$/.test(o.heute || '') ? o.heute : new Date().toISOString().slice(0, 10);
   const tage = [...new Set(a.proben.map(p => p.datum).filter(Boolean))].sort();
-  const b = { nn, code, referenz: `${nr} ÜBUNG Musterstraße`, heute, proben: a.proben, zeitraum: tage.length ? deDatum(tage[0]) + (tage.length > 1 ? ' - ' + deDatum(tage[tage.length - 1]) : '') : '' };
+  const b = { nn, code, uebung: auftrag > 1 ? 'Zweiter Ortstermin' : '', referenz: `${nr} ÜBUNG Musterstraße`, heute, proben: a.proben, zeitraum: tage.length ? deDatum(tage[0]) + (tage.length > 1 ? ' - ' + deDatum(tage[tage.length - 1]) : '') : '' };
   const pdf = bauePdf(b);
   return { ok: true, name: code, code, referenz: b.referenz, xml: baueXml(b), pdf: pdf.bytes, seiten: pdf.seiten, zeichenFehlen: pdf.fehlt,
-    proben: a.proben.length, unbekannt: a.proben.filter(p => stelle(p.raum) === UNAUFFAELLIG).map(p => p.ref), sonstige: a.sonstige, nichtBeimLabor: a.nichtBeimLabor };
+    proben: a.proben.length, auftrag: auftrag || 1, andererAuftrag: a.andererAuftrag || [],
+    unbekannt: a.proben.filter(p => [UNAUFFAELLIG, UNAUFFAELLIG_FREIMESSUNG].includes(stelle(p.raum, p.freimessung))).map(p => p.ref), sonstige: a.sonstige, nichtBeimLabor: a.nichtBeimLabor };
 }
 
-const api = Object.freeze({ LABOR, KENNZEILE, FEHLT_AUFTRAG, UEBERGABE_ANLAESSE, STELLEN, UNAUFFAELLIG, description, str, isoDatum, probenAusLabelKit, stelle, werte, projektNr, laborNr, winAnsi, seitenBauen, bericht });
+const api = Object.freeze({ LABOR, KENNZEILE, FEHLT_AUFTRAG, FEHLT_NACHAUFTRAG, UEBERGABE_ANLAESSE, STELLEN, UNAUFFAELLIG, STELLEN_FREIMESSUNG, auftragVon, auftragsListen, description, str, isoDatum, probenAusLabelKit, stelle, werte, projektNr, laborNr, winAnsi, seitenBauen, bericht });
 root.UebungBericht = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

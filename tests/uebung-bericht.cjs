@@ -4,6 +4,8 @@
 //  - aus einer echten LabelKit-Datei (tests/fixtures/uebung-labelkit-station2.json, von LabelKit 5.6.4 nach Station 2 geschrieben, erfundene Daten):
 //    11 Proben, Werte und Einheiten je Stelle wie im Plan, Labor-Nr. nur Ziffern, Kennzeile auf jeder PDF-Seite, kein „Eurofins“ in XML und PDF
 //  - ohne Laborauftrag: kein Bericht, Satz „Erst in LabelKit …“; unbekannte Stelle → unauffällige Werte
+//  - 0.49.0: aus einer echten LabelKit-Datei nach dem Nachauftrag (tests/fixtures/uebung-labelkit-nachauftrag.json, LabelKit 5.7.1): Bericht 2 nur
+//    Auftrag 2 (-02, Freimessung), Kernweg-Bericht danach byte-gleich wie vorher (nur Auftrag 1); ohne Nachauftrag der Satz „Erst in LabelKit den Nachauftrag …“
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const U = require('../uebung-bericht.js');
 const fixture = fs.readFileSync(path.join(__dirname, 'fixtures', 'uebung-labelkit-station2.json'), 'utf8');
@@ -107,5 +109,47 @@ ok('nur Proben beim Labor; storniert, Sonstige und unbekannte Stellen', () => {
   assert.equal(r.proben, 11, '11 − storniert P2 + Nachauftrag P12'); assert.deepEqual(r.unbekannt, ['Probe 12']); assert.deepEqual(r.nichtBeimLabor, [13]); assert.deepEqual(r.sonstige, [14]);
   assert.doesNotMatch(r.xml, /<e:Description>Probe 2</); assert.match(r.xml, /<e:Description>Probe 12<[\s\S]*?<e:Result>3,1</, 'unbekannte Stelle: unauffällige Werte');
   assert.equal(U.stelle('EG Küche Referenz unbelastet').id, 'referenz', 'Referenz geht vor Küche');
+});
+// ---- 0.49.0: Nebentour „Zweiter Ortstermin“ – echte LabelKit-Datei nach dem Nachauftrag (LabelKit 5.7.1, in tests/uebung-browser.cjs mit
+//      FIXTURE_NACHAUFTRAG=… geschrieben, erfundene Daten): Auftrag 1 = P1–P11, Auftrag 2 = P12–P17 vom zweiten Termin ----
+const nach = fs.readFileSync(path.join(__dirname, 'fixtures', 'uebung-labelkit-nachauftrag.json'), 'utf8'), PN = '26.9901 ÜBUNG Musterstraße Musterstadt Ric';
+const nrn = x => [...x.matchAll(/<e:Description>Probe (\d+)</g)].map(m => +m[1]);
+ok('Bericht 2: nur Auftrag 2, Nummer -02, Werte der Freimessung, „Zweiter Ortstermin“ auf dem Deckblatt', () => {
+  const r = U.bericht(nach, { projektName: PN, heute: '2026-12-02', auftrag: 2 });
+  assert.equal(r.ok, true); assert.equal(r.name, 'AR-UEBUNG-0001-02'); assert.equal(r.auftrag, 2); assert.equal(r.proben, 6);
+  assert.deepEqual(nrn(r.xml), [12, 13, 14, 15, 16, 17]); assert.deepEqual(r.andererAuftrag, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  const wert = (s, t) => (new RegExp(`<e:${t}>([^<]*)</e:${t}>`).exec(s) || [])[1];
+  const probe = nr => [...r.xml.matchAll(/<e:SamplePartner>([\s\S]*?)<\/e:SamplePartner>/g)].map(m => m[1]).find(x => wert(x, 'Description') === 'Probe ' + nr);
+  const zeilen = nr => [...probe(nr).matchAll(/<e:AnalyticalReportLine>([\s\S]*?)<\/e:AnalyticalReportLine>/g)].map(m => wert(m[1], 'Result').replace(/&lt;/g, '<'));
+  for (const nr of [12, 13, 14, 15, 16, 17]) assert.equal(wert(probe(nr), 'SamplingDate'), '2026-12-02T12:00:00Z', 'Datum des zweiten Termins: Probe ' + nr);
+  assert.deepEqual(zeilen(12).slice(0, 2), ['2,4', '< 0,5'], 'Küche Decke gereinigt: PAK'); assert.deepEqual(zeilen(15), ['1,1'], 'Küche Decke gereinigt: Chlorid');
+  assert.deepEqual(zeilen(13).slice(0, 2), ['1,8', '< 0,5']); assert.deepEqual(zeilen(16), ['0,8']);
+  assert.deepEqual(zeilen(14).slice(0, 2), ['< 0,5', '< 0,5'], 'Flur gereinigt'); assert.deepEqual(zeilen(17), ['0,6']);
+  const seiten = pdfSeiten(r.pdf); assert.ok(seiten[0].includes('AR-UEBUNG-0001-02') && seiten[0].includes('Zweiter Ortstermin'), 'Deckblatt');
+  for (const t of seiten) assert.ok(t.startsWith(win(U.KENNZEILE)), 'Kennzeile auf jeder Seite');
+  assert.doesNotMatch(r.xml + latin1(r.pdf), /eurofins/i);
+});
+ok('Kernweg nach dem Nachauftrag: weiter nur Auftrag 1 (-01, 11 Proben), Bericht gleich wie vorher', () => {
+  const r = U.bericht(nach, { projektName: PN, heute: '2026-12-02', auftrag: 1 }), vorher = U.bericht(fixture, { projektName: PN, heute: '2026-12-02', auftrag: 1 });
+  assert.equal(r.name, 'AR-UEBUNG-0001-01'); assert.equal(r.proben, 11); assert.deepEqual(nrn(r.xml), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(r.andererAuftrag, [12, 13, 14, 15, 16, 17]); assert.doesNotMatch(latin1(r.pdf), /Zweiter Ortstermin/);
+  assert.equal(r.xml, vorher.xml, 'XML Zeichen für Zeichen wie vor dem Nachauftrag');
+  assert.deepEqual(Buffer.from(r.pdf), Buffer.from(vorher.pdf), 'PDF byte-gleich wie vor dem Nachauftrag');
+  assert.equal(U.bericht(fixture, { projektName: PN, heute: '2026-12-02' }).xml, vorher.xml, 'ohne Option wie 0.48 (vor dem Nachauftrag)');
+});
+ok('Bericht 2 ohne Nachauftrag: kein Bericht, Satz „Erst in LabelKit den Nachauftrag speichern …“', () => {
+  const r = U.bericht(fixture, { projektName: PN, auftrag: 2 }); assert.equal(r.ok, false); assert.equal(r.grund, U.FEHLT_NACHAUFTRAG);
+  assert.match(U.FEHLT_NACHAUFTRAG, /^Erst in LabelKit den Nachauftrag speichern \(„Laborauftrag speichern →“ mit „Nachauftrag: nur die … neuen“\)/);
+  // Liste fehlt (älteres LabelKit-Fenster hat gespeichert): wie LabelKit aus den Merkmalen neu aufgebaut – Bericht 2 bleibt bei P12–P17
+  const d = JSON.parse(nach); delete d.weitereAuftraege; delete d.auftrag1;
+  assert.deepEqual(nrn(U.bericht(d, { projektName: PN, heute: '2026-12-02', auftrag: 2 }).xml), [12, 13, 14, 15, 16, 17], 'Liste fehlt: aufgebaut');
+  assert.equal(U.bericht(d, { projektName: PN, auftrag: 1 }).proben, 11, 'Liste fehlt: Kernweg weiter 11');
+  // Liste da, aber leer: Merkmal „a2“ gilt nicht (Nummer nicht in der Liste) – zählt zu Auftrag 1, Bericht 2 hat nichts
+  const f = JSON.parse(nach); f.weitereAuftraege[0].proben = [];
+  assert.equal(U.bericht(f, { projektName: PN, auftrag: 2 }).grund, U.FEHLT_NACHAUFTRAG);
+  assert.equal(U.bericht(f, { projektName: PN, auftrag: 1 }).proben, 17, 'ungültiges Merkmal: zählt zu Auftrag 1');
+  const e = JSON.parse(nach); delete e.proben.find(p => p._nr === 12).nrFest;   // ohne feste Nummer: nicht beim Labor
+  const r2 = U.bericht(e, { projektName: PN, auftrag: 2 }); assert.equal(r2.proben, 5); assert.deepEqual(r2.nichtBeimLabor, [12]);
+  assert.equal(U.auftragVon(JSON.parse(nach), { auftrag: 'a2', _nr: 99, nrFest: { anlass: 'Abschluss' } }), 0, 'Nummer nicht im Auftrag');
 });
 console.log(`OK Übungs-Prüfbericht: ${n} Fälle`);
