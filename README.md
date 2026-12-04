@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.50.4** – BüroKit 1.13.1 (PR buerokit#21): Kapitel **Übergabe ans Büro**, Schritt 3, und **BüroKit Schritt für Schritt**, Schritt 3 – angehängt wird die PDF („Bericht (PDF)“ → „Pfad kopieren“), die Word-Datei ist nur zum Nachsehen; Rückfrage bei „Versandt ✓“ ohne bzw. mit älterer PDF. Übungskapitel (Lernen durch Machen, Abrechnung mit BelegKit, Zweiter Ortstermin) – beim Schritt „Übung beenden“ ein Satz: auch BüroKit zeigt das rote Band; Tipp in Station „Übergabe“ mit „PDF-Pfad kopieren“. Kein neuer Haken.
 - **0.50.3** – LabelKit 5.7.3 (PR labelkit#83): Kapitel **LabelKit Schritt für Schritt**, Schritt 6, Tipp – ein Satz zum **„Prüfdatum (Brandgeruch)“**: Tag der Geruchsprüfung, steht so im Bericht, wird nicht mehr von selbst eingetragen (selbst eintragen oder „Heute“). Kein neuer Haken.
 - **0.50.2** – LagerKit 0.3.1 (PR Lagerkit#4): Kapitel **LagerKit Schritt für Schritt**, Schritt 2 – Probenahme bei mehreren Ortsterminen wie in LabelKit (neuester bis heute); Schritt 9, gelber Tipp – neue Zeile „seit … in LabelKit übernommen, aber noch kein Laborauftrag“ (nach 14 Tagen) und die Frage „Laborauftrag gespeichert?“. Kein neuer Haken.
 - **0.50.1** – FotoKit 2.7.2 (PR Bildumbenenner#97): Kapitel **FotoKit**, Schritt 2, Punkt „Mehrere Ortstermine“ um einen Satz ergänzt – liegt ein Termin nur wenige Tage neben dem Ordnerdatum, fragt FotoKit zuerst „Termin 2 war am … – gehören die Fotos dazu?“ („Ja, Termin 2“ statt eines neuen Termins). Kein neuer Haken.
