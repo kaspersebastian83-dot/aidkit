@@ -1777,7 +1777,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="lk6c"><label for="lk6c">Erst wenn alle bewertet haben: <b>„🔓 Ergebnisse aufdecken“</b>.</label></li>
       </ul>
     </div><div>
-      <div class="tipp">Der Blind-Modus ist von Anfang an an. Wer nicht aufdeckt, exportiert „•“ statt der Bewertungen – der Export warnt davor.</div>
+      <div class="tipp">Der Blind-Modus ist von Anfang an an. Wer nicht aufdeckt, exportiert „•“ statt der Bewertungen – der Export warnt davor. Das <b>„Prüfdatum (Brandgeruch)“</b> ist der Tag der Geruchsprüfung und steht so im Bericht – LabelKit trägt es nicht mehr von selbst ein, also selbst eintragen oder „Heute“.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="7" data-titel="Etiketten">
@@ -3256,7 +3256,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.50.2';
+const VERSION = '0.50.3';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
