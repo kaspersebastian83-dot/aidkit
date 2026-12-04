@@ -2083,10 +2083,11 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="pk2a"><label for="pk2a">Auf der Startkarte einen Grundriss aus „Pläne“ antippen oder <b>„Grundriss auswählen“</b> (PDF, Polycam-ZIP, SVG, PNG, JPG).</label></li>
         <li><input type="checkbox" id="pk2b"><label for="pk2b">Mehrseitige PDF: „Diese Seite übernehmen“ oder „Alle Seiten als einzelne Pläne“.</label></li>
         <li><input type="checkbox" id="pk2c"><label for="pk2c">Lageplan mit vielen Gebäuden? Das Angebot <b>„✂ Ausschnitt wählen“</b> nutzen – oder „Ganzen Plan behalten“.</label></li>
-        <li><input type="checkbox" id="pk2d"><label for="pk2d">Kein Plan? <b>„Kein Plan? Skizze zeichnen“</b> und zum Schluss „Skizze fertig“. Raumnamen zu klein? Unter <b>„↖ Auswählen“</b> den Raum antippen und bei <b>„Schrift“</b> eine Größe wählen (automatisch, klein, mittel, groß, sehr groß).</label></li>
+        <li><input type="checkbox" id="pk2d"><label for="pk2d">Kein Plan? <b>„Kein Plan? Skizze zeichnen“</b> und zum Schluss „Skizze fertig“. Raumnamen zu klein? Unter <b>„↖ Auswählen“</b> den Raum antippen und rechts unter „Gewählt“ bei <b>„Schrift“</b> eine Größe wählen (automatisch, klein, mittel, groß, sehr groß).</label></li>
       </ul>
     </div><div>
       <div class="tipp">Polycam-ZIP: möglichst die SVG nehmen. HEIC/HEIF-Bilder bitte zuvor als JPG exportieren.</div>
+      <div class="tipp" id="pk-zeichnen"><b>Beim Zeichnen: Werkzeuge oben, alles andere rechts</b> (ab PlanKit 2.11.0, Skizze und Nachzeichnen): Über dem Plan steht nur eine schmale Zeile mit den Werkzeugen (Raum, Wand, Tür, Fenster, Objekt, Text, Auswählen) und „Skizze fertig ✓“ bzw. „Fertig – jetzt prüfen →“. Alles andere steht <b>rechts in der Spalte</b> „Skizze zeichnen“ bzw. „Plan nachzeichnen“: der Hinweis zum Werkzeug, in der Skizze „☰ Räume aus Liste“ und die Zeichenfläche, beim Nachzeichnen die Anzeige (Plan / Nachzeichnung) und – unter <b>„Gewählt“</b> – die Felder dessen, was du angetippt hast (beim Raum z. B. Name, Schrift, Breite, Tiefe, „Raum löschen“). Die Spalte klappt beim Start auf und danach wieder zurück. Zugeklappt? Am rechten Rand <b>„Skizze ‹“</b> bzw. <b>„Nachzeichnung ‹“</b> antippen – oder mit „↖ Auswählen“ den Raum doppelt antippen. Auf dem Handy bleibt alles wie bisher unter der Werkzeugzeile.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="3" data-titel="Geschosse">
@@ -2101,8 +2102,8 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div><div>
       <div class="tipp achtung">Entzerren entfernt Maßstab und Nordrichtung – danach neu setzen.</div>
       <div class="tipp"><b>Name eines Plans</b> (ab PlanKit 2.7.0): „Termin 20.08.2026“, „alle Termine“ und alles mit „Ergebniskarte“ geht nicht – BerichtKit und die Projektzentrale würden darin einen Ortstermin bzw. eine Ergebniskarte lesen. Ein älterer Plan mit so einem Namen steht gelb mit „bitte umbenennen“; PlanKit benennt nie selbst um. „Termine“, „2. Termin“ oder „Terminal“ sind erlaubt.</div>
-      <div class="tipp"><b>Räume nachzeichnen</b> (Schritt ①, bei Bild- und PDF-Plänen): Räume, Wände, Türen und Fenster über den Plan legen – erst ausrichten, dann nachzeichnen (danach sind Ausrichten und Entzerren gesperrt). Zum Schluss <b>„Nachzeichnung prüfen“</b> mit Kürzel: Erst eine geprüfte Nachzeichnung zeigt <a href="#app-glaskit">GlasKit</a> mit Wänden; ungeprüft bleibt das Geschoss dort flach.</div>
-      <div class="tipp" id="pk-objekt"><b>Geräte und Einbauten einzeichnen</b> (ab PlanKit 2.10.0): In der Skizze und beim Nachzeichnen gibt es das Werkzeug <b>„◫ Objekt“</b> – ein <b>Rechteck</b> oder <b>Rund</b> aufziehen und benennen, z. B. „Notstromaggregat 1“, „Schaltschrank 2“, „Tank“. Ein Kanal oder eine Kabeltrasse ist ein langes, schmales Rechteck. Die Namensliste am Namensfeld schlägt schon benutzte Namen zuerst vor. Unter „↖ Auswählen“: verschieben, Größe am Griff unten rechts, Duplizieren, Löschen. In der <b>Skizze</b> stehen Objekte im Plan und in jeder Ausgabe; beim <b>Nachzeichnen</b> nur am Bildschirm (in ② „Nachgezeichnete Räume zeigen“). Eine Probe auf einem Objekt bekommt ihren Raum wie bisher – nichts vom Objekt. Pläne mit Objekten öffnen nur mit PlanKit 2.10.0 oder neuer: Wer „Bitte PlanKit aktualisieren“ sieht, lädt PlanKit einmal neu.</div>
+      <div class="tipp"><b>Räume nachzeichnen</b> (Schritt ①, bei Bild- und PDF-Plänen): Räume, Wände, Türen und Fenster über den Plan legen – erst ausrichten, dann nachzeichnen (danach sind Ausrichten und Entzerren gesperrt). Zum Schluss <b>„Nachzeichnung prüfen“</b> mit Kürzel: Erst eine geprüfte Nachzeichnung zeigt <a href="#app-glaskit">GlasKit</a> mit Wänden; ungeprüft bleibt das Geschoss dort flach. Liegen Proben ohne Raum in einem nachgezeichneten Raum, erscheint danach rechts oben in der Spalte die Karte „… Raum übernehmen?“ (ab PlanKit 2.11.1; auf dem Handy oben auf dem Plan) – PlanKit übernimmt erst mit „Übernehmen“.</div>
+      <div class="tipp" id="pk-objekt"><b>Geräte und Einbauten einzeichnen</b> (ab PlanKit 2.10.0): In der Skizze und beim Nachzeichnen gibt es das Werkzeug <b>„◫ Objekt“</b> – ein <b>Rechteck</b> oder <b>Rund</b> aufziehen und benennen, z. B. „Notstromaggregat 1“, „Schaltschrank 2“, „Tank“. Ein Kanal oder eine Kabeltrasse ist ein langes, schmales Rechteck. Die Namensliste am Namensfeld schlägt schon benutzte Namen zuerst vor. Unter „↖ Auswählen“: verschieben, Größe am Griff unten rechts; Duplizieren und Löschen rechts unter „Gewählt“. In der <b>Skizze</b> stehen Objekte im Plan und in jeder Ausgabe; beim <b>Nachzeichnen</b> nur am Bildschirm (in ② „Nachgezeichnete Räume zeigen“). Eine Probe auf einem Objekt bekommt ihren Raum wie bisher – nichts vom Objekt. Pläne mit Objekten öffnen nur mit PlanKit 2.10.0 oder neuer: Wer „Bitte PlanKit aktualisieren“ sieht, lädt PlanKit einmal neu.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="4" data-titel="Maßstab">
@@ -3256,7 +3257,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.50.6';
+const VERSION = '0.50.7';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
