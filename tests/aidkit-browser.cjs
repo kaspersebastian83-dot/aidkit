@@ -112,6 +112,9 @@ const root = path.join(__dirname, '..');
     assert.match(await page.locator('label[for="lg2c"]').textContent(), /vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute, ab LagerKit 0\.3\.1/);
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /seit … in LabelKit übernommen, aber noch kein Laborauftrag.*nach 14 Tagen.*Laborauftrag gespeichert\?/s);
     assert.equal(await page.locator('nav a[href="#app-lagerkit"]').getAttribute('aria-current'), 'page');
+    // 0.50.3 (LabelKit 5.7.3): Brandgeruch-Tipp in LabelKit Schritt 6 nennt das Prüfdatum (nicht mehr von selbst eingetragen), ohne neue Haken
+    assert.match(await page.locator('#app-labelkit [data-schritt="6"] .tipp').textContent(), /„Prüfdatum \(Brandgeruch\)“ ist der Tag der Geruchsprüfung und steht so im Bericht – LabelKit trägt es nicht mehr von selbst ein/);
+    assert.equal(await page.locator('#app-labelkit [data-schritt="6"] input[type=checkbox]').count(), 3, 'LabelKit Schritt 6: keine neuen Haken');
     await page.locator('#app-lagerkit .schritte [data-geh="5"]').click();
     const lgq = page.locator('[data-quiz="lg-scan"]'); await lgq.locator('[data-a="1"]').click(); assert.match(await lgq.locator('.antwort').innerText(), /Richtig\. Ohne „Proben hier einräumen“/);
     await lgq.locator('.quiz-weiter').click(); assert.match(await lgq.locator('.zaehler').innerText(), /Frage 2 von 4/);
