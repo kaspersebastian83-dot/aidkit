@@ -811,7 +811,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <p><b>Warum „Abrechnung“ offen bleibt:</b> Zeiten und Abrechnungsstand trägst du in BelegKit ein, und zwar erst, wenn das Büro die PDF erstellt hat. Das übst du in der kleinen Übung <a href="#uebung-beleg">Abrechnung mit BelegKit</a>.</p>
       <p><b>Und wenn ein zweiter Ortstermin kommt</b> – Nachbeprobung, Freimessung, eine 2. Mitteilung? Das übst du in <a href="#uebung-termin2">Zweiter Ortstermin: Nachauftrag und 2. Mitteilung</a>, in derselben Runde.</p>
       <ul class="check">
-        <li><input type="checkbox" id="ue10a"><label for="ue10a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts. Während der Übung zeigt auch BüroKit oben ein rotes Band; ein offenes BüroKit-Fenster danach einmal neu laden.</label></li>
+        <li><input type="checkbox" id="ue10a"><label for="ue10a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts. Während der Übung zeigen auch BüroKit und BelegKit oben ein rotes Band; offene BüroKit- und BelegKit-Fenster danach einmal neu laden. Rückmeldungen (💬 Rückmeldung) erst nach „Übung beenden“ schreiben – vorher landen sie im Übungsordner und kommen nicht an.</label></li>
         <li><input type="checkbox" id="ue10b"><label for="ue10b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
       </ul>
     </div><div>
@@ -944,7 +944,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       </ol>
       <p>Weiter geht es mit einem zweiten Ortstermin und der 2. Mitteilung: <a href="#uebung-termin2">Zweiter Ortstermin: Nachauftrag und 2. Mitteilung</a> – dann kommt auch BüroKits „Nur das Neue seit dieser Rechnung“ dran.</p>
       <ul class="check">
-        <li><input type="checkbox" id="ub6a"><label for="ub6a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts. Während der Übung zeigt auch BüroKit oben ein rotes Band; ein offenes BüroKit-Fenster danach einmal neu laden.</label></li>
+        <li><input type="checkbox" id="ub6a"><label for="ub6a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts. Während der Übung zeigen auch BüroKit und BelegKit oben ein rotes Band; offene BüroKit- und BelegKit-Fenster danach einmal neu laden. Rückmeldungen (💬 Rückmeldung) erst nach „Übung beenden“ schreiben – vorher landen sie im Übungsordner und kommen nicht an.</label></li>
         <li><input type="checkbox" id="ub6b"><label for="ub6b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
       </ul>
     </div><div>
@@ -1162,7 +1162,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li>Eine Mitteilung ist ein Paket aus Terminen und Aufträgen – du legst es fest, keine App ordnet still zu.</li>
       </ol>
       <ul class="check">
-        <li><input type="checkbox" id="uz11a"><label for="uz11a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts. Während der Übung zeigt auch BüroKit oben ein rotes Band; ein offenes BüroKit-Fenster danach einmal neu laden.</label></li>
+        <li><input type="checkbox" id="uz11a"><label for="uz11a">In der Projektzentrale im roten Band <b>„Übung beenden“</b> – du bist zurück bei deinen echten Projekten. Gelöscht wird dabei nichts. Während der Übung zeigen auch BüroKit und BelegKit oben ein rotes Band; offene BüroKit- und BelegKit-Fenster danach einmal neu laden. Rückmeldungen (💬 Rückmeldung) erst nach „Übung beenden“ schreiben – vorher landen sie im Übungsordner und kommen nicht an.</label></li>
         <li><input type="checkbox" id="uz11b"><label for="uz11b">Spektron-Fenster, die noch offen sind, einmal <b>neu laden</b> (F5) – sonst zeigen sie weiter das Übungsprojekt.</label></li>
       </ul>
     </div><div>
@@ -3256,7 +3256,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.50.5';
+const VERSION = '0.50.6';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
