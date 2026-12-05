@@ -3100,6 +3100,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       </ul>
     </div><div>
       <div class="tipp">Liegen Fotos noch im früheren Ordner „Fotos\360“, zeigt RundgangKit eine gelbe Zeile mit dem Knopf <b>„Nach „Fotos\_360“ verschieben“</b>. Ein Klick, der Rundgang bleibt, wie er ist.</div>
+      <div class="tipp">Die Räume stehen in der Reihenfolge, in der du sie fotografiert hast. Die Uhrzeit liest RundgangKit aus dem Foto.</div>
       <div class="tipp">Der Dateiname wird zum Raumnamen – „Kueche.jpg“ heißt im Rundgang „Kueche“. Umbenennen geht aber auch in RundgangKit, ohne die Datei anzufassen.</div>
     </div></div>
   </div>
@@ -3121,11 +3122,13 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="rg3a"><label for="rg3a">Oben auf <b>„Bearbeiten“</b> klicken.</label></li>
         <li><input type="checkbox" id="rg3b"><label for="rg3b">Rechts <b>„Durchgang setzen nach …“</b> den Nachbarraum wählen, dann im Bild <b>auf die Tür klicken</b>. Ein Pfeil erscheint. <kbd>Esc</kbd> bricht ab.</label></li>
-        <li><input type="checkbox" id="rg3c"><label for="rg3c">Im Nachbarraum den <b>Weg zurück</b> genauso setzen – sonst kommt man dort nicht wieder heraus.</label></li>
+        <li><input type="checkbox" id="rg3c"><label for="rg3c">Gleich danach erscheint unten <b>„Weg zurück setzen“</b>. Ein Klick springt in den Nachbarraum, dort nur noch auf die Tür zurück klicken – sonst kommt man dort nicht wieder heraus.</label></li>
+        <li><input type="checkbox" id="rg3n"><label for="rg3n"><b>„+ Notiz setzen“</b> und ins Bild klicken, um etwas zu markieren: <b>Befund</b> (rot, z. B. Rußfahne), <b>Messwert</b> (blau, mit Zahl und Einheit) oder <b>Notiz</b> (gelb). Im Bild anklicken zum Ändern, Verschieben oder Löschen.</label></li>
         <li><input type="checkbox" id="rg3d"><label for="rg3d">Bild so drehen, wie man den Raum betreten soll, dann <b>„Startblick: so wie jetzt“</b>. Raumnamen ändern, <b>„Rundgang beginnt hier“</b>, Reihenfolge ▲▼ und <b>ausblenden</b> gehen in derselben Spalte.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Gespeichert wird von selbst („Gespeichert um …“ unten rechts). Pfeil falsch gesetzt? Im Bearbeiten-Modus anklicken → „Neu setzen“ oder „Löschen“.</div>
+      <div class="tipp">Stehen beide Räume schon im Grundriss (Schritt 4), zeigt RundgangKit einen <b>gestrichelten Vorschlag-Pfeil</b> in Richtung des Nachbarraums. „Vorschlag übernehmen“ – oder selbst genau auf die Tür klicken.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="4" data-titel="Plan">
@@ -3146,7 +3149,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="rg4a"><label for="rg4a"><b>„Ansehen“</b>: Ziehen = umsehen, Mausrad = Zoom, Pfeil anklicken = in den nächsten Raum. Rechts alle Räume zum Springen.</label></li>
         <li><input type="checkbox" id="rg4f"><label for="rg4f">Für die Bilddoku: Ausschnitt einstellen (drehen, zoomen), dann <b>„📷 Ansicht als Foto“</b> oben rechts. Das Foto landet in <b>Fotos\360 Ansichten</b> und erscheint in <b>FotoKit</b> wie jedes andere Foto – dort beschreiben und auswählen.</label></li>
-        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin.</label></li>
+        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin. Gibt es Notizen, fragt RundgangKit vorher, ob sie mit hinein sollen.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Im Projektnamen der Datei stehen Adresse und Kürzel. Vor dem Weitergeben an Kunden kurz prüfen, ob das so passt. Die Datei ist etwa 1–3 MB je Raum groß.</div>
@@ -3328,7 +3331,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.52.0';
+const VERSION = '0.53.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

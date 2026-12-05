@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.53.0** – RundgangKit 0.3.0: Kapitel ergänzt – Notizen im Bild (Befund, Messwert, Notiz), „Weg zurück setzen“, Pfeil-Vorschlag aus dem Grundriss, Reihenfolge nach Aufnahmezeit, Frage nach Notizen beim Weitergeben.
 - **0.52.0** – RundgangKit 0.2.0: Kapitel **RundgangKit Schritt für Schritt** ergänzt – Fotos jetzt in `Fotos\_360` (früherer Ordner und Knopf „verschieben“), neuer Schritt 4 „Räume in den Grundriss setzen“ (Karte aus PlanKit, Standort, Blickrichtung), in Schritt 5 „📷 Ansicht als Foto“ nach `Fotos\360 Ansichten` für FotoKit.
 - **0.51.0** – RundgangKit 0.1.0 (neues Repo `rundgangkit`, Projektzentrale 1.64.0): neues Kapitel **RundgangKit Schritt für Schritt** (`#app-rundgangkit`, auch in `hilfe-anker.json`) – 360°-Fotos vorbereiten, Öffnen, Räume verbinden, Ansehen und weitergeben; Zeile in der App-Übersicht und Eintrag im Inhaltsverzeichnis.
 - **0.50.7** – PlanKit 2.11.0 / 2.11.1 (PR Probenplan#104, #105): Kapitel **PlanKit Schritt für Schritt** – Schritt 2, neuer Tipp „Beim Zeichnen: Werkzeuge oben, alles andere rechts“ (`pk-zeichnen`: Werkzeugzeile, Spalte „Skizze zeichnen“/„Plan nachzeichnen“, „Gewählt“, Lasche, Doppeltipp, Handy wie bisher); „Schrift“ und beim Objekt „Duplizieren“/„Löschen“ rechts unter „Gewählt“; Schritt 3, Tipp „Räume nachzeichnen“ – Karte „Raum übernehmen?“ rechts oben in der Spalte. Kein neuer Haken.
