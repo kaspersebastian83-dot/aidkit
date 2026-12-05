@@ -281,7 +281,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <tr><td><a href="../Lagerkit/" target="lagerkit">LagerKit</a></td><td>Rückstellproben im Büro: Etikett, Regalplatz, „Aufbewahren bis“, Fällige einsammeln, Inventur – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lagerkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../lexikit/" target="lexikit">LexiKit</a></td><td>„Wie haben wir das früher gemacht?“ – frühere Fälle und unsere Absätze aus den fertigen Berichten, nach Themen; in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lexikit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../glaskit/" target="glaskit">GlasKit</a></td><td>Das Gebäude aus Glas: Geschosse und Proben aus PlanKit in 3D, mit Fotos und Rundgang; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-glaskit">Schritt für Schritt</a></td></tr>
-      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\360“ Raum für Raum, mit Durchgängen zum Anklicken, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
+      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../reisekosten-pro/" target="reisekosten">SpesenKit</a></td><td>Spesenabrechnung für den Monat · <a href="#app-spesenkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../Projektzentrale/archiv/" target="spektron-archiv">Datenarchiv</a></td><td>Messwerte aller Projekte vergleichen, PAK-Muster, Freimessungen · <a href="#app-datenarchiv">Schritt für Schritt</a></td></tr>
     </tbody>
@@ -3096,9 +3096,10 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="rg1a"><label for="rg1a">Vor Ort je Raum <b>ein 360°-Foto</b> machen, Kamera etwa in Augenhöhe in die Raummitte.</label></li>
         <li><input type="checkbox" id="rg1b"><label for="rg1b">In <b>Insta360 Studio</b> die Aufnahmen als <b>360°-JPG</b> exportieren (das flache Panorama-Format, Seitenverhältnis 2 : 1) – nicht die Kameradateien <b>.insp</b>, die kann der Browser nicht lesen.</label></li>
-        <li><input type="checkbox" id="rg1c"><label for="rg1c">Die JPGs kommen in den Projektordner unter <b>Fotos\360</b> (Unterordner je Termin sind erlaubt, z. B. „Fotos\360\Termin 2“). Das geht auch später in RundgangKit mit <b>„360°-Fotos hinzufügen …“</b>.</label></li>
+        <li><input type="checkbox" id="rg1c"><label for="rg1c">Die JPGs kommen in den Projektordner unter <b>Fotos\_360</b> (mit Unterstrich – so zeigt FotoKit sie nicht als normale Fotos; Unterordner je Termin sind erlaubt, z. B. „Fotos\_360\Termin 2“). Das geht auch später in RundgangKit mit <b>„360°-Fotos hinzufügen …“</b>.</label></li>
       </ul>
     </div><div>
+      <div class="tipp">Liegen Fotos noch im früheren Ordner „Fotos\360“, zeigt RundgangKit eine gelbe Zeile mit dem Knopf <b>„Nach „Fotos\_360“ verschieben“</b>. Ein Klick, der Rundgang bleibt, wie er ist.</div>
       <div class="tipp">Der Dateiname wird zum Raumnamen – „Kueche.jpg“ heißt im Rundgang „Kueche“. Umbenennen geht aber auch in RundgangKit, ohne die Datei anzufassen.</div>
     </div></div>
   </div>
@@ -3127,12 +3128,25 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <div class="tipp">Gespeichert wird von selbst („Gespeichert um …“ unten rechts). Pfeil falsch gesetzt? Im Bearbeiten-Modus anklicken → „Neu setzen“ oder „Löschen“.</div>
     </div></div>
   </div>
-  <div class="karte schritt" data-schritt="4" data-titel="Ansehen">
-    <div class="schritt-kopf"><h2>4 · Ansehen und weitergeben</h2><span class="ort buero">Büro</span></div>
+  <div class="karte schritt" data-schritt="4" data-titel="Plan">
+    <div class="schritt-kopf"><h2>4 · Räume in den Grundriss setzen</h2><span class="ort buero">Büro</span></div>
+    <div class="schritt-grid"><div>
+      <ul class="check">
+        <li><input type="checkbox" id="rg4p1"><label for="rg4p1">Gibt es zum Projekt einen Plan in <b>PlanKit</b>, steht unten rechts im Bild eine <b>kleine Karte</b>. Ohne Plan: zuerst in PlanKit anlegen, dann in RundgangKit <b>„Neu einlesen“</b>.</label></li>
+        <li><input type="checkbox" id="rg4p2"><label for="rg4p2">Im <b>Bearbeiten</b>-Modus rechts unter „Ort im Plan“ <b>„Standort im Plan setzen“</b> und in der Karte auf die Stelle klicken, an der das Foto gemacht wurde.</label></li>
+        <li><input type="checkbox" id="rg4p3"><label for="rg4p3">Danach die <b>Blickrichtung</b>: das Bild drehen, bis das <b>gelbe Kreuz</b> in der Mitte auf etwas zeigt, das man im Plan wiederfindet (Tür, Fenster), und genau dort in den Plan klicken. Geht auch später – oder „Überspringen“.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Mit Blickrichtung zeigt ein heller Kegel in der Karte, wohin man gerade schaut. Ein Klick auf einen Punkt in der Karte führt in diesen Raum. Die Proben aus PlanKit erscheinen als kleine graue Punkte. RundgangKit ändert den Plan nie.</div>
+    </div></div>
+  </div>
+  <div class="karte schritt" data-schritt="5" data-titel="Ansehen">
+    <div class="schritt-kopf"><h2>5 · Ansehen, Foto für den Bericht, weitergeben</h2><span class="ort buero">Büro</span></div>
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="rg4a"><label for="rg4a"><b>„Ansehen“</b>: Ziehen = umsehen, Mausrad = Zoom, Pfeil anklicken = in den nächsten Raum. Rechts alle Räume zum Springen.</label></li>
-        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy.</label></li>
+        <li><input type="checkbox" id="rg4f"><label for="rg4f">Für die Bilddoku: Ausschnitt einstellen (drehen, zoomen), dann <b>„📷 Ansicht als Foto“</b> oben rechts. Das Foto landet in <b>Fotos\360 Ansichten</b> und erscheint in <b>FotoKit</b> wie jedes andere Foto – dort beschreiben und auswählen.</label></li>
+        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Im Projektnamen der Datei stehen Adresse und Kürzel. Vor dem Weitergeben an Kunden kurz prüfen, ob das so passt. Die Datei ist etwa 1–3 MB je Raum groß.</div>
@@ -3314,7 +3328,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.51.0';
+const VERSION = '0.52.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
