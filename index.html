@@ -281,7 +281,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <tr><td><a href="../Lagerkit/" target="lagerkit">LagerKit</a></td><td>Rückstellproben im Büro: Etikett, Regalplatz, „Aufbewahren bis“, Fällige einsammeln, Inventur – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lagerkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../lexikit/" target="lexikit">LexiKit</a></td><td>„Wie haben wir das früher gemacht?“ – frühere Fälle und unsere Absätze aus den fertigen Berichten, nach Themen; in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lexikit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../glaskit/" target="glaskit">GlasKit</a></td><td>Das Gebäude aus Glas: Geschosse und Proben aus PlanKit in 3D, mit Fotos und Rundgang; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-glaskit">Schritt für Schritt</a></td></tr>
-      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
+      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Notizen im Bild, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../reisekosten-pro/" target="reisekosten">SpesenKit</a></td><td>Spesenabrechnung für den Monat · <a href="#app-spesenkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../Projektzentrale/archiv/" target="spektron-archiv">Datenarchiv</a></td><td>Messwerte aller Projekte vergleichen, PAK-Muster, Freimessungen · <a href="#app-datenarchiv">Schritt für Schritt</a></td></tr>
     </tbody>
@@ -3143,8 +3143,21 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <div class="tipp">Mit Blickrichtung zeigt ein heller Kegel in der Karte, wohin man gerade schaut. Ein Klick auf einen Punkt in der Karte führt in diesen Raum. Die Proben aus PlanKit erscheinen als kleine graue Punkte. RundgangKit ändert den Plan nie.</div>
     </div></div>
   </div>
-  <div class="karte schritt" data-schritt="5" data-titel="Ansehen">
-    <div class="schritt-kopf"><h2>5 · Ansehen, Foto für den Bericht, weitergeben</h2><span class="ort buero">Büro</span></div>
+  <div class="karte schritt" data-schritt="5" data-titel="Vorher/Nachher">
+    <div class="schritt-kopf"><h2>5 · Vorher/Nachher (zweiter Ortstermin)</h2><span class="ort buero">Büro</span></div>
+    <div class="schritt-grid"><div>
+      <ul class="check">
+        <li><input type="checkbox" id="rg5v1"><label for="rg5v1">Die Fotos des zweiten Termins in einen eigenen Unterordner legen, z. B. <b>Fotos\_360\Termin 2</b>, und in RundgangKit <b>„Neu einlesen“</b>.</label></li>
+        <li><input type="checkbox" id="rg5v2"><label for="rg5v2">Im <b>Bearbeiten</b>-Modus den neuen Raum öffnen und unter „Vorher/Nachher“ den <b>früheren Stand</b> wählen. Der alte Raum verschwindet aus dem Rundgang, die Pfeile führen jetzt in den neuen.</label></li>
+        <li><input type="checkbox" id="rg5v3"><label for="rg5v3">Einmal <b>ausrichten</b>: beide Bilder auf dieselbe Ecke oder dasselbe Fenster drehen, dann „Ausrichtung übernehmen“. Stehen beide Räume mit Blickrichtung im Grundriss, geht das von selbst.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Im Ansehen-Modus steht dann oben rechts <b>„⇆ Vorher/Nachher“</b>: beide Stände nebeneinander oder mit einem Schieber, sie drehen sich gemeinsam. Das geht auch in der weitergegebenen Datei – gut, um dem Versicherer zu zeigen, was saniert wurde.</div>
+      <div class="tipp">Hatte der neue Stand noch keine Pfeile, übernimmt RundgangKit die des früheren. Kurz prüfen, ob sie auf den Türen sitzen – die Kamera stand beim zweiten Termin nie genau an derselben Stelle.</div>
+    </div></div>
+  </div>
+  <div class="karte schritt" data-schritt="6" data-titel="Ansehen">
+    <div class="schritt-kopf"><h2>6 · Ansehen, Foto für den Bericht, weitergeben</h2><span class="ort buero">Büro</span></div>
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="rg4a"><label for="rg4a"><b>„Ansehen“</b>: Ziehen = umsehen, Mausrad = Zoom, Pfeil anklicken = in den nächsten Raum. Rechts alle Räume zum Springen.</label></li>
@@ -3331,7 +3344,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.53.0';
+const VERSION = '0.54.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
