@@ -281,7 +281,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <tr><td><a href="../Lagerkit/" target="lagerkit">LagerKit</a></td><td>Rückstellproben im Büro: Etikett, Regalplatz, „Aufbewahren bis“, Fällige einsammeln, Inventur – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lagerkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../lexikit/" target="lexikit">LexiKit</a></td><td>„Wie haben wir das früher gemacht?“ – frühere Fälle und unsere Absätze aus den fertigen Berichten, nach Themen; in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lexikit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../glaskit/" target="glaskit">GlasKit</a></td><td>Das Gebäude aus Glas: Geschosse und Proben aus PlanKit in 3D, mit Fotos und Rundgang; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-glaskit">Schritt für Schritt</a></td></tr>
-      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Notizen im Bild, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
+      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Proben mit Laborergebnis im Bild, Notizen im Bild, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../reisekosten-pro/" target="reisekosten">SpesenKit</a></td><td>Spesenabrechnung für den Monat · <a href="#app-spesenkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../Projektzentrale/archiv/" target="spektron-archiv">Datenarchiv</a></td><td>Messwerte aller Projekte vergleichen, PAK-Muster, Freimessungen · <a href="#app-datenarchiv">Schritt für Schritt</a></td></tr>
     </tbody>
@@ -3138,9 +3138,11 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="rg4p1"><label for="rg4p1">Gibt es zum Projekt einen Plan in <b>PlanKit</b>, steht unten rechts im Bild eine <b>kleine Karte</b>. Ohne Plan: zuerst in PlanKit anlegen, dann in RundgangKit <b>„Neu einlesen“</b>.</label></li>
         <li><input type="checkbox" id="rg4p2"><label for="rg4p2">Im <b>Bearbeiten</b>-Modus rechts unter „Ort im Plan“ <b>„Standort im Plan setzen“</b> und in der Karte auf die Stelle klicken, an der das Foto gemacht wurde.</label></li>
         <li><input type="checkbox" id="rg4p3"><label for="rg4p3">Danach die <b>Blickrichtung</b>: das Bild drehen, bis das <b>gelbe Kreuz</b> in der Mitte auf etwas zeigt, das man im Plan wiederfindet (Tür, Fenster), und genau dort in den Plan klicken. Geht auch später – oder „Überspringen“.</label></li>
+        <li><input type="checkbox" id="rg4p4"><label for="rg4p4">Mit Standort <b>und</b> Blickrichtung erscheinen die <b>Proben aus PlanKit im Bild</b> – an ihrer Stelle, gefärbt nach dem <b>Laborergebnis</b> wie in PlanKit (grau = noch kein Ergebnis). Probe anklicken zeigt Fläche, Wert und Bewertung.</label></li>
+        <li><input type="checkbox" id="rg4p5"><label for="rg4p5">Sitzt eine Probe nicht genau: im <b>Bearbeiten</b>-Modus anklicken → <b>„Verschieben“</b> und auf die richtige Stelle klicken, oder <b>„In diesem Raum ausblenden“</b>. Die <b>Kamerahöhe</b> (Vorgabe 1,60 m) steht rechts unter „Proben aus PlanKit“.</label></li>
       </ul>
     </div><div>
-      <div class="tipp">Mit Blickrichtung zeigt ein heller Kegel in der Karte, wohin man gerade schaut. Ein Klick auf einen Punkt in der Karte führt in diesen Raum. Die Proben aus PlanKit erscheinen als kleine graue Punkte. RundgangKit ändert den Plan nie.</div>
+      <div class="tipp">Mit Blickrichtung zeigt ein heller Kegel in der Karte, wohin man gerade schaut. Ein Klick auf einen Punkt in der Karte führt in diesen Raum. Die Proben erscheinen in der Karte als kleine graue Punkte, im 360°-Bild farbig. Am genauesten wird das mit einem <b>Maßstab im Plan</b> (in PlanKit gesetzt). Korrekturen gelten nur für das eine Foto – RundgangKit ändert den Plan nie.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="5" data-titel="Vorher/Nachher">
@@ -3162,7 +3164,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="rg4a"><label for="rg4a"><b>„Ansehen“</b>: Ziehen = umsehen, Mausrad = Zoom, Pfeil anklicken = in den nächsten Raum. Rechts alle Räume zum Springen.</label></li>
         <li><input type="checkbox" id="rg4f"><label for="rg4f">Für die Bilddoku: Ausschnitt einstellen (drehen, zoomen), dann <b>„📷 Ansicht als Foto“</b> oben rechts. Das Foto landet in <b>Fotos\360 Ansichten</b> und erscheint in <b>FotoKit</b> wie jedes andere Foto – dort beschreiben und auswählen.</label></li>
-        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin. Gibt es Notizen, fragt RundgangKit vorher, ob sie mit hinein sollen.</label></li>
+        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin. Gibt es Notizen oder Proben, fragt RundgangKit vorher, was mit hinein soll. <b>Proben und Laborergebnisse</b> sind dabei <b>nicht</b> angehakt – nur anhaken, wenn der Empfänger die Ergebnisse sehen darf.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Im Projektnamen der Datei stehen Adresse und Kürzel. Vor dem Weitergeben an Kunden kurz prüfen, ob das so passt. Die Datei ist etwa 1–3 MB je Raum groß.</div>
@@ -3344,7 +3346,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.54.0';
+const VERSION = '0.55.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.55.0** – RundgangKit 0.5.0: Kapitel ergänzt – Proben aus PlanKit im 360°-Bild (Farbe nach Laborergebnis, verschieben/ausblenden, Kamerahöhe), Haken „Proben und Laborergebnisse“ beim Weitergeben (Vorgabe aus); App-Übersicht ergänzt.
 - **0.54.0** – RundgangKit 0.4.0: Kapitel um Schritt 5 „Vorher/Nachher (zweiter Ortstermin)“ ergänzt (Unterordner je Termin, früheren Stand zuordnen, ausrichten, Vergleich nebeneinander oder mit Schieber); App-Übersicht ergänzt.
 - **0.53.0** – RundgangKit 0.3.0: Kapitel ergänzt – Notizen im Bild (Befund, Messwert, Notiz), „Weg zurück setzen“, Pfeil-Vorschlag aus dem Grundriss, Reihenfolge nach Aufnahmezeit, Frage nach Notizen beim Weitergeben.
 - **0.52.0** – RundgangKit 0.2.0: Kapitel **RundgangKit Schritt für Schritt** ergänzt – Fotos jetzt in `Fotos\_360` (früherer Ordner und Knopf „verschieben“), neuer Schritt 4 „Räume in den Grundriss setzen“ (Karte aus PlanKit, Standort, Blickrichtung), in Schritt 5 „📷 Ansicht als Foto“ nach `Fotos\360 Ansichten` für FotoKit.
