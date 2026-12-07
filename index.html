@@ -281,7 +281,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <tr><td><a href="../Lagerkit/" target="lagerkit">LagerKit</a></td><td>Rückstellproben im Büro: Etikett, Regalplatz, „Aufbewahren bis“, Fällige einsammeln, Inventur – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lagerkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../lexikit/" target="lexikit">LexiKit</a></td><td>„Wie haben wir das früher gemacht?“ – frühere Fälle und unsere Absätze aus den fertigen Berichten, nach Themen; in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lexikit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../glaskit/" target="glaskit">GlasKit</a></td><td>Das Gebäude aus Glas: Geschosse und Proben aus PlanKit in 3D, mit Fotos und Rundgang; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-glaskit">Schritt für Schritt</a></td></tr>
-      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Proben mit Laborergebnis im Bild, Notizen im Bild, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
+      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Proben mit Laborergebnis im Bild, Notizen und Info-Karten mit Fotos/Video im Bild, Verpixeln, Spektron-Logo am Boden, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../reisekosten-pro/" target="reisekosten">SpesenKit</a></td><td>Spesenabrechnung für den Monat · <a href="#app-spesenkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../Projektzentrale/archiv/" target="spektron-archiv">Datenarchiv</a></td><td>Messwerte aller Projekte vergleichen, PAK-Muster, Freimessungen · <a href="#app-datenarchiv">Schritt für Schritt</a></td></tr>
     </tbody>
@@ -3123,11 +3123,15 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="rg3a"><label for="rg3a">Oben auf <b>„Bearbeiten“</b> klicken.</label></li>
         <li><input type="checkbox" id="rg3b"><label for="rg3b">Rechts <b>„Durchgang setzen nach …“</b> den Nachbarraum wählen, dann im Bild <b>auf die Tür klicken</b>. Ein Pfeil erscheint. <kbd>Esc</kbd> bricht ab.</label></li>
         <li><input type="checkbox" id="rg3c"><label for="rg3c">Gleich danach erscheint unten <b>„Weg zurück setzen“</b>. Ein Klick springt in den Nachbarraum, dort nur noch auf die Tür zurück klicken – sonst kommt man dort nicht wieder heraus.</label></li>
-        <li><input type="checkbox" id="rg3n"><label for="rg3n"><b>„+ Notiz setzen“</b> und ins Bild klicken, um etwas zu markieren: <b>Befund</b> (rot, z. B. Rußfahne), <b>Messwert</b> (blau, mit Zahl und Einheit) oder <b>Notiz</b> (gelb). Im Bild anklicken zum Ändern, Verschieben oder Löschen.</label></li>
+        <li><input type="checkbox" id="rg3n"><label for="rg3n"><b>„+ Notiz oder Karte setzen“</b> und ins Bild klicken, um etwas zu markieren: <b>Befund</b> (rot, z. B. Rußfahne), <b>Messwert</b> (blau, mit Zahl und Einheit) oder <b>Notiz</b> (gelb). Im Bild anklicken zum Ändern, Verschieben oder Löschen.</label></li>
+        <li><input type="checkbox" id="rg3k"><label for="rg3k">Für mehr als ein Stichwort: Art <b>„Info-Karte“</b> (türkis) wählen. Dazu kommen ein <b>Titel</b>, eine Beschreibung und bis zu <b>8 Fotos oder Videos</b> aus dem Ordner „Fotos“ des Projekts, z. B. die Nahaufnahme der verschmorten Steckdose. Beim Ansehen öffnet ein Klick auf den Punkt die Karte zum Durchblättern.</label></li>
+        <li><input type="checkbox" id="rg3v"><label for="rg3v">Sind <b>Gesichter, Autokennzeichen oder Namensschilder</b> im Bild: rechts <b>„+ Stelle verpixeln“</b> und im Bild darauf klicken. Mit <b>− / +</b> die Größe anpassen, bis alles bedeckt ist. Das Originalfoto bleibt unverändert.</label></li>
+        <li><input type="checkbox" id="rg3l"><label for="rg3l">Unter „Ganzer Rundgang“ den Haken <b>„Spektron-Logo am Boden“</b> setzen: Eine weiße Scheibe mit Logo deckt <b>Stativ und Schatten</b> ganz unten im Bild ab – in allen Räumen. Größe klein, mittel oder groß.</label></li>
         <li><input type="checkbox" id="rg3d"><label for="rg3d">Bild so drehen, wie man den Raum betreten soll, dann <b>„Startblick: so wie jetzt“</b>. Raumnamen ändern, <b>„Rundgang beginnt hier“</b>, Reihenfolge ▲▼ und <b>ausblenden</b> gehen in derselben Spalte.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Gespeichert wird von selbst („Gespeichert um …“ unten rechts). Pfeil falsch gesetzt? Im Bearbeiten-Modus anklicken → „Neu setzen“ oder „Löschen“.</div>
+      <div class="tipp">Verpixeln wirkt überall: in der Anzeige, bei „📷 Ansicht als Foto“ und in der weitergegebenen Datei. Vor dem Weitergeben an Kunden einmal durch alle Räume gehen und nach Personen und Kennzeichen schauen.</div>
       <div class="tipp">Stehen beide Räume schon im Grundriss (Schritt 4), zeigt RundgangKit einen <b>gestrichelten Vorschlag-Pfeil</b> in Richtung des Nachbarraums. „Vorschlag übernehmen“ – oder selbst genau auf die Tür klicken.</div>
     </div></div>
   </div>
@@ -3164,7 +3168,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="rg4a"><label for="rg4a"><b>„Ansehen“</b>: Ziehen = umsehen, Mausrad = Zoom, Pfeil anklicken = in den nächsten Raum. Rechts alle Räume zum Springen.</label></li>
         <li><input type="checkbox" id="rg4f"><label for="rg4f">Für die Bilddoku: Ausschnitt einstellen (drehen, zoomen), dann <b>„📷 Ansicht als Foto“</b> oben rechts. Das Foto landet in <b>Fotos\360 Ansichten</b> und erscheint in <b>FotoKit</b> wie jedes andere Foto – dort beschreiben und auswählen.</label></li>
-        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin. Gibt es Notizen oder Proben, fragt RundgangKit vorher, was mit hinein soll. <b>Proben und Laborergebnisse</b> sind dabei <b>nicht</b> angehakt – nur anhaken, wenn der Empfänger die Ergebnisse sehen darf.</label></li>
+        <li><input type="checkbox" id="rg4b"><label for="rg4b"><b>„Als Datei weitergeben …“</b> speichert den ganzen Rundgang als <b>eine HTML-Datei</b>. Die lässt sich ohne Spektron und ohne Internet per Doppelklick öffnen – auch am Handy. Die Karte ist mit drin. Gibt es Notizen oder Proben, fragt RundgangKit vorher, was mit hinein soll – Info-Karten kommen mit den Notizen, samt ihren Fotos und Videos. <b>Proben und Laborergebnisse</b> sind dabei <b>nicht</b> angehakt – nur anhaken, wenn der Empfänger die Ergebnisse sehen darf.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Im Projektnamen der Datei stehen Adresse und Kürzel. Vor dem Weitergeben an Kunden kurz prüfen, ob das so passt. Die Datei ist etwa 1–3 MB je Raum groß.</div>
@@ -3346,7 +3350,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.55.0';
+const VERSION = '0.56.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

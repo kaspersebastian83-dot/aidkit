@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.56.0** – RundgangKit 0.6.0: Kapitel ergänzt – Info-Karten mit Fotos/Video, Stellen verpixeln (Gesichter, Kennzeichen), Spektron-Logo am Boden; Tipp zum Prüfen vor dem Weitergeben; App-Übersicht ergänzt.
 - **0.55.0** – RundgangKit 0.5.0: Kapitel ergänzt – Proben aus PlanKit im 360°-Bild (Farbe nach Laborergebnis, verschieben/ausblenden, Kamerahöhe), Haken „Proben und Laborergebnisse“ beim Weitergeben (Vorgabe aus); App-Übersicht ergänzt.
 - **0.54.0** – RundgangKit 0.4.0: Kapitel um Schritt 5 „Vorher/Nachher (zweiter Ortstermin)“ ergänzt (Unterordner je Termin, früheren Stand zuordnen, ausrichten, Vergleich nebeneinander oder mit Schieber); App-Übersicht ergänzt.
 - **0.53.0** – RundgangKit 0.3.0: Kapitel ergänzt – Notizen im Bild (Befund, Messwert, Notiz), „Weg zurück setzen“, Pfeil-Vorschlag aus dem Grundriss, Reihenfolge nach Aufnahmezeit, Frage nach Notizen beim Weitergeben.
