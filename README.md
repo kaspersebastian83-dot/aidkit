@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.58.0** – RundgangKit 0.7.0: Schritt 2 ergänzt – „360°-Fotos direkt öffnen …“ ohne Projekt (auch am Handy, nichts wird gespeichert), Hineinziehen im Projekt, Export in höchster Auflösung; App-Übersicht ergänzt.
 - **0.57.0** – AsbestKit 1.4.0 (Repo `asbestkit`, Projektzentrale 1.65.0): neues Kapitel **AsbestKit Schritt für Schritt** (`#app-asbestkit`, auch in `hilfe-anker.json`) – aufs Handy holen (installieren, offline), Vor Ort: Asbest-Einheiten und Haufwerke nach PN 98 planen und abhaken, Lernen und Gefährdungsbeurteilung; Zeile in der App-Übersicht und Eintrag im Inhaltsverzeichnis.
 - **0.56.0** – RundgangKit 0.6.0: Kapitel ergänzt – Info-Karten mit Fotos/Video, Stellen verpixeln (Gesichter, Kennzeichen), Spektron-Logo am Boden; Tipp zum Prüfen vor dem Weitergeben; App-Übersicht ergänzt.
 - **0.55.0** – RundgangKit 0.5.0: Kapitel ergänzt – Proben aus PlanKit im 360°-Bild (Farbe nach Laborergebnis, verschieben/ausblenden, Kamerahöhe), Haken „Proben und Laborergebnisse“ beim Weitergeben (Vorgabe aus); App-Übersicht ergänzt.

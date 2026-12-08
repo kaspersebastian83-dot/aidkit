@@ -282,7 +282,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <tr><td><a href="../Lagerkit/" target="lagerkit">LagerKit</a></td><td>Rückstellproben im Büro: Etikett, Regalplatz, „Aufbewahren bis“, Fällige einsammeln, Inventur – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lagerkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../lexikit/" target="lexikit">LexiKit</a></td><td>„Wie haben wir das früher gemacht?“ – frühere Fälle und unsere Absätze aus den fertigen Berichten, nach Themen; in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lexikit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../glaskit/" target="glaskit">GlasKit</a></td><td>Das Gebäude aus Glas: Geschosse und Proben aus PlanKit in 3D, mit Fotos und Rundgang; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-glaskit">Schritt für Schritt</a></td></tr>
-      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Proben mit Laborergebnis im Bild, Notizen und Info-Karten mit Fotos/Video im Bild, Verpixeln, Spektron-Logo am Boden, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
+      <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Proben mit Laborergebnis im Bild, Notizen und Info-Karten mit Fotos/Video im Bild, Verpixeln, Spektron-Logo am Boden, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben – auch ohne Projekt mit direkt geöffneten Fotos; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../asbestkit/" target="asbestkit">AsbestKit</a></td><td>Wie viele Proben braucht eine Asbest-Einheit oder ein Haufwerk (PN 98)? Vor Ort am Handy rechnen und mitzählen, dazu Schulungsfälle, Probenzahl-Rechner und Vorlage Gefährdungsbeurteilung – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-asbestkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../reisekosten-pro/" target="reisekosten">SpesenKit</a></td><td>Spesenabrechnung für den Monat · <a href="#app-spesenkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../Projektzentrale/archiv/" target="spektron-archiv">Datenarchiv</a></td><td>Messwerte aller Projekte vergleichen, PAK-Muster, Freimessungen · <a href="#app-datenarchiv">Schritt für Schritt</a></td></tr>
@@ -3112,10 +3112,11 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="rg2a"><label for="rg2a">In der Projektzentrale das Projekt wählen → <b>„Mehr zum Projekt …“</b> › <b>„360°-Rundgang (RundgangKit)“</b>. Fragt der Browser nach dem Zugriff, steht ein Knopf „Projekt … öffnen“ da – ein Klick reicht.</label></li>
         <li><input type="checkbox" id="rg2b"><label for="rg2b">Beim ersten Öffnen macht RundgangKit von jedem Foto <b>einmal eine kleinere Arbeitskopie</b> (höchstens 4096 Bildpunkte breit). Das dauert je Foto ein paar Sekunden; danach geht das Öffnen schnell.</label></li>
-        <li><input type="checkbox" id="rg2c"><label for="rg2c">Gelbe Zeilen rechts lesen: „kein 360°-Foto“ (falsches Format) oder „Kameraformat .insp“ heißt: in Insta360 Studio noch einmal als 360°-JPG exportieren.</label></li>
+        <li><input type="checkbox" id="rg2c"><label for="rg2c">Gelbe Zeilen rechts lesen: „kein 360°-Foto“ (falsches Format) oder „Kameraformat .insp“ heißt: in der Insta360-App oder in Insta360 Studio noch einmal als 360°-Foto (JPG) exportieren – dabei die <b>höchste Auflösung</b> wählen.</label></li>
+        <li><input type="checkbox" id="rg2d"><label for="rg2d"><b>Ohne Projekt</b> (z. B. schnell am Handy): RundgangKit öffnen und <b>„360°-Fotos direkt öffnen …“</b> wählen – oder die Fotos ins Fenster ziehen. Alles lässt sich bearbeiten wie im Projekt, nur Plan und Proben fehlen. <b>Gespeichert wird nichts</b>: vor dem Schließen mit „Als Datei weitergeben …“ sichern.</label></li>
       </ul>
     </div><div>
-      <div class="tipp">Die <b>Originalfotos bleiben unverändert</b>. RundgangKit speichert nur im Ordner „_Spektron“ des Projekts. Zum Ausprobieren ohne Projekt: <b>„Beispiel ansehen“</b>.</div>
+      <div class="tipp">Die <b>Originalfotos bleiben unverändert</b>. RundgangKit speichert nur im Ordner „_Spektron“ des Projekts. Zum Ausprobieren ohne Projekt: <b>„Beispiel ansehen“</b>. Im Projekt kann man Fotos auch einfach ins Fenster ziehen – sie landen dann in „Fotos\_360“.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="3" data-titel="Verbinden">
@@ -3400,7 +3401,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.57.0';
+const VERSION = '0.58.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
