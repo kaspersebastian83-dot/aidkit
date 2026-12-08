@@ -3113,7 +3113,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="rg2a"><label for="rg2a">In der Projektzentrale das Projekt wählen → <b>„Mehr zum Projekt …“</b> › <b>„360°-Rundgang (RundgangKit)“</b>. Fragt der Browser nach dem Zugriff, steht ein Knopf „Projekt … öffnen“ da – ein Klick reicht.</label></li>
         <li><input type="checkbox" id="rg2b"><label for="rg2b">Beim ersten Öffnen macht RundgangKit von jedem Foto <b>einmal eine kleinere Arbeitskopie</b> (höchstens 4096 Bildpunkte breit). Das dauert je Foto ein paar Sekunden; danach geht das Öffnen schnell.</label></li>
         <li><input type="checkbox" id="rg2c"><label for="rg2c">Gelbe Zeilen rechts lesen: „kein 360°-Foto“ (falsches Format) oder „Kameraformat .insp“ heißt: in der Insta360-App oder in Insta360 Studio noch einmal als 360°-Foto (JPG) exportieren – dabei die <b>höchste Auflösung</b> wählen.</label></li>
-        <li><input type="checkbox" id="rg2d"><label for="rg2d"><b>Ohne Projekt</b> (z. B. schnell am Handy): RundgangKit öffnen und <b>„360°-Fotos direkt öffnen …“</b> wählen – oder die Fotos ins Fenster ziehen. Alles lässt sich bearbeiten wie im Projekt, nur Plan und Proben fehlen. <b>Gespeichert wird nichts</b>: vor dem Schließen mit „Als Datei weitergeben …“ sichern.</label></li>
+        <li><input type="checkbox" id="rg2d"><label for="rg2d"><b>Ohne Projekt</b> (z. B. schnell am Handy): RundgangKit öffnen und <b>„360°-Fotos direkt öffnen …“</b> wählen – oder die Fotos ins Fenster ziehen. Alles lässt sich bearbeiten wie im Projekt, nur Plan und Proben fehlen. Zum <b>Weitermachen an einem anderen Tag</b>: rechts „Arbeitsstand speichern …“ – später wieder „360°-Fotos direkt öffnen …“ und diese Datei wählen. Die Arbeitsstand-Datei hat die Bilder <b>unverpixelt</b>: nie an Kunden geben, dafür gibt es „Als Datei weitergeben …“.</label></li>
       </ul>
     </div><div>
       <div class="tipp">Die <b>Originalfotos bleiben unverändert</b>. RundgangKit speichert nur im Ordner „_Spektron“ des Projekts. Zum Ausprobieren ohne Projekt: <b>„Beispiel ansehen“</b>. Im Projekt kann man Fotos auch einfach ins Fenster ziehen – sie landen dann in „Fotos\_360“.</div>
@@ -3401,7 +3401,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.58.0';
+const VERSION = '0.59.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
