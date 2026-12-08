@@ -252,6 +252,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <a href="#app-lexikit">LexiKit</a>
   <a href="#app-glaskit">GlasKit</a>
   <a href="#app-rundgangkit">RundgangKit</a>
+  <a href="#app-asbestkit">AsbestKit</a>
   <div class="gruppe">Auswerten</div>
   <a href="#app-datenarchiv">Datenarchiv</a>
   <div class="gruppe">Konventionen</div>
@@ -282,6 +283,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <tr><td><a href="../lexikit/" target="lexikit">LexiKit</a></td><td>„Wie haben wir das früher gemacht?“ – frühere Fälle und unsere Absätze aus den fertigen Berichten, nach Themen; in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-lexikit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../glaskit/" target="glaskit">GlasKit</a></td><td>Das Gebäude aus Glas: Geschosse und Proben aus PlanKit in 3D, mit Fotos und Rundgang; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-glaskit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../rundgangkit/" target="rundgangkit">RundgangKit</a></td><td>Der 360°-Rundgang: 360°-Fotos aus „Fotos\_360“ Raum für Raum, mit Durchgängen zum Anklicken, Grundriss-Karte aus PlanKit, Proben mit Laborergebnis im Bild, Notizen und Info-Karten mit Fotos/Video im Bild, Verpixeln, Spektron-Logo am Boden, Vorher/Nachher zweier Termine und „Ansicht als Foto“ für die Bilddoku, als Datei weiterzugeben; in der Projektzentrale unter „Mehr zum Projekt …“ · <a href="#app-rundgangkit">Schritt für Schritt</a></td></tr>
+      <tr><td><a href="../asbestkit/" target="asbestkit">AsbestKit</a></td><td>Wie viele Proben braucht eine Asbest-Einheit oder ein Haufwerk (PN 98)? Vor Ort am Handy rechnen und mitzählen, dazu Schulungsfälle, Probenzahl-Rechner und Vorlage Gefährdungsbeurteilung – in der Projektzentrale unter „⋯ Büro &amp; Apps“ · <a href="#app-asbestkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../reisekosten-pro/" target="reisekosten">SpesenKit</a></td><td>Spesenabrechnung für den Monat · <a href="#app-spesenkit">Schritt für Schritt</a></td></tr>
       <tr><td><a href="../Projektzentrale/archiv/" target="spektron-archiv">Datenarchiv</a></td><td>Messwerte aller Projekte vergleichen, PAK-Muster, Freimessungen · <a href="#app-datenarchiv">Schritt für Schritt</a></td></tr>
     </tbody>
@@ -3177,6 +3179,54 @@ a.app-oeffnen:hover{background:var(--accent-l)}
   <div class="nav-schritte"><button type="button" class="schritt-zurueck">← Zurück</button><button type="button" class="schritt-weiter primaer">Weiter →</button></div>
 </section>
 
+<section id="app-asbestkit" class="ablauf" data-speicher="aidkit-app-asbestkit-haken">
+  <h1>AsbestKit Schritt für Schritt</h1>
+  <div class="app-kopf"><span class="zweck">AsbestKit sagt, wie viele Proben eine Asbest-Einheit (Standardumfang nach VDI 6202 Blatt 3, GVSS-Expertenempfehlung) oder ein Haufwerk (LAGA PN 98, dieselbe Staffel wie der Probenrechner in LabelKit) braucht, und zählt vor Ort mit. Dazu kommen Schulungsfälle, ein erklärender Probenzahl-Rechner und eine Vorlage für die Gefährdungsbeurteilung. AsbestKit gehört zu keinem Projekt und speichert nur im Browser des Geräts.</span></div>
+  <div class="kein-druck" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button type="button" class="ablauf-drucken">Als Spickzettel drucken</button><button type="button" class="ablauf-zuruecksetzen">Haken zurücksetzen</button></div>
+  <ol class="schritte" aria-label="Schritte"></ol>
+  <div class="karte schritt" data-schritt="1" data-titel="Handy">
+    <div class="schritt-kopf"><h2>1 · Aufs Handy holen</h2><span class="ort buero">Büro</span></div>
+    <div class="schritt-grid"><div>
+      <ul class="check">
+        <li><input type="checkbox" id="ak1a"><label for="ak1a">Am Handy <b>kaspersebastian83-dot.github.io/asbestkit/</b> öffnen (am PC: Projektzentrale › <b>„⋯ Büro &amp; Apps“</b> › <b>„AsbestKit“</b>).</label></li>
+        <li><input type="checkbox" id="ak1b"><label for="ak1b">Android (Chrome): Menü <b>⋮</b> › <b>„Zum Startbildschirm hinzufügen“</b> bzw. <b>„App installieren“</b>. iPhone (Safari): <b>Teilen</b> › <b>„Zum Home-Bildschirm“</b>.</label></li>
+        <li><input type="checkbox" id="ak1c"><label for="ak1c">Einmal mit Netz öffnen. Danach läuft AsbestKit auch <b>ohne Empfang</b>, z. B. im Keller. Als App gestartet öffnet es direkt <b>„Vor Ort“</b>.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Updates kommen von selbst, sobald das Handy wieder Netz hat und die App neu geöffnet wird.</div>
+    </div></div>
+  </div>
+  <div class="karte schritt" data-schritt="2" data-titel="Vor Ort">
+    <div class="schritt-kopf"><h2>2 · Vor Ort: Proben planen und abhaken</h2><span class="ort vorort">vor Ort</span></div>
+    <div class="schritt-grid"><div>
+      <ul class="check">
+        <li><input type="checkbox" id="ak2a"><label for="ak2a">Oben <b>Projekt / Objekt</b> eintragen, z. B. „26.0999 Musterstraße 1“.</label></li>
+        <li><input type="checkbox" id="ak2b"><label for="ak2b"><b>„+ Asbest-Einheit“</b>: Bezeichnung eingeben (z. B. „Wandputz EG“) und die Stufe wählen – <b>98 %</b> einheitlich, <b>80 %</b> flächig, <b>50 %</b> Teilflächen, <b>20 %</b> fleckig. Groß stehen dann Einzelproben und Mischproben (je höchstens fünf).</label></li>
+        <li><input type="checkbox" id="ak2c"><label for="ak2c"><b>„+ Haufwerk PN 98“</b>: Volumen in m³ eintragen oder Masse in t und Dichte (vorgegeben 1,8 t/m³) und <b>„→ m³“</b>. Angezeigt werden Einzelproben und Mischproben (= Laborproben); über 500 m³ auch, auf wie viele Laborproben man im Ausnahmefall reduzieren kann.</label></li>
+        <li><input type="checkbox" id="ak2d"><label for="ak2d">Beim Entnehmen je Probe <b>+</b> tippen. Ist alles entnommen, steht grün „✓ entnommen 4 von 4“ da.</label></li>
+        <li><input type="checkbox" id="ak2e"><label for="ak2e">Zum Schluss <b>„Liste teilen / kopieren“</b> – z. B. per Mail an dich selbst, als Grundlage für LabelKit und den Bericht.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Die Liste bleibt <b>nur auf diesem Handy</b>. Für ein neues Objekt <b>„Liste leeren“</b> (zweimal tippen).</div>
+      <div class="tipp achtung">Die Asbest-Zahlen gelten für Einheiten bis 1.000 m². Bei PN 98 über 700 m³ ist die Staffel fortgeschrieben – fachlich prüfen.</div>
+    </div></div>
+  </div>
+  <div class="karte schritt" data-schritt="3" data-titel="Lernen">
+    <div class="schritt-kopf"><h2>3 · Lernen und vorbereiten</h2><span class="ort buero">Büro</span></div>
+    <div class="schritt-grid"><div>
+      <ul class="check">
+        <li><input type="checkbox" id="ak3a"><label for="ak3a"><b>Fallszenarien</b>: je Fall die Materialien beurteilen (beproben, einstufen, nicht beproben), Stufe und Probenzahl wählen, <b>„Prüfen“</b>. Gespeichert wird nur, welche Fälle bearbeitet sind.</label></li>
+        <li><input type="checkbox" id="ak3b"><label for="ak3b"><b>Probenzahl-Rechner</b>: in drei Schritten, warum es so viele Proben sind – und was schon genommene Proben aussagen.</label></li>
+        <li><input type="checkbox" id="ak3c"><label for="ak3c"><b>Gefährdungsbeurteilung</b> vor der Probenahme: Vorlage ausfüllen, Risikobereich nach TRGS 519 begründen, <b>„Drucken / als PDF speichern“</b>, unterschreiben.</label></li>
+      </ul>
+    </div><div>
+      <div class="tipp">Die Vorlage ist ein Gerüst. Die Beurteilung im Einzelfall verantwortet die Person mit Sachkunde vor Ort.</div>
+    </div></div>
+  </div>
+  <div class="nav-schritte"><button type="button" class="schritt-zurueck">← Zurück</button><button type="button" class="schritt-weiter primaer">Weiter →</button></div>
+</section>
+
+
 <section id="app-datenarchiv" class="ablauf" data-speicher="aidkit-app-datenarchiv-haken">
   <h1>Datenarchiv</h1>
   <div class="app-kopf"><span class="zweck">Die Messwerte aller Projekte an einem Ort – zum Vergleichen und Lernen. Liest nur, bewertet nichts.</span><a class="app-oeffnen" style="margin:0" href="../Projektzentrale/archiv/" target="spektron-archiv" rel="noopener">Datenarchiv öffnen ↗</a></div>
@@ -3350,7 +3400,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.56.0';
+const VERSION = '0.57.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

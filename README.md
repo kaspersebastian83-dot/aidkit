@@ -17,7 +17,7 @@ Wie wir im Büro arbeiten: Abläufe über mehrere Apps und gemeinsame Regeln. Wi
 | Aufbau eines Gutachtens Brandschaden – inhaltliche Gliederung einer Mitteilung (Schadenbild, Ergebnisse, Sanierung, Arbeitssicherheit, Zusammenfassung, Anlagen), immer vom Brandbereich weg; Kurz-Check vor der Abgabe, Prompts für den Ergebnistext mit ChatGPT eingeklappt unter „Später“ | `#gutachten-aufbau` |
 | Bohrkerne: Schritt für Schritt – sechs Schritte mit Abhakliste, zwei Übungen, Spickzettel zum Drucken | `#bohrkern-ablauf` |
 | Übergabe ans Büro & Rechnung – fünf Schritte zwischen Sachverständigen (BelegKit, Projektzentrale) und Büro (BüroKit), zwei Übungen, „Wer sieht was?“ | `#buero-uebergabe` |
-| Apps Schritt für Schritt – je App ein Kapitel mit Schrittleiste, Abhakliste, Übungen und Tastenkürzeln: Projektzentrale, LabelKit, FotoKit, ResultKit, PlanKit, BerichtKit, LektorKit, BelegKit, SpesenKit, BüroKit, TeamKit, LagerKit, LexiKit, GlasKit | `#app-projektzentrale`, `#app-labelkit`, `#app-fotokit`, `#app-resultkit`, `#app-plankit`, `#app-berichtkit`, `#app-lektorkit`, `#app-belegkit`, `#app-spesenkit`, `#app-buerokit`, `#app-teamkit`, `#app-lagerkit`, `#app-lexikit`, `#app-glaskit` |
+| Apps Schritt für Schritt – je App ein Kapitel mit Schrittleiste, Abhakliste, Übungen und Tastenkürzeln: Projektzentrale, LabelKit, FotoKit, ResultKit, PlanKit, BerichtKit, LektorKit, BelegKit, SpesenKit, BüroKit, TeamKit, LagerKit, LexiKit, GlasKit, RundgangKit, AsbestKit | `#app-projektzentrale`, `#app-labelkit`, `#app-fotokit`, `#app-resultkit`, `#app-plankit`, `#app-berichtkit`, `#app-lektorkit`, `#app-belegkit`, `#app-spesenkit`, `#app-buerokit`, `#app-teamkit`, `#app-lagerkit`, `#app-lexikit`, `#app-glaskit`, `#app-rundgangkit`, `#app-asbestkit` |
 | Probenbezeichnung Bohrkerne – mit ID-Baukasten und ID-Prüfung | `#bohrkern` |
 | Raumkürzel | `#raumkuerzel` |
 
@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.57.0** – AsbestKit 1.4.0 (Repo `asbestkit`, Projektzentrale 1.65.0): neues Kapitel **AsbestKit Schritt für Schritt** (`#app-asbestkit`, auch in `hilfe-anker.json`) – aufs Handy holen (installieren, offline), Vor Ort: Asbest-Einheiten und Haufwerke nach PN 98 planen und abhaken, Lernen und Gefährdungsbeurteilung; Zeile in der App-Übersicht und Eintrag im Inhaltsverzeichnis.
 - **0.56.0** – RundgangKit 0.6.0: Kapitel ergänzt – Info-Karten mit Fotos/Video, Stellen verpixeln (Gesichter, Kennzeichen), Spektron-Logo am Boden; Tipp zum Prüfen vor dem Weitergeben; App-Übersicht ergänzt.
 - **0.55.0** – RundgangKit 0.5.0: Kapitel ergänzt – Proben aus PlanKit im 360°-Bild (Farbe nach Laborergebnis, verschieben/ausblenden, Kamerahöhe), Haken „Proben und Laborergebnisse“ beim Weitergeben (Vorgabe aus); App-Übersicht ergänzt.
 - **0.54.0** – RundgangKit 0.4.0: Kapitel um Schritt 5 „Vorher/Nachher (zweiter Ortstermin)“ ergänzt (Unterordner je Termin, früheren Stand zuordnen, ausrichten, Vergleich nebeneinander oder mit Schieber); App-Übersicht ergänzt.
