@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.60.0** – LagerKit 0.4.0: Schritt 2 neu – Rückstellproben erfassen wie in LabelKit (Kacheln je Probenart, „+ Probe“/„+ 5“/„Vorbelegung …“, Geführte Eingabe Strg+Shift+E, grüne Lager-Spalten, „Für alle Proben gleich“, Karte mit Kopieren); alte Proben unter „Sonstige Proben“.
 - **0.59.0** – RundgangKit 0.8.0: Schritt 2 – „Arbeitsstand speichern …“ ohne Projekt und Weitermachen mit der Datei; Hinweis, dass sie unverpixelt ist. Schritt 6 – Pfad zum Durchklicken („Weiter“ am Bildrand, Zoom in den nächsten Raum); App-Übersicht ergänzt.
 - **0.58.0** – RundgangKit 0.7.0: Schritt 2 ergänzt – „360°-Fotos direkt öffnen …“ ohne Projekt (auch am Handy, nichts wird gespeichert), Hineinziehen im Projekt, Export in höchster Auflösung; App-Übersicht ergänzt.
 - **0.57.0** – AsbestKit 1.4.0 (Repo `asbestkit`, Projektzentrale 1.65.0): neues Kapitel **AsbestKit Schritt für Schritt** (`#app-asbestkit`, auch in `hilfe-anker.json`) – aufs Handy holen (installieren, offline), Vor Ort: Asbest-Einheiten und Haufwerke nach PN 98 planen und abhaken, Lernen und Gefährdungsbeurteilung; Zeile in der App-Übersicht und Eintrag im Inhaltsverzeichnis.

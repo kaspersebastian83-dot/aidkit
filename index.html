@@ -2738,10 +2738,10 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-kopf"><h2>2 · Rückstellprobe erfassen</h2><span class="ort buero">Büro</span><span class="dauer">im Projekt</span></div>
     <div class="schritt-grid"><div>
       <ul class="check">
-        <li><input type="checkbox" id="lg2a"><label for="lg2a">Im Projekt <b>„Aus Laborproben übernehmen …“</b>: die LabelKit-Proben anhaken, von denen ein Rest im Büro bleibt → „Als Rückstellprobe übernehmen“. Daraus wird z. B. <b>„R2 · Rest von Probe 4“</b>; Was und Raum/Ort kommen aus LabelKit und werden nur dort geändert.</label></li>
-        <li><input type="checkbox" id="lg2b"><label for="lg2b">Ohne Laborprobe: <b>„+ Rückstellprobe“</b> (in der Übersicht „+ Rückstellprobe … (Projekt wählen)“).</label></li>
-        <li><input type="checkbox" id="lg2c"><label for="lg2c"><b>Gelb = Pflicht:</b> Was, Raum/Ort, Probenahme (vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute, ab LagerKit 0.3.1; oben stehen dann alle Termine), Regalplatz. Raum/Ort wie immer von groß nach klein (<a href="#wischprobe">Probenbezeichnung</a>).</label></li>
-        <li><input type="checkbox" id="lg2d"><label for="lg2d">Unten bei der gewählten Probe: Oberfläche/Attribute, Behälter, <b>„Notiz / warum aufbewahrt“</b> und der Haken <b>„Asbest / schadstoffhaltig (Verdacht)“</b>. „Asbest nachgewiesen“ holt LagerKit selbst aus ResultKit.</label></li>
+        <li><input type="checkbox" id="lg2a"><label for="lg2a"><b>Wie in LabelKit</b> (ab LagerKit 0.4.0): im Projekt oben die Probenart als <b>Kachel</b> wählen – PAK-Wischproben, Chlorid-Wischproben, Asbestproben, Brandgeruch oder Sonstige Proben – dann <b>„+ Probe“</b>, <b>„+ 5“</b> oder <b>„Vorbelegung …“</b> (mehrere auf einmal). Die Spalten sind dieselben wie in LabelKit; hinten in <b>Grün</b> stehen die Lager-Spalten „Aufbewahren bis“ und „Regalplatz“. In der Übersicht ohne Projekt: „+ Rückstellprobe … (Projekt wählen)“.</label></li>
+        <li><input type="checkbox" id="lg2b"><label for="lg2b">Schritt für Schritt: <b>„Geführte Eingabe“</b> (<b>Strg+Shift+E</b>, Enter = weiter, Esc = beenden) – fragt Feld für Feld wie in LabelKit und zum Schluss den Regalplatz. Rest von einer Laborprobe: <b>„+ Aus Laborproben übernehmen …“</b>, Proben anhaken → „Als Rückstellprobe übernehmen“. Daraus wird z. B. <b>„R2 · Rest von Probe 4“</b>; die Angaben kommen aus LabelKit und werden nur dort geändert.</label></li>
+        <li><input type="checkbox" id="lg2c"><label for="lg2c"><b>Gelb = Pflicht:</b> Raum/Ort (bei „Sonstige Proben“ auch Was), Probenahme (vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute), Regalplatz. Gleiche Probenahme und „Von“ stehen oben bei <b>„Für alle Proben gleich“</b>; „Spalten zeigen“ holt sie in die Liste. Raum/Ort wie immer von groß nach klein (<a href="#wischprobe">Probenbezeichnung</a>).</label></li>
+        <li><input type="checkbox" id="lg2d"><label for="lg2d">Klick auf eine Zeile zeigt die Probe unten als <b>Karte</b>: <b>Kopieren</b>, Behälter, <b>„Notiz / warum aufbewahrt“</b> und der Haken <b>„Asbest / schadstoffhaltig (Verdacht)“</b>. „Asbest nachgewiesen“ holt LagerKit selbst aus ResultKit. Proben von vor LagerKit 0.4.0 stehen unter <b>„Sonstige Proben“</b> und bleiben, wie sie sind.</label></li>
       </ul>
     </div><div>
       <div class="tipp">LagerKit speichert von selbst (unten links „✓ gespeichert“). Die Datei liegt im Projekt in <code>_Spektron/LagerKit</code>.</div>
@@ -3402,7 +3402,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.59.0';
+const VERSION = '0.60.0';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

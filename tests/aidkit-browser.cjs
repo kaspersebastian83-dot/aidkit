@@ -109,7 +109,11 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#app-berichtkit [data-schritt="4"] input[type=checkbox]').count(), 4, 'BerichtKit Schritt 4: keine neuen Haken');
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /Im Bericht.*ursprünglichen Datum.*als Rückstellprobe aufbewahrt/s);
     // 0.50.2 (LagerKit 0.3.1): Probenahme bei mehreren Terminen (Schritt 2) und die 14-Tage-Zeile samt Frage (Schritt 9), ohne neue Haken
-    assert.match(await page.locator('label[for="lg2c"]').textContent(), /vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute, ab LagerKit 0\.3\.1/);
+    assert.match(await page.locator('label[for="lg2c"]').textContent(), /vorbelegt mit dem Ortstermin – bei mehreren Terminen wie in LabelKit mit dem neuesten bis heute\)/);
+    // LagerKit 0.4.0: Erfassen wie LabelKit (Kacheln, Geführte Eingabe, Lager-Spalten)
+    assert.match(await page.locator('label[for="lg2a"]').textContent(), /Wie in LabelKit \(ab LagerKit 0\.4\.0\).*Kachel.*„\+ Probe“.*„Vorbelegung …“.*Grün/);
+    assert.match(await page.locator('label[for="lg2b"]').textContent(), /„Geführte Eingabe“ \(Strg\+Shift\+E.*„\+ Aus Laborproben übernehmen …“/);
+    assert.match(await page.locator('label[for="lg2d"]').textContent(), /Kopieren.*„Sonstige Proben“/);
     assert.match(await page.locator('#app-lagerkit [data-schritt="9"]').textContent(), /seit … in LabelKit übernommen, aber noch kein Laborauftrag.*nach 14 Tagen.*Laborauftrag gespeichert\?/s);
     assert.equal(await page.locator('nav a[href="#app-lagerkit"]').getAttribute('aria-current'), 'page');
     // 0.50.3 (LabelKit 5.7.3): Brandgeruch-Tipp in LabelKit Schritt 6 nennt das Prüfdatum (nicht mehr von selbst eingetragen), ohne neue Haken
