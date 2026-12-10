@@ -92,6 +92,8 @@ const root = path.join(__dirname, '..');
       assert.ok(!/100\s*%|Ränder|Kopf- und Fußzeilen/.test(tipp), 'Rolle: Direktdruck-Einstellungen erst nach dem Versuch am Drucker');
     assert.equal(await rolleDruck.locator('a').getAttribute('href'), '../labelkit/docs/rolle-testetiketten/Pruefetikett_Rolle_50x30.html');
     assert.equal(await page.locator('#app-labelkit [data-schritt="7"] input[type=checkbox]').count(), 5, 'LabelKit Schritt 7: keine neuen Haken (Rolle)');
+    // 0.61.0 (LabelKit 5.10.0): nur neue Etiketten, Startfeld auf dem angebrochenen Bogen – als Tipp, ohne neuen Haken
+    assert.match(await page.locator('#app-labelkit [data-schritt="7"] .tipp').filter({ hasText: 'Nur neue Etiketten' }).innerText(), /Welche Etiketten\? Nur neue · Alle.*Neue Etiketten drucken →.*Beginnen bei Feld.*angebrochenen Bogen wieder einlegen.*Neuer Bogen.*Alle/s);
     // 0.50.1 (FotoKit 2.7.2): Satz zur Rückfrage bei nahem Termin im Punkt „Mehrere Ortstermine“, ohne neuen Haken
     assert.match(await page.locator('label[for="fk2e"]').textContent(), /Mehrere Ortstermine.*fragt FotoKit ab 2\.7\.2 zuerst „Termin 2 war am 27\.11\.2026 – gehören die Fotos dazu\?“.*„Ja, Termin 2“.*„Neuen Termin … anlegen“.*legt „Anlegen“ ihn in den Projektdaten an/s);
     // 0.50.0 (PlanKit 2.10.0): Tipp „Geräte und Einbauten einzeichnen“ in PlanKit Schritt 3, ohne neue Haken
