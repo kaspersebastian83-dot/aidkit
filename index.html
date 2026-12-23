@@ -693,7 +693,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="ue4c"><label for="ue4c">Drei weitere Fotos ebenso beschreiben – die Aufschrift sagt, was drauf ist. Bei „Küche Decke verrußt“ unter <b>„Gehört zu Probe“</b> P1 wählen.</label></li>
         <li><input type="checkbox" id="ue4d"><label for="ue4d">Unten rechts <b>„Bilddokumentation erstellen →“</b>, das Deckblatt ansehen (alles vorbelegt) → <b>„PDF erstellen“</b>.</label></li>
       </ul>
-      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In „Fotos“ liegt „Bilddokumentation_26.99…_ÜBUNG Musterstraße Musterstadt_&lt;JJJJ-MM-TT&gt;.pdf“, im Kopfband steht bei Fotos ein ✓.</p>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In „Fotos“ liegt „Bilddokumentation_26.99…_&lt;JJJJ-MM-TT&gt;.pdf“, im Kopfband steht bei Fotos ein ✓.</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="fotokit" hidden></p>
     </div><div>
       <div class="tipp">Fotos ohne Beschreibung kommen ohne Beschriftung mit. Für die Übung reichen vier.</div>
@@ -1912,7 +1912,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="fk7a"><label for="fk7a">Bei Bedarf <b>„Einstellungen“</b> aufklappen: Bildqualität, „Bilder pro Seite“, „max. Dateigröße“, „neuer Abschnitt beginnt auf neuer Seite“, „nur Fotos mit Beschreibung“ – dann <b>„PDF erstellen“</b>.</label></li>
-        <li><input type="checkbox" id="fk7b"><label for="fk7b">Das PDF liegt in „Fotos“, z. B. <code>Bilddokumentation_26.0123_Köln_2026-10-19.pdf</code>; große Dokus werden in Teile bis 14 MB geteilt.</label></li>
+        <li><input type="checkbox" id="fk7b"><label for="fk7b">Das PDF liegt in „Fotos“, z. B. <code>Bilddokumentation_26.0123_2026-10-19.pdf</code> (Projektnummer und Datum; ältere PDFs mit Ort im Namen gelten weiter); große Dokus werden in Teile bis 14 MB geteilt.</label></li>
         <li><input type="checkbox" id="fk7c"><label for="fk7c">Ältere PDFs werden nie überschrieben – es wird „(2)“ angehängt. Fotos nachgereicht? Einlesen und die Bilddokumentation einfach neu erstellen – BerichtKit nimmt automatisch die neueste als Anlage.</label></li>
         <li><input type="checkbox" id="fk7d"><label for="fk7d">Optional <b>„Mehr …“ › „ZIP für KI exportieren …“</b> – Fotos mit neuen Namen plus Anweisung für eine KI.</label></li>
       </ul>
@@ -3403,7 +3403,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.62.0';
+const VERSION = '0.62.1';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

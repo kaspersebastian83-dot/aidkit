@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.62.1** – FotoKit 2.19.0: Die Bilddokumentation heißt kürzer `Bilddokumentation_<Projektnummer>_<Datum>.pdf`. Angepasst: großer Übungsfall Schritt 4, FotoKit Schritt 6.
 - **0.62.0** – BerichtKit 1.38.0 / Projektzentrale 1.72.0: Bericht mit Lücken wird als „…_ENTWURF.docx“ gespeichert, „Entwurf ist fertig“ in der Projektzentrale gibt ihm den fertigen Namen. Angepasst: großer Übungsfall Schritt 8/9, „Zweiter Ortstermin“ Schritt 9/10, BerichtKit Schritt 8/9, Projektzentrale Schritt 6, Übergabe ans Büro.
 - **0.61.0** – LabelKit 5.10.0: LabelKit Schritt 7 ergänzt – nach Nachträgen nur die neuen Etiketten drucken („Welche Etiketten? Nur neue · Alle“) und auf einem angebrochenen Bogen ab „Beginnen bei Feld …“ weiterdrucken.
 - **0.60.0** – LagerKit 0.4.0: Schritt 2 neu – Rückstellproben erfassen wie in LabelKit (Kacheln je Probenart, „+ Probe“/„+ 5“/„Vorbelegung …“, Geführte Eingabe Strg+Shift+E, grüne Lager-Spalten, „Für alle Proben gleich“, Karte mit Kopieren); alte Proben unter „Sonstige Proben“.
