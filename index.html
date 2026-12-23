@@ -1790,7 +1790,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="lk7a"><label for="lk7a">Unten rechts <b>„Weiter zu Etiketten →“</b> – Schritt ② zeigt die Etiketten aller Probenarten untereinander.</label></li>
         <li><input type="checkbox" id="lk7b"><label for="lk7b"><b>„Alle Etiketten drucken →“</b> – oder je Art „Nur diese drucken“ bzw. „Als PDF“ (für den Bypass-Druck empfohlen).</label></li>
-        <li><input type="checkbox" id="lk7c"><label for="lk7c">Druck: <b>Skalierung 100 %</b>, <b>Ränder: keine</b>, Papierfach „Bypass / Manuell“ (unter „Mehr …“ › „Druckeinstellungen …“).</label></li>
+        <li><input type="checkbox" id="lk7c"><label for="lk7c">Druck auf den <b>Bogen A4</b>: <b>Skalierung 100 %</b>, <b>Ränder: keine</b>, Papierfach „Bypass / Manuell“ (unter „Mehr …“ › „Druckeinstellungen …“). Für die <b>Rolle</b> gelten andere Einstellungen, siehe Hinweis „Auf die Rolle drucken“.</label></li>
         <li><input type="checkbox" id="lk7d"><label for="lk7d">Bohrkerne: hier auch <b>„✂ Schnittpläne drucken“</b> – je Kern ein Blatt, dem Kern beilegen.</label></li>
         <li><input type="checkbox" id="lk7e"><label for="lk7e"><b>Zweite Probenrunde (Nachauftrag):</b> Gab es schon einen Laborauftrag, fragt LabelKit beim ersten Öffnen von ② oder ③ einmal <b>„Welche Proben sind schon beim Labor?“</b> – Vorschlag aus den Laborübergaben in „Laboraufträge“, mit „ändern …“ prüfen, dann <b>„Übernehmen“</b> – oder <b>„Noch nichts beim Labor“</b>. Gibt es keine Laborübergabe-Datei (nur kopiert), steht dort „Nicht sicher“ und die Haken sind gleich offen. Oben steht danach <b>„Welche Proben?“</b> mit <b>„Nachauftrag: nur die neuen“</b> vorgewählt – gedruckt werden nur deren Etiketten.</label></li>
       </ul>
@@ -3403,7 +3403,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.62.1';
+const VERSION = '0.62.3';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
