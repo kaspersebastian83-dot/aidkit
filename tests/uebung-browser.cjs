@@ -517,7 +517,7 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
 
     // ---- 5. „Im Projekt gesehen ✓“ aus Dateien, wie die Apps sie schreiben ----
     const schrittVorher = await popup.locator('#uebung .schritt.aktiv h2').innerText();
-    await schreibe([...U, 'Fotos', 'Bilddokumentation_26.9901_ÜBUNG Musterstraße Musterstadt_2026-12-02.pdf'], '%PDF-1.4 erfunden');
+    await schreibe([...U, 'Fotos', 'Bilddokumentation_26.9901_2026-12-02.pdf'], '%PDF-1.4 erfunden');
     await schreibe([...U, '_Spektron', 'PlanKit', 'Probenplan 26.9901 ÜBUNG Musterstraße Musterstadt Ric.probenplan'], '{}');
     await schreibe([...U, 'Mitteilungen', '1._Mitteilung_26.9901.docx'], 'erfunden');
     await schreibe([...U, '_Spektron', 'Buero', 'aufgaben', 'a-1.json'], JSON.stringify({ format: 'spektron-buerokit', version: 1, typ: 'aufgabe', id: 'a-1', art: 'gutachten', projekt: { name: RUNDE, nr: '26.9901' } }));
