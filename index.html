@@ -1594,8 +1594,8 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-kopf"><h2>2 · Projekt finden</h2><span class="ort buero">Büro</span></div>
     <div class="schritt-grid"><div>
       <ul class="check">
-        <li><input type="checkbox" id="pz2a"><label for="pz2a">Links oben in <b>„Suchen: Nummer oder Ort …“</b> tippen – gesucht wird im ganzen Ordnernamen.</label></li>
-        <li><input type="checkbox" id="pz2b"><label for="pz2b">Mit <b>„Meine“</b> und den Jahren „Alle“ / „2026“ … eingrenzen. Die Liste ist gruppiert: <b>Braucht dich</b> · <b>Läuft</b> (Labor oder Büro sind dran) · <b>Abgeschlossen</b> · ganz unten zugeklappt <b>„Vor Spektron“</b>: Projekte vor dem Spektron-Start (26.0560) ohne „Jetzt dran“. Arbeitet eine Spektron-App darin (Laborauftrag aus LabelKit, Ergebnisse aus ResultKit, Übergabe ans Büro, BelegKit), rückt es von selbst nach oben; sonst im Projekt <b>„In Spektron übernehmen“</b>.</label></li>
+        <li><input type="checkbox" id="pz2a"><label for="pz2a">Links oben in <b>„Suchen: Nummer oder Ort …“</b> tippen – gesucht wird im ganzen Ordnernamen, immer über alle Projekte. <b>Enter</b> öffnet den ersten Treffer.</label></li>
+        <li><input type="checkbox" id="pz2b"><label for="pz2b">Mit <b>„Mein Tisch | Kalender | Alle“</b> umschalten. <b>„Mein Tisch“</b> zeigt deine Projekte, deren Mappe bei dir liegt; neue erscheinen von selbst. <b>„Kalender“</b> zeigt sie nach Ortstermin. <b>„Alle“</b> zeigt auch die Projekte der anderen, ganz unten zugeklappt <b>„Vor Spektron“</b>: Projekte vor dem Spektron-Start (26.0560) ohne „Jetzt dran“. Arbeitet eine Spektron-App darin (Laborauftrag aus LabelKit, Ergebnisse aus ResultKit, Übergabe ans Büro, BelegKit), rückt es von selbst nach oben; sonst im Projekt <b>„In Spektron übernehmen“</b>.</label></li>
         <li><input type="checkbox" id="pz2c"><label for="pz2c">Links oben bei <b>„Ich bin …“</b> den eigenen Namen wählen. Die Startseite <b>„☀ Heute für dich“</b> zeigt dann deine Projekte, bei denen ein Schritt bei dir liegt – Karte anklicken öffnet das Projekt.</label></li>
         <li><input type="checkbox" id="pz2d"><label for="pz2d">Im Projektkopf <b>„Zuständig“</b> prüfen – eine Änderung steht in <code>_Projekt.json</code>, der Ordnername bleibt.</label></li>
       </ul>
@@ -1659,7 +1659,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       </ul>
     </div><div>
       <div class="tipp">Bei <b>mehreren Mitteilungen</b> zeigt die Karte die <b>Anlagen der gewählten Mitteilung</b>: Nummer, Art, Datei und woher sie kommt (aus BerichtKit, aus dem Termin, noch in keiner Mitteilung, von Hand). Jede Zeile lässt sich bis zur Übergabe ändern oder entfernen, „+ Datei zuordnen“ nimmt weitere dazu, Fehlendes steht gelb. Übergeben wird nur mit der Word-Datei dieser Mitteilung; eine versandte Mitteilung zeigt nur, was hinausging. Die Anlagen gehen immer in der Reihenfolge des Berichts ans Büro (Prüfberichte, Bilddokumentation, Probenplan, Weiteres) – auch bei nur einer Mitteilung (ab Projektzentrale 1.54.0). Den <b>Probenplan</b> schlägt sie je Mitteilung nach deren Ortstermin vor („aus Termin 20.08.“, ab 1.56.0 mit PlanKit 2.7.0); ein eigener Plan, dessen Termin im Namen nicht lesbar ist, steht gelb als „nicht zugeordnet“ – in PlanKit neu ausgeben. Umfasst eine Mitteilung alle Ortstermine, schlägt sie zuerst die Bilddokumentation und die Anlage Probenahme „alle Termine“ vor, sonst die des jeweiligen Tages (ab 1.57.0).</div>
-      <div class="tipp">Die Papiermappe geht wie immer ans Büro. Die Karte „Ans Büro“ zeigt danach, was noch offen ist (Gegenlesen · PDF · Versand · Rechnung). Stellt das Büro eine <b>Rückfrage</b>, steht sie oben am Projekt – dort direkt beantworten.</div>
+      <div class="tipp">Die Papiermappe geht wie immer ans Büro. Ohne BüroKit genügt im Projekt ein Klick auf <b>„Mappe abgegeben“</b>: Das Projekt verschwindet von „Mein Tisch“ und kommt bei einer Rückfrage, einem neuen Prüfbericht oder einem neuen Ortstermin von selbst zurück (ab Projektzentrale 1.73.0). Die Karte „Ans Büro“ zeigt danach, was noch offen ist (Gegenlesen · PDF · Versand · Rechnung). Stellt das Büro eine <b>Rückfrage</b>, steht sie oben am Projekt – dort direkt beantworten.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="7" data-titel="Büro">
@@ -3403,7 +3403,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.62.6';
+const VERSION = '0.62.7';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
