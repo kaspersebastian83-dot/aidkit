@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.62.5** – Projektzentrale 1.73.0: „Mein Tisch | Kalender | Alle“ statt „Meine“ und Jahre, „Mappe abgegeben“. Angepasst: Projektzentrale Schritte 2 und 6.
 - **0.62.4** – LabelKit 5.19.2 / AsbestKit 1.29.1: Reduzierte Laborproben bei Haufwerken PN 98 nennt „Vor Ort“ jetzt über 700 m³ (LAGA PN 98, Tabelle 2), nicht mehr ab 500 m³.
 - **0.62.3** – FotoKit 2.19.0: Die Bilddokumentation heißt kürzer `Bilddokumentation_<Projektnummer>_<Datum>.pdf`. Angepasst: großer Übungsfall Schritt 4, FotoKit Schritt 6.
 - **0.62.2** – LabelKit Schritt 7: Druckeinstellungen „Skalierung 100 %, Bypass“ gelten nur für den Bogen A4; für die Rolle Verweis auf den Hinweis „Auf die Rolle drucken“.
