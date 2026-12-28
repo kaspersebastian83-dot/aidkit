@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.62.4** – LabelKit 5.19.2 / AsbestKit 1.29.1: Reduzierte Laborproben bei Haufwerken PN 98 nennt „Vor Ort“ jetzt über 700 m³ (LAGA PN 98, Tabelle 2), nicht mehr ab 500 m³.
 - **0.62.3** – FotoKit 2.19.0: Die Bilddokumentation heißt kürzer `Bilddokumentation_<Projektnummer>_<Datum>.pdf`. Angepasst: großer Übungsfall Schritt 4, FotoKit Schritt 6.
 - **0.62.2** – LabelKit Schritt 7: Druckeinstellungen „Skalierung 100 %, Bypass“ gelten nur für den Bogen A4; für die Rolle Verweis auf den Hinweis „Auf die Rolle drucken“.
 - **0.62.0** – BerichtKit 1.38.0 / Projektzentrale 1.72.0: Bericht mit Lücken wird als „…_ENTWURF.docx“ gespeichert, „Entwurf ist fertig“ in der Projektzentrale gibt ihm den fertigen Namen. Angepasst: großer Übungsfall Schritt 8/9, „Zweiter Ortstermin“ Schritt 9/10, BerichtKit Schritt 8/9, Projektzentrale Schritt 6, Übergabe ans Büro.
