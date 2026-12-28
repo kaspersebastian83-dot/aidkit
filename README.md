@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.62.8** – LabelKit 5.19.4 / AsbestKit 1.29.3: LAGA PN 98, Tabelle 2 hat Zeilen bis 1.200 m³ und gibt danach eine Regel vor; „über 700 m³ fortgeschrieben – fachlich prüfen“ entfällt.
 - **0.62.6** – LabelKit 5.19.3 / AsbestKit 1.29.2: Bei Haufwerken PN 98 über 700 m³ heißt es „Sammelprobenkonzept nach Tabelle 2 (bei nachgewiesener Homogenität)“ statt „im Ausnahmefall reduzieren“.
 - **0.62.4** – LabelKit 5.19.2 / AsbestKit 1.29.1: Reduzierte Laborproben bei Haufwerken PN 98 nennt „Vor Ort“ jetzt über 700 m³ (LAGA PN 98, Tabelle 2), nicht mehr ab 500 m³.
 - **0.62.3** – FotoKit 2.19.0: Die Bilddokumentation heißt kürzer `Bilddokumentation_<Projektnummer>_<Datum>.pdf`. Angepasst: großer Übungsfall Schritt 4, FotoKit Schritt 6.
