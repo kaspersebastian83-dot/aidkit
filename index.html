@@ -515,7 +515,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="b5a"><label for="b5a">In der Projektzentrale die Kachel <b>„Fotos“</b> – FotoKit öffnet den Ordner „Fotos“.</label></li>
         <li><input type="checkbox" id="b5b"><label for="b5b">Je Bild <b>Beschreibung</b>, optional <b>Abschnitt</b> (z. B. „Küche“, gilt für die folgenden Bilder) und <b>Probe-Nr.</b> (z. B. „P1“, bei Bohrkernen die Kern-ID wie „EG-WZ-B-7“). Enter springt weiter.</label></li>
         <li><input type="checkbox" id="b5c"><label for="b5c">Unbrauchbare Bilder <b>aussortieren</b> (Alt+X), schiefe <b>drehen</b> (Alt+R), Reihenfolge ziehen oder „nach Abschnitt“ bzw. „nach Probe“ sortieren.</label></li>
-        <li><input type="checkbox" id="b5e"><label for="b5e"><b>Deckblatt</b> prüfen: Im Dialog von „Bilddokumentation erstellen →“ (nächster Punkt) zeigt die Zahl neben „Deckblatt“, wie viele Pflichtangaben fehlen (u. a. <b>Anlagen-Nr.</b>, z. B. „Anlage 3“). Leere Felder lässt das PDF weg.</label></li>
+        <li><input type="checkbox" id="b5e"><label for="b5e"><b>Deckblatt</b> prüfen: Im Dialog von „Bilddokumentation erstellen →“ (nächster Punkt) zeigt die Zahl neben „Deckblatt“, wie viele Pflichtangaben fehlen (z. B. das <b>Schadendatum</b>). Leere Felder lässt das PDF weg. Der <b>Anlagenname</b> ist schon ausgefüllt.</label></li>
         <li><input type="checkbox" id="b5d"><label for="b5d"><b>Bilddokumentation erstellen …</b> → PDF im Büro-Design (wird automatisch in Dateien ≤ 14 MB geteilt). <b>Umbenennen</b> ist ein eigener Schritt.</label></li>
       </ul>
     </div><div>
@@ -1900,7 +1900,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="fk5a"><label for="fk5a">Unten rechts <b>„Bilddokumentation erstellen →“</b> – der Dialog zeigt zuerst das <b>Deckblatt</b>.</label></li>
-        <li><input type="checkbox" id="fk5b"><label for="fk5b">Die <b>gelben „Pflicht“-Felder</b> ausfüllen: Anlagen-Nr., Objekt / Adresse, Schadendatum („nicht bekannt“ geht), Ortstermin, Sachverständiger; dazu Projektnummer und Schadenereignis.</label></li>
+        <li><input type="checkbox" id="fk5b"><label for="fk5b">Die <b>gelben „Pflicht“-Felder</b> ausfüllen: Objekt / Adresse, Schadendatum („nicht bekannt“ geht), Ortstermin, Sachverständiger; dazu Projektnummer und Schadenereignis. Der <b>Anlagenname</b> ist mit dem Dateinamen vorausgefüllt und steht so auch auf dem Deckblatt und im Bericht unter „Anlagen“; wer ihn ändert, lässt „Bilddokumentation“ vorn stehen.</label></li>
         <li><input type="checkbox" id="fk5c"><label for="fk5c">Die <b>gelbe Zahl neben „Deckblatt“</b> zeigt, wie viele Pflichtangaben noch fehlen.</label></li>
       </ul>
     </div><div>
@@ -1912,7 +1912,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="fk7a"><label for="fk7a">Bei Bedarf <b>„Einstellungen“</b> aufklappen: Bildqualität, „Bilder pro Seite“, „max. Dateigröße“, „neuer Abschnitt beginnt auf neuer Seite“, „nur Fotos mit Beschreibung“ – dann <b>„PDF erstellen“</b>.</label></li>
-        <li><input type="checkbox" id="fk7b"><label for="fk7b">Das PDF liegt in „Fotos“, z. B. <code>Bilddokumentation_26.0123_2026-10-19.pdf</code> (Projektnummer und Datum; ältere PDFs mit Ort im Namen gelten weiter); große Dokus werden in Teile bis 14 MB geteilt.</label></li>
+        <li><input type="checkbox" id="fk7b"><label for="fk7b">Das PDF liegt in „Fotos“, z. B. <code>Bilddokumentation_26.0123_2026-10-19.pdf</code> (Projektnummer und Datum; ältere PDFs mit Ort im Namen gelten weiter); mit Asbest-Fotos als eigener Doku kommt eine zweite mit <code>_Asbest</code> am Ende dazu; große Dokus werden in Teile bis 14 MB geteilt.</label></li>
         <li><input type="checkbox" id="fk7c"><label for="fk7c">Ältere PDFs werden nie überschrieben – es wird „(2)“ angehängt. Fotos nachgereicht? Einlesen und die Bilddokumentation einfach neu erstellen – BerichtKit nimmt automatisch die neueste als Anlage.</label></li>
         <li><input type="checkbox" id="fk7d"><label for="fk7d">Optional <b>„Mehr …“ › „ZIP für KI exportieren …“</b> – Fotos mit neuen Namen plus Anweisung für eine KI.</label></li>
       </ul>
@@ -3403,7 +3403,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.62.8';
+const VERSION = '0.62.9';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
