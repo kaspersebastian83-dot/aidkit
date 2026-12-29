@@ -1602,6 +1602,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     </div><div>
       <div class="uebung quiz" data-quiz="pz-ordner"><h3>Kurz üben: Wie liest die Projektzentrale den Ordnernamen?</h3></div>
       <div class="tipp">Beim Start ist das zuletzt in einer App geöffnete Projekt schon vorgewählt.</div>
+      <div class="tipp"><b>Zwei Projekte gleichzeitig</b> (ab Projektzentrale 1.74.0), z. B. Gebäude und Inventar: oben im Projekt <b>„↗ In neuem Fenster öffnen“</b> oder links in der Liste <b>Strg + Klick</b> auf das andere Projekt. Jedes Fenster öffnet seine eigenen Apps; der Fenstertitel nennt das Projekt. Wer dagegen im selben Fenster das Projekt wechselt und z. B. LabelKit öffnet, sieht dort das neue Projekt statt des alten.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="3" data-titel="Projektdaten">
@@ -3403,7 +3404,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.62.9';
+const VERSION = '0.62.10';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
