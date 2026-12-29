@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.62.10** – Projektzentrale 1.74.0: „↗ In neuem Fenster öffnen“ und Strg + Klick für zwei Projekte gleichzeitig. Angepasst: Projektzentrale Schritt 2.
 - **0.62.9** – FotoKit 2.21.0: „Anlagenname“ (= Dateiname, vorausgefüllt) statt „Anlagen-Nr.“; Zusatz `_Asbest` bei getrennter Asbest-Doku genannt. Angepasst: Durchlauf Schritt 5, FotoKit Schritte 5 und 6.
 - **0.62.8** – LabelKit 5.19.4 / AsbestKit 1.29.3: LAGA PN 98, Tabelle 2 hat Zeilen bis 1.200 m³ und gibt danach eine Regel vor; „über 700 m³ fortgeschrieben – fachlich prüfen“ entfällt.
 - **0.62.7** – Projektzentrale 1.73.0: „Mein Tisch | Kalender | Alle“ statt „Meine“ und Jahre, „Mappe abgegeben“. Angepasst: Projektzentrale Schritte 2 und 6.
