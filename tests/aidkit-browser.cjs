@@ -99,6 +99,8 @@ const root = path.join(__dirname, '..');
     // 0.50.0 (PlanKit 2.10.0): Tipp „Geräte und Einbauten einzeichnen“ in PlanKit Schritt 3, ohne neue Haken
     assert.match(await page.locator('#app-plankit [data-schritt="3"] #pk-objekt').textContent(), /Geräte und Einbauten einzeichnen.*ab PlanKit 2\.10\.0.*„◫ Objekt“.*Rechteck.*Rund.*Kabeltrasse.*Namensliste.*Griff unten rechts.*Duplizieren.*Skizze.*jeder Ausgabe.*Nachzeichnen.*nur am Bildschirm.*nichts vom Objekt.*PlanKit 2\.10\.0.*neu/s);
     assert.equal(await page.locator('#app-plankit [data-schritt="3"] input[type=checkbox]').count(), 4, 'PlanKit Schritt 3: keine neuen Haken');
+    // 0.62.11 (PlanKit 2.16.0): Tipp „Pläne sortieren“ in PlanKit Schritt 3, ohne neue Haken
+    assert.match(await page.locator('#app-plankit [data-schritt="3"] #pk-sortieren').textContent(), /Pläne sortieren.*ab PlanKit 2\.16\.0.*ziehen.*Handy und Tablet.*sechs Punkten.*„↑ Nach oben“.*„↓ Nach unten“.*PDF.*Anlage Probenahme.*Strg\+Z.*neu ausgeben/s);
     // 0.49.2 (PlanKit 2.8.0): Tipp „Plan schon gezeichnet, Ergebnisse kommen später“ in PlanKit Schritt 5, ohne neue Haken;
     // Station 6 der Nebentour „Zweiter Ortstermin“ bleibt (neue Proben → dort weiter „Neuerer Laborstand …“ / „Proben übernehmen …“)
     assert.match(await page.locator('#app-plankit [data-schritt="5"] #pk-ergebnisse-spaeter').textContent(), /Plan schon gezeichnet, Ergebnisse kommen später.*ab PlanKit 2\.8\.0.*„Ergebnisse sind da – 3 gesetzte Punkte können jetzt eingefärbt werden\.“.*„Ergebnisse an die Punkte übernehmen →“.*„Werte an 3 Punkte übernehmen“.*Punkte bleiben, wo sie sind.*Ergebniskarte.*Anlage Probenahme ohne die Werte.*ab PlanKit 2\.9\.0/s);
