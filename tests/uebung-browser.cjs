@@ -285,6 +285,7 @@ const until = async (fn, was, ms = 20000) => { const ende = Date.now() + ms; for
       await until(async () => (await aw.locator('input[data-seiten="0"]').inputValue()) === String(PDF_SEITEN), 'Seiten übernommen');
       await aw.locator('button[data-tab="abrechnung"]').click(); await aw.locator('.ok', { hasText: '✓ Keine offenen Punkte.' }).waitFor({ timeout: 15000 });
       assert.match(await txt(aw.locator('#seite')), new RegExp(`${PDF_SEITEN} Berichtsseiten, 8 Fotos`));
+      assert.match(await txt(aw.locator('#standAlt')), new RegExp(`Das Büro hat noch den alten Stand .*Seiten 0 → ${PDF_SEITEN}`), 'wie in Schritt 4 beschrieben (BelegKit 1.19.0)');
       await aw.locator('#aStand').click();
       await until(async () => /26-9901_Aufwand_\d{4}-\d{2}-\d{2}_2\.json/.test(await aw.locator('#status').textContent()), 'Stand 2');
       await until(async () => { await zurueckB(ab); return (await gesehenB(ab)).stand2; }, 'Zweiter Stand gesehen');

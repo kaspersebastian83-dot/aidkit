@@ -33,6 +33,7 @@ Neues Raumkürzel: in `konventionen.js` unter `RAEUME` ergänzen – Handbuch, B
 
 ## Versionen
 
+- **0.62.13** – BelegKit 1.19.0: gelbe Felder mit Notiz („7:30“ → „bitte 7,5“), Rolle „— bitte wählen —“, Zuordnung mit „Rückgängig“, Seitenzahl ≠ PDF, „Das Büro hat noch den alten Stand …“. Angepasst: BelegKit Schritte 3 bis 7 mit einer Übungsfrage, Abrechnung mit BelegKit Schritte 2 und 4, Übergabe ans Büro Schritt 1. Berichtigt: Die Meldung „✓ gespeichert“ steht in BelegKit oben, nicht unten.
 - **0.62.12** – FotoKit 2.28.0: Enter behält beim Beschreiben nur das Getippte, ein Vorschlag wird mit Tab übernommen („P7“ + Enter wie bisher). Angepasst: FotoKit Schritt 3 mit Übungsfeld und Frage.
 - **0.62.11** – PlanKit 2.16.0: Tipp „Pläne sortieren“ (ziehen, „Nach oben“/„Nach unten“; Reihenfolge gilt für PDF und Anlage). Angepasst: PlanKit Schritt 3.
 - **0.62.10** – Projektzentrale 1.74.0: „↗ In neuem Fenster öffnen“ und Strg + Klick für zwei Projekte gleichzeitig. Angepasst: Projektzentrale Schritt 2.

@@ -202,6 +202,15 @@ const root = path.join(__dirname, '..');
     const dq = page.locator('[data-quiz="da-rolle"]');
     await dq.locator('[data-a="0"]').click(); assert.match(await dq.locator('.antwort').innerText(), /Richtig\./);
     assert.equal(await page.locator('nav a[href="#app-datenarchiv"]').count(), 1);
+    // 0.62.13 (BelegKit 1.19.0): Hinweise der Abrechnung als Tipps, ohne neue Haken (Anzahl unten: 24)
+    await page.goto(base + '#app-belegkit'); const bkTipp = (n, id) => page.locator(`#app-belegkit [data-schritt="${n}"] #${id}`).textContent();
+    assert.match(await bkTipp(3, 'bk-gelb'), /zählt nicht.*ab BelegKit 1\.19\.0.*„7:30“.*„bitte 7,5“.*„184 km“.*„nur die Zahl“.*„7\.30“.*7,3 Stunden/s);
+    assert.match(await bkTipp(3, 'bk-rolle'), /„— bitte wählen —“.*„Personen“.*ohne Rolle zählen die Stunden nicht/s);
+    assert.match(await bkTipp(5, 'bk-zuordnung'), /sofort für alle Projekte.*„Rückgängig“.*„Neu einlesen“/s);
+    assert.match(await bkTipp(7, 'bk-seiten'), /„18 übernehmen“.*„14 ist richtig“/s); assert.match(await bkTipp(7, 'bk-stand-alt'), /Das Büro hat noch den alten Stand.*„💾 Stand speichern“.*BüroKit/s);
+    await page.locator('#app-belegkit .schritte [data-geh="3"]').click(); const km = page.locator('[data-quiz="bk-km"]');
+    for (const a of [1, 0]){ await km.locator(`[data-a="${a}"]`).click(); await km.locator('.quiz-weiter').click(); }
+    await km.locator('[data-a="2"]').click(); assert.match(await km.locator('.antwort').innerText(), /Nicht ganz/); await km.locator('[data-a="1"]').click(); assert.match(await km.locator('.antwort').innerText(), /Richtig\..*7,3 Stunden/s);
     // Übung BelegKit: einzelne Antwort, richtig → nächste Frage
     await page.goto(base + '#app-belegkit'); await page.locator('#app-belegkit .schritte [data-geh="5"]').click();
     const q = page.locator('[data-quiz="bk-proben"]');

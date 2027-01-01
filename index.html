@@ -861,10 +861,10 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="ub2a"><label for="ub2a">In der Projektzentrale die Kachel <b>„Abrechnung“</b> – oder hier „BelegKit öffnen ↗“. Oben steht „Übung &lt;dein Kürzel&gt; › 26.99… ÜBUNG Musterstraße Musterstadt …“.</label></li>
         <li><input type="checkbox" id="ub2b"><label for="ub2b">Reiter <b>„Meine Zeiten“</b> → <b>„+ Ortstermin“</b> – das Datum ist schon der Ortstermin. „Stunden“ <code>6</code>, „km“ <code>84</code>, „Spesen Tage“ <code>1</code>.</label></li>
-        <li><input type="checkbox" id="ub2c"><label for="ub2c"><b>„+ Auswertung / Bericht“</b> → „Stunden“ <code>3</code>.</label></li>
+        <li><input type="checkbox" id="ub2c"><label for="ub2c"><b>„+ Auswertung / Bericht“</b> → „Stunden“ <code>3</code>. Steht „Rolle“ in einer Zeile gelb auf „— bitte wählen —“: <b>Sachverständiger</b> wählen, sonst zählen die Stunden nicht.</label></li>
         <li><input type="checkbox" id="ub2d"><label for="ub2d">Darunter <b>„Alle Kollegen in diesem Projekt“</b> lesen: du und MUSTER. Der Probenehmer hat seine 5 Stunden schon selbst eingetragen – in seiner eigenen Datei.</label></li>
       </ul>
-      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Unten „✓ gespeichert in „_Spektron/BelegKit/Aufwand_&lt;dein Kürzel&gt;.json““ – BelegKit speichert schon beim Tippen, einen Knopf dafür gibt es nicht. Unter „Alle Kollegen in diesem Projekt“ stehen zwei Zeilen.</p>
+      <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> Oben „✓ gespeichert in „_Spektron/BelegKit/Aufwand_&lt;dein Kürzel&gt;.json““ – BelegKit speichert schon beim Tippen, einen Knopf dafür gibt es nicht. Unter „Alle Kollegen in diesem Projekt“ stehen zwei Zeilen.</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="zeiten" hidden></p>
     </div><div>
       <div class="tipp">„Ihr Kürzel“ oben steht schon da (aus „Ich bin …“ der Projektzentrale). Nicht ändern – LabelKit nimmt dasselbe Kürzel.</div>
@@ -905,7 +905,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="ub4a"><label for="ub4a">Im <b>Explorer</b> den Ordner <code>&lt;Archivordner&gt;\_Spektron-Uebung\Übung &lt;Kürzel&gt;\26.99… ÜBUNG …\Mitteilungen</code> öffnen und die Word-Datei „1._Mitteilung_26.99….docx“ öffnen.</label></li>
         <li><input type="checkbox" id="ub4b"><label for="ub4b">In Word <b>„Datei“</b> › <b>„Speichern unter“</b> (oder „Exportieren“) → Dateityp <b>PDF</b>, gleicher Ordner, gleicher Name → speichern.</label></li>
         <li><input type="checkbox" id="ub4c"><label for="ub4c">In BelegKit oben <b>„Neu einlesen“</b> → Reiter <b>„Bericht &amp; Fotos“</b> → <b>„PDF: n Seiten übernehmen“</b>.</label></li>
-        <li><input type="checkbox" id="ub4d"><label for="ub4d">Reiter <b>„Abrechnung“</b> → <b>„💾 Stand speichern“</b>.</label></li>
+        <li><input type="checkbox" id="ub4d"><label for="ub4d">Reiter <b>„Abrechnung“</b>: Oben steht jetzt „Das Büro hat noch den alten Stand …“ mit „Seiten 0 → n“ → <b>„💾 Stand speichern“</b>.</label></li>
       </ul>
       <p class="wo"><b>Woran du siehst, dass es geklappt hat:</b> In der Abrechnung „✓ Keine offenen Punkte.“, bei 3.002 „n Berichtsseiten, 8 Fotos“. Gespeichert als neuer Stand (am selben Tag „…_Aufwand_&lt;Datum&gt;_2.json“) – der erste Stand bleibt liegen, das Büro nimmt immer den neuesten.</p>
       <p class="ueb-gesehen kein-druck" data-ueb-gesehen="stand2" hidden></p>
@@ -1487,7 +1487,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
         <li><input type="checkbox" id="bu1c"><label for="bu1c"><b>„💾 Stand speichern“ noch nicht</b> – erst nach der Übergabe, sobald die PDF des Büros da ist (Schritt 3).</label></li>
       </ul>
     </div><div>
-      <div class="tipp"><b>Der Stand ist die Grundlage der Rechnung.</b> Das Büro rechnet genau nach dem zuletzt gespeicherten Stand ab. Gespeichert wird er <i>nach</i> „Ans Büro übergeben“, sobald die PDF des Büros in „Mitteilungen“ liegt – dann steht die Seitenzahl fest (BelegKit ab 1.17). Ändert sich danach etwas (Nachtrag, weitere Zeiten, neue Proben), einfach erneut „Stand speichern“ – BüroKit merkt Änderungen und warnt das Büro.</div>
+      <div class="tipp"><b>Der Stand ist die Grundlage der Rechnung.</b> Das Büro rechnet genau nach dem zuletzt gespeicherten Stand ab. Gespeichert wird er <i>nach</i> „Ans Büro übergeben“, sobald die PDF des Büros in „Mitteilungen“ liegt – dann steht die Seitenzahl fest (BelegKit ab 1.17). Ändert sich danach etwas (Nachtrag, weitere Zeiten, neue Proben), einfach erneut „Stand speichern“. BelegKit zeigt es oben unter „Abrechnung“ („Das Büro hat noch den alten Stand …“, ab 1.19.0), und BüroKit warnt das Büro.</div>
       <a class="app-oeffnen" href="../aufwandkit/" target="aufwandkit" rel="noopener">BelegKit öffnen ↗</a>
     </div></div>
   </div>
@@ -2392,13 +2392,15 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="bk3a"><label for="bk3a"><b>„+ Ortstermin“</b> oder <b>„+ Auswertung / Bericht“</b> – je Termin ein Eintrag. „+ Ortstermin“ trägt das Datum des Ortstermins aus der Projektzentrale ein, solange es für diesen Tag noch keine Zeile gibt (sonst heute).</label></li>
-        <li><input type="checkbox" id="bk3b"><label for="bk3b"><b>Datum und Stunden</b> sind gelb, solange sie leer sind – Pflicht.</label></li>
+        <li><input type="checkbox" id="bk3b"><label for="bk3b"><b>Datum und Stunden</b> sind gelb, solange sie leer sind – Pflicht. Halbe Stunden mit Komma: <b>7,5</b>, nicht „7:30“ oder „7.30“.</label></li>
         <li><input type="checkbox" id="bk3c"><label for="bk3c">km trägt <b>nur der Fahrer</b> ein; die Fahrzeit gehört zum Ortstermin.</label></li>
         <li><input type="checkbox" id="bk3d"><label for="bk3d">Übernachtung: Anzahl <b>und</b> Betrag lt. Beleg.</label></li>
       </ul>
     </div><div>
       <div class="uebung quiz" data-quiz="bk-km"><h3>Kurz üben: Wer trägt was ein?</h3></div>
       <div class="tipp">„Fahrzeit gehört zum Ortstermin. km trägt nur der Fahrer ein. Übernachtung: Anzahl und Betrag lt. Beleg.“</div>
+      <div class="tipp" id="bk-gelb"><b>Gelbes Feld mit Notiz = zählt nicht</b> (ab BelegKit 1.19.0): Bei „7:30“ steht „bitte 7,5“, bei „184 km“ „nur die Zahl“. Gespeichert wird trotzdem, die Meldung sagt dann „– 1 Angabe wird nicht gezählt“. <b>Achtung:</b> „7.30“ bleibt ohne Notiz und zählt als 7,3 Stunden.</div>
+      <div class="tipp" id="bk-rolle"><b>„Rolle“ steht auf „— bitte wählen —“?</b> Dann steht das Kürzel nicht unter „Einstellungen“ → „Personen“ (ab BelegKit 1.19.0). „Sachverständiger“ oder „Probenehmer“ wählen – ohne Rolle zählen die Stunden nicht. Einmal unter „Personen“ eingetragen, ist die Rolle bei neuen Zeilen vorbelegt.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="4" data-titel="Route">
@@ -2407,7 +2409,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       <ul class="check">
         <li><input type="checkbox" id="bk4a"><label for="bk4a"><b>🗺</b> neben den km → „🗺 In Google Maps öffnen“ (Start: Gouleystraße 59, 52146 Würselen; „Hin- und Rückfahrt (zurück zum Start)“ nach Bedarf).</label></li>
         <li><input type="checkbox" id="bk4b"><label for="bk4b">km ablesen, eintragen, „Übernehmen“ – der Link zur Route wird am Eintrag gespeichert.</label></li>
-        <li><input type="checkbox" id="bk4c"><label for="bk4c">Unter <b>„Alle Kollegen in diesem Projekt“</b> die Summen je Kürzel prüfen.</label></li>
+        <li><input type="checkbox" id="bk4c"><label for="bk4c">Unter <b>„Alle Kollegen in diesem Projekt“</b> die Summen je Kürzel prüfen. Steht dort <b>„1 nicht gezählt“</b>, hat diese Person ein gelbes Feld (Schritt 3).</label></li>
         <li><input type="checkbox" id="bk4d"><label for="bk4d">Bei abweichenden Ständen: <b>„Zeitfassungen prüfen“</b>.</label></li>
       </ul>
     </div><div>
@@ -2425,7 +2427,8 @@ a.app-oeffnen:hover{background:var(--accent-l)}
       </ul>
     </div><div>
       <div class="uebung quiz" data-quiz="bk-proben"><h3>Kurz üben: Wie viele Analysen zählt BelegKit?</h3></div>
-      <div class="tipp">Die Zuordnung gilt für alle Projekte. Bohrkern-Rückstellproben werden nicht gezählt.</div>
+      <div class="tipp" id="bk-zuordnung"><b>Die Zuordnung gilt sofort für alle Projekte.</b> Ab BelegKit 1.19.0 steht nach einer Änderung direkt an der Liste, was jetzt gilt und was vorher galt, z. B. „Gilt jetzt für alle Projekte: nicht abrechnen (vorher 2.010)“. Aus Versehen geändert: <b>„Rückgängig“</b> daneben – das geht bis zum nächsten „Neu einlesen“ oder Projektwechsel.</div>
+      <div class="tipp">Was auf „nicht abrechnen“ steht, nennt die „Abrechnung“ grau unter Titel 2: „Nicht abgerechnet: 4 Asbest – Materialproben“. Bohrkern-Rückstellproben werden nicht gezählt.</div>
     </div></div>
   </div>
   <div class="karte schritt" data-schritt="6" data-titel="Bericht">
@@ -2433,7 +2436,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-grid"><div>
       <ul class="check">
         <li><input type="checkbox" id="bk6a"><label for="bk6a">Reiter <b>„Bericht &amp; Fotos“</b>: die Berichte in „Mitteilungen“ unter „abrechnen“ ankreuzen.</label></li>
-        <li><input type="checkbox" id="bk6b"><label for="bk6b">Seitenzahl mit „PDF: n Seiten übernehmen“ bestätigen oder eintragen.</label></li>
+        <li><input type="checkbox" id="bk6b"><label for="bk6b">Seitenzahl mit „PDF: n Seiten übernehmen“ bestätigen oder eintragen – nur die Zahl, „18 S.“ wird nicht gespeichert. Wird das Feld gelb, steht daneben, warum.</label></li>
         <li><input type="checkbox" id="bk6c"><label for="bk6c">Gezählt werden die Fotos in „Fotos“ <b>und in seinen Unterordnern</b> (eine Ebene, wie FotoKit sie zeigt; nicht „_aussortiert“, „_Originale“) – ohne die in FotoKit auf „Weg“ gelegten. Bilder noch eine Ebene tiefer zählen nicht, ein Hinweis nennt sie.</label></li>
       </ul>
     </div><div>
@@ -2444,12 +2447,14 @@ a.app-oeffnen:hover{background:var(--accent-l)}
     <div class="schritt-kopf"><h2>7 · Abrechnung</h2><span class="ort buero">Büro</span></div>
     <div class="schritt-grid"><div>
       <ul class="check">
-        <li><input type="checkbox" id="bk7a"><label for="bk7a">Zuerst alle <b>Hinweise</b> klären („bitte vor dem Übertragen klären“).</label></li>
+        <li><input type="checkbox" id="bk7a"><label for="bk7a">Zuerst alle <b>Hinweise</b> klären („bitte vor dem Übertragen klären“), bis „✓ Keine offenen Punkte.“ dasteht.</label></li>
         <li><input type="checkbox" id="bk7b"><label for="bk7b"><b>„⧉ Kopieren“</b> – Position, Text, Menge, Einheit – und ins Rechnungsprogramm einfügen.</label></li>
         <li><input type="checkbox" id="bk7c"><label for="bk7c"><b>„💾 Stand speichern“</b>: Datei in „Abrechnung“ – nichts wird überschrieben. <b>Das Büro schreibt die Rechnung nach dem neuesten Stand</b>: nach „Ans Büro übergeben“, sobald die PDF des Büros in „Mitteilungen“ liegt – und nach jeder Änderung neu speichern.</label></li>
         <li><input type="checkbox" id="bk7d"><label for="bk7d">Positionen, Preise und Personen unter „Einstellungen“ → „Einstellungen speichern“ (gilt für alle Kollegen und Projekte).</label></li>
       </ul>
     </div><div>
+      <div class="tipp" id="bk-seiten"><b>„Eingetragen sind 14 Seiten, die PDF hat 18.“</b> (ab BelegKit 1.19.0) Gleich im Hinweis entscheiden: <b>„18 übernehmen“</b> oder <b>„14 ist richtig“</b>. Ändert sich später eine der beiden Zahlen, fragt BelegKit wieder.</div>
+      <div class="tipp" id="bk-stand-alt"><b>„Das Büro hat noch den alten Stand …“</b> (ab BelegKit 1.19.0) Seit „Stand speichern“ hat sich etwas geändert; die Zeile nennt, was, z. B. „Sachverständiger 6,5 → 9,5 Std.“. Rechts daneben <b>„💾 Stand speichern“</b>. Auch wenn „Die Mengen sind gleich“ dasteht: neu speichern, sonst fragt BüroKit nach.</div>
       <div class="tipp">„Preise als Vorschau zeigen“ ist nur zur Kontrolle – die Rechnung entsteht im Rechnungsprogramm. „⧉ Kopieren“ hier ist für dich; das Büro kopiert dieselben Positionen in BüroKit. Ablauf: <a href="#buero-uebergabe">Übergabe ans Büro &amp; Rechnung</a>.</div>
     </div></div>
   </div>
@@ -3405,7 +3410,7 @@ a.app-oeffnen:hover{background:var(--accent-l)}
 <script src="uebung-bericht.js"></script>
 <script>
 'use strict';
-const VERSION = '0.62.12';
+const VERSION = '0.62.13';
 const K = window.SpektronKonventionen;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3635,7 +3640,7 @@ QUIZ["pk-tasten"] =[{"frage": "Eigene Probe von Hand setzen?", "antworten": ["P"
 QUIZ["pk-legende"] = [{"frage": "Laborwert „&lt; 0,5“ – welche Legendengruppe?", "antworten": ["Unter BG (kein gemessener Nullwert)", "Ohne Bewertung", "unter Referenzwert"], "richtig": [0], "warum": "Werte unter der Bestimmungsgrenze sind kein gemessener Nullwert und bekommen eine eigene Gruppe (blaugrau)."}, {"frage": "Laborwert „n. n.“?", "antworten": ["Unter BG", "Nicht nachgewiesen (n.n.)", "Nicht bestimmt (n.b.)"], "richtig": [1], "warum": "Qualifikatoren werden nie zu Zahlen – n. n. hat eine eigene Gruppe."}, {"frage": "Laborwert „1.234“ (unklar, ob 1,234 oder 1234)?", "antworten": ["wird als 1234 bewertet", "Ohne Bewertung", "wird als 1,234 bewertet"], "richtig": [1], "warum": "Mehrdeutige Zahlen bleiben ohne Bewertung (grau) – lieber nachfragen als raten."}, {"frage": "Nutzung „Wohnen“, Σ16 EPA-PAK = 12 µg/m² auf einer Oberfläche?", "antworten": ["unter Referenzwert", "Referenzwert erreicht/überschritten"], "richtig": [1], "warum": "Für Wohn-/Büroräume liegt die VdS-Hintergrundreferenz bei 10 µg/m² (Industrie: 100 µg/m²)."}];
 QUIZ["ub-anlagen"] = [{"frage": "Im Projekt liegen: <code>Fotos/26.0560_Bilddokumentation.pdf</code>, <code>Mitteilungen/26.0560 Anlage Probenahme.docx</code>, <code>Mitteilungen/26.0560 Gutachten.docx</code> (gewählte Word-Datei), <code>Laborergebnisse/Prüfbericht 123.pdf</code>. Was ist <b>schon angehakt</b>?", "antworten": ["Bilddokumentation.pdf", "Anlage Probenahme.docx", "Gutachten.docx", "Prüfbericht 123.pdf"], "richtig": [0, 1], "warum": "Vorgeschlagen sind PDFs in „Fotos“ und Dateien mit „Anlage“ oder „Bilddokumentation“ im Namen. Das Gutachten selbst steht nicht in der Liste; Prüfberichte sind wählbar, aber nicht vorangehakt.", "tipp": "Zwei sind vorangehakt. Die Word-Datei des Gutachtens ist keine Anlage."}];
 QUIZ["ub-rechnung"] = [{"frage": "Stand gespeichert am 27.10. Am 29.10. trägt Nad noch 2 Stunden Auswertung nach. Was zeigt BüroKit?", "antworten": ["„⚠ Seit diesen Angaben … hat sich etwas geändert“ – Rückfrage", "„✓ Die Angaben sind aktuell“", "Die 2 Stunden sind automatisch in den Positionen"], "richtig": [0], "warum": "Die Positionen kommen aus dem gespeicherten Stand. BüroKit vergleicht die Zeitdateien und warnt – der/die Sachverständige speichert einen neuen Stand."}, {"frage": "Versandt, aber im Rechnungsblock steht „Noch keine Rechnungsangaben“. Was tut das Büro?", "antworten": ["„Rückfrage …“ – Text ist vorbelegt", "Positionen selbst zählen", "Haken „Rechnung“ trotzdem setzen"], "richtig": [0], "warum": "Ohne Stand keine Rechnung: Die Rückfrage erscheint oben am Projekt in der Projektzentrale; danach geht es weiter."}, {"frage": "Wer trägt die Stunden von Ben ein, der als Probenehmer dabei war?", "antworten": ["Ben selbst in BelegKit", "Die/der zuständige Sachverständige", "Das Büro in BüroKit"], "richtig": [0], "warum": "Jede Person schreibt nur ihre eigene Zeitdatei. BüroKit liest sie nur."}, {"frage": "Das Gutachten ist versandt, „Rechnung“ ist noch nicht abgehakt. Was zeigt die Kachel „Abrechnung“ in der Projektzentrale (Stand liegt vor)?", "antworten": ["„Rechnung beim Büro“", "„Abgerechnet“", "„Noch keine Zeiten erfasst“"], "richtig": [0], "warum": "Die Abrechnung wartet auf das Büro. „Abgerechnet“ steht dort erst nach dem Haken „Rechnung“."}];
-QUIZ["bk-km"] = [{"frage": "Drei Kollegen fahren zusammen zum Ortstermin. Wer trägt die km ein?", "antworten": ["Alle drei", "Nur der Fahrer", "Niemand, BelegKit rechnet sie"], "richtig": [1], "warum": "km trägt nur der Fahrer ein – sonst wären sie dreifach in der Rechnung."}, {"frage": "Wohin gehört die Fahrzeit?", "antworten": ["Zum Ortstermin", "Zu „Auswertung / Bericht“", "Gar nicht"], "richtig": [0], "warum": "Fahrzeit gehört zum Ortstermin."}];
+QUIZ["bk-km"] = [{"frage": "Drei Kollegen fahren zusammen zum Ortstermin. Wer trägt die km ein?", "antworten": ["Alle drei", "Nur der Fahrer", "Niemand, BelegKit rechnet sie"], "richtig": [1], "warum": "km trägt nur der Fahrer ein – sonst wären sie dreifach in der Rechnung."}, {"frage": "Wohin gehört die Fahrzeit?", "antworten": ["Zum Ortstermin", "Zu „Auswertung / Bericht“", "Gar nicht"], "richtig": [0], "warum": "Fahrzeit gehört zum Ortstermin."}, {"frage": "Siebeneinhalb Stunden Ortstermin. Was gehört ins Feld „Stunden“?", "antworten": ["7:30", "7,5", "7.30"], "richtig": [1], "warum": "„7:30“ wird gelb und zählt nicht. „7.30“ zählt als 7,3 Stunden – ohne Hinweis."}];
 QUIZ["bk-proben"] = [{"frage": "LabelKit, Sonstige Proben, Spalte „Untersuchungsparameter“: „PCB, Schwermetalle“. Wie viele Analysen?", "antworten": ["1", "2", "3"], "richtig": [1], "warum": "Je Parameter eine Analyse: 1× PCB + 1× Schwermetalle."}, {"frage": "Notiz: „Schwermetalle (As, Pb, Cd)“?", "antworten": ["1", "3", "4"], "richtig": [0], "warum": "Kommas in Klammern trennen nicht – das Paket ist eine Analyse."}, {"frage": "Notiz: „1,2-Dichlorethan“?", "antworten": ["1", "2"], "richtig": [0], "warum": "Ein Komma zwischen Ziffern gehört zum Stoffnamen."}, {"frage": "Notiz: „MKW (KW-Index C10–C40 und C10–C22)“?", "antworten": ["1", "2"], "richtig": [0], "warum": "Ein Paket in einem Begriff bleibt eine Analyse."}];
 QUIZ["tk-wohin"] = [{"frage": "„Kuchen in der Küche!“ – wohin?", "antworten": ["Heute &amp; morgen", "Gilt jetzt", "Gilt jetzt mit „Wichtig“"], "richtig": [0], "warum": "Lockeres für heute: kurz posten, es verschwindet heute Abend von selbst."}, {"frage": "„Ab sofort Asbest-Materialproben immer doppelt verpacken.“ – wohin?", "antworten": ["Heute &amp; morgen, eine Woche", "Gilt jetzt", "Kalender"], "richtig": [1], "warum": "Eine Regel, die gilt, bis sie erledigt ist – also „Gilt jetzt“. „Wichtig“ nur, wenn alle es sofort wissen müssen."}, {"frage": "Weihnachtsfeier am 18.12. – wer kommt mit?", "antworten": ["Kalender: Tag 18.12. wählen, Text, „Als Umfrage“", "Gilt jetzt", "Heute &amp; morgen ohne Datum"], "richtig": [0], "warum": "Ein Termin an einem Tag mit Zu- und Absagen: im Kalender und als Umfrage."}, {"frage": "Heute ist Dienstag. Du schreibst „Frühstück Freitag“ und wählst nichts. Wie lange bleibt der Beitrag?", "antworten": ["Bis heute Abend", "Bis Freitag", "Eine Woche"], "richtig": [1], "warum": "TeamKit erkennt „Freitag“ im Text und lässt den Beitrag bis Freitagabend stehen."}, {"frage": "Wer kann einen „Gilt jetzt“-Beitrag ins Archiv legen?", "antworten": ["Jeder im Team", "Nur wer ihn geschrieben hat", "Nur das Büro"], "richtig": [1], "warum": "Bearbeiten und „Erledigt – ins Archiv“ gibt es nur für den Schreiber."}];
 QUIZ["lg-frist"] = [{"frage": "Probenahme 18.11.2026, Bericht am 05.12.2026 ans Büro übergeben. Bis wann wird die Rückstellprobe aufbewahrt?", "antworten": ["28.02.2027", "05.03.2027", "31.03.2027"], "richtig": [2], "warum": "3 Monate ab Übergabe des Berichts, bis Monatsende: Dezember + 3 = März → 31.03.2027. Der Bericht schiebt nur nach hinten."}, {"frage": "Probenahme 14.07.2026, noch kein Bericht übergeben, heute ist der 21.11.2026. Was zeigt LagerKit?", "antworten": ["Nicht fällig – erst muss der Bericht kommen", "Fällig, mit gelbem Hinweis „kein Bericht übergeben – bitte prüfen“", "Gesperrt"], "richtig": [1], "warum": "Ohne Bericht gilt vorläufig Probenahme + 3 Monate (31.10.2026) – fällig, mit Hinweis. Nichts ist gesperrt: prüfen, ob der Bericht noch kommt, sonst verlängern oder einsammeln."}, {"frage": "Auf dem Etikett steht „Aufbewahren bis mind. 30.11.2026“, in LagerKit „31.03.2027 · verlängert“. Was gilt?", "antworten": ["Das Etikett", "LagerKit"], "richtig": [1], "warum": "Das Etikett zeigt den Stand beim Druck. Maßgeblich ist LagerKit – ein Scan zeigt das aktuelle Datum."}, {"frage": "Eine gesperrte Probe („nicht entsorgen – Streitfall“) ist fällig. Darf sie weg?", "antworten": ["Ja, beim Einsammeln abhaken", "Nein – erst hebt jemand die Sperre mit Name und Grund auf"], "richtig": [1], "warum": "Gesperrte Proben lassen sich beim Einsammeln nicht abhaken; die Sperre bleibt, bis jemand sie mit Name und Grund aufhebt."}];
