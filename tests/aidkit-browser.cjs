@@ -162,7 +162,7 @@ const root = path.join(__dirname, '..');
     assert.equal(await page.locator('#wp-ergebnis').innerText(), 'Haus A EG Küche Schrank oben verrußt Untersicht');
     assert.equal(await wp.locator('[data-wpbauteil="Decke"]').getAttribute('aria-pressed'), 'false', 'eigenes Bauteil ersetzt die Auswahl');
     const wq = page.locator('[data-quiz="wp-regel"]'); await wq.locator('[data-a="0"]').click(); assert.match(await wq.locator('.antwort').innerText(), /Richtig\./);
-    // FotoKit: Vorschlag beim Tippen zum Ausprobieren (gleiche Bedienung wie FotoKit 1.16)
+    // FotoKit: Vorschlag beim Tippen zum Ausprobieren (gleiche Bedienung wie FotoKit 2.28)
     await page.goto(base + '#app-fotokit'); await page.locator('#app-fotokit .schritte [data-geh="3"]').click();
     const sim = page.locator('#fk-sim'), simWert = () => sim.evaluate(e => ({ wert: e.value, markiert: e.value.slice(e.selectionStart, e.selectionEnd) }));
     await sim.click(); await page.keyboard.type('P'); await page.keyboard.type('7');
@@ -176,6 +176,10 @@ const root = path.join(__dirname, '..');
     assert.equal((await simWert()).wert, 'Küche Decke');
     await page.keyboard.press('Tab'); await page.keyboard.type(' Detail'); await page.keyboard.press('Enter');
     assert.match(await page.locator('#fk-sim-liste li').last().innerText(), /^Bild 2: „Küche Decke Detail“$/);
+    // 0.62.12 (FotoKit 2.28.0): Enter behält nur das Getippte
+    for (const ch of 'Küche D') await page.keyboard.type(ch); assert.equal((await simWert()).wert, 'Küche Decke Detail'); await page.keyboard.press('Enter');
+    assert.match(await page.locator('#fk-sim-liste li').last().innerText(), /^Bild 3: „Küche D“$/);
+    assert.match(await page.locator('label[for="fk3f"]').innerText(), /Tab übernimmt ihn.*Enter behält nur, was Sie selbst getippt haben.*ab FotoKit 2\.28\.0/);
     const fq = page.locator('[data-quiz="fk-vorschlag"]'); await fq.locator('[data-a="0"]').click(); assert.match(await fq.locator('.antwort').innerText(), /Richtig\./);
     // ResultKit: Menü zwischen FotoKit und PlanKit, Übung zum Stand je Probe
     assert.deepEqual(await page.locator('nav a[href^="#app-"]').evaluateAll(as => as.slice(2, 5).map(a => a.getAttribute('href'))), ['#app-fotokit', '#app-resultkit', '#app-plankit']);
